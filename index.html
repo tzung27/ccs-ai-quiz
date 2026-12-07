@@ -373,6 +373,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
       <button data-s="sum" class="active">重點整理</button>
       <button data-s="dia">圖式解釋說明</button>
       <button data-s="quiz">模擬考題</button>
+      <button data-s="rw">改寫題練習</button>
     </div>
 
     <!-- 重點整理 -->
@@ -550,6 +551,12 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
 
     <!-- 模擬考題 -->
     <div id="modal-quiz" class="modal-part" hidden></div>
+
+    <!-- 改寫題練習 -->
+    <div id="modal-rw" class="modal-part" hidden>
+      <div class="sx-legend"><b style="color:var(--ink)">圖解顏色</b><span class="chip s">主詞</span><span class="chip a">情態助動詞</span><span class="chip v">原形動詞</span><span class="chip n">否定</span><span class="chip o">其他</span><span class="chip o chg">外框加粗 = 有改變</span></div>
+      <div id="modal-rw-quiz"></div>
+    </div>
   </div>
 
   <!-- 一上第一次期中考考古題 -->
@@ -1485,6 +1492,91 @@ const MODAL_QUIZ = [
  {q:"「She should not go to school late.」的縮寫寫法是？",zh:"她不應該上學遲到。",o:["She shouldn't go to school late.","She shouldnt' go to school late.","She don't should go to school late.","She not should go to school late."],a:[0],e:"should not 縮寫為 shouldn't，撇號放在 n 和 t 中間（代替 o）。",t:"縮寫的撇號放在被省略的字母位置：should n(o)t → shouldn't。"}
 ];
 
+/* ===== 助動詞文法：改寫題練習（解析為圖式） =====
+   from / to：[文字, 角色 s主詞/a助動詞/v原形動詞/n否定/o其他, 1=有改變] */
+const MODAL_RW = [
+ {q:"I can swim.（改為否定句）",zh:"我會游泳。→ 我不會游泳。",
+  o:["I cannot swim.","I don't can swim.","I can not to swim.","I can't swims."],a:[0],
+  from:[["I","s"],["can","a"],["swim.","v"]], to:[["I","s"],["cannot","n",1],["swim.","v"]],
+  rules:["can 的否定直接寫成 cannot（縮寫 can't）","不要加 don't","swim 維持原形"],
+  e:"情態助動詞的否定句，直接在助動詞後面加 not；can + not 習慣寫成一個字 cannot。",t:"否定：助動詞後面加 not，不請 don't 幫忙。"},
+ {q:"You can drive a car.（改為疑問句）",zh:"你會開車。→ 你會開車嗎？",
+  o:["Can you drive a car?","Do you can drive a car?","Can you drives a car?","Are you can drive a car?"],a:[0],
+  from:[["You","s"],["can","a"],["drive","v"],["a car.","o"]], to:[["Can","a",1],["you","s",1],["drive","v"],["a car?","o",1]],
+  rules:["can 和 you 交換位置（can 搬到句首）","不需要 do / does / did","句點改成問號"],
+  e:"情態助動詞的疑問句，直接把助動詞移到主詞前面。",t:"問句：助動詞自己跳到最前面。"},
+ {q:"He should go to the hospital.（改為疑問句）",zh:"他應該去醫院。→ 他應該去醫院嗎？",
+  o:["Should he go to the hospital?","Does he should go to the hospital?","Should he goes to the hospital?","Does he go should to the hospital?"],a:[0],
+  from:[["He","s"],["should","a"],["go","v"],["to the hospital.","o"]], to:[["Should","a",1],["he","s",1],["go","v"],["to the hospital?","o",1]],
+  rules:["should 搬到 he 前面","不能再加 Does","go 維持原形"],
+  e:"should 是情態助動詞，問句直接把 should 搬到句首；Does he should… 是錯的。",t:"情態助動詞和 do / does 不會同時出現。"},
+ {q:"She must leave.（改為否定句）",zh:"她必須離開。→ 她不可以離開。",
+  o:["She must not leave.","She doesn't must leave.","She not must leave.","She must not leaves."],a:[0],
+  from:[["She","s"],["must","a"],["leave.","v"]], to:[["She","s"],["must","a"],["not","n",1],["leave.","v"]],
+  rules:["在 must 後面加 not","leave 維持原形（不加 s）"],
+  e:"否定句：主詞 + must + not + 原形動詞；must not 表示「禁止、不可以」。",t:"not 永遠跟在助動詞後面。"},
+ {q:"He will come.（改為否定句，用縮寫）",zh:"他會來。→ 他不會來。",
+  o:["He won't come.","He willn't come.","He doesn't will come.","He won't comes."],a:[0],
+  from:[["He","s"],["will","a"],["come.","v"]], to:[["He","s"],["won't","n",1],["come.","v"]],
+  rules:["will + not → will not","縮寫是特殊變化 won't（不是 willn't）"],
+  e:"will not 的縮寫是 won't，這是特殊變化，要特別背。",t:"will 縮寫變 wo：won't。"},
+ {q:"He plays tennis.（加入 can）",zh:"他打網球。→ 他會打網球。",
+  o:["He can play tennis.","He can plays tennis.","He cans play tennis.","He can to play tennis."],a:[0],
+  from:[["He","s"],["plays","v"],["tennis.","o"]], to:[["He","s"],["can","a",1],["play","v",1],["tennis.","o"]],
+  rules:["can 放在動詞前面","有 can 之後，plays 去掉 s 變回原形 play","can 本身也不加 s"],
+  e:"情態助動詞不受主詞人稱影響，後面一律接原形動詞，所以 plays 要變回 play。",t:"有情態助動詞，他她它也不加 s。"},
+ {q:"She finishes her homework.（加入 must）",zh:"她完成她的作業。→ 她必須完成她的作業。",
+  o:["She must finish her homework.","She must finishes her homework.","She musts finish her homework.","She must to finish her homework."],a:[0],
+  from:[["She","s"],["finishes","v"],["her homework.","o"]], to:[["She","s"],["must","a",1],["finish","v",1],["her homework.","o"]],
+  rules:["must 放在動詞前面","finishes 去掉 es，變回原形 finish"],
+  e:"must 後面接原形動詞；She must finishes… 是課堂投影片上的錯誤示範。",t:"助動詞 + 原形，s / es 都要拿掉。"},
+ {q:"I study English.（加入 should，表示建議）",zh:"我學習英文。→ 我應該學習英文。",
+  o:["I should study English.","I should to study English.","I should studies English.","I am should study English."],a:[0],
+  from:[["I","s"],["study","v"],["English.","o"]], to:[["I","s"],["should","a",1],["study","v"],["English.","o"]],
+  rules:["should 放在 study 前面","study 維持原形，不加 to"],
+  e:"should 表示建議；should 後面不加 to，直接接原形動詞。",t:"should 後面沒有 to；ought 後面才有 to。"},
+ {q:"I will can swim.（改正錯誤）",zh:"我將能夠游泳。",
+  o:["I will be able to swim.","I can will swim.","I will can to swim.","I will able swim."],a:[0],
+  from:[["I","s"],["will","a"],["can","a"],["swim.","v"]], to:[["I","s"],["will","a"],["be able to","v",1],["swim.","v"]],
+  rules:["兩個情態助動詞（will、can）不能連用","把 can 換成 be able to"],
+  e:"情態助動詞不能兩個疊在一起；要表達「將能夠」，用 will be able to。",t:"will + can → will be able to。"},
+ {q:"She will must work.（改正錯誤）",zh:"她將必須工作。",
+  o:["She will have to work.","She will has to work.","She must will work.","She will must to work."],a:[0],
+  from:[["She","s"],["will","a"],["must","a"],["work.","v"]], to:[["She","s"],["will","a"],["have to","v",1],["work.","v"]],
+  rules:["will 和 must 不能連用","把 must 換成 have to","will 後面用原形 have，不是 has"],
+  e:"要表達「將必須」，用 will have to；will 後面的動詞一定是原形，所以不能寫 has to。",t:"will + must → will have to。"},
+ {q:"Do you can speak English?（改正錯誤）",zh:"你會說英文嗎？",
+  o:["Can you speak English?","Do you speak can English?","Can you speaks English?","Are you can speak English?"],a:[0],
+  from:[["Do","o"],["you","s"],["can","a"],["speak","v"],["English?","o"]], to:[["Can","a",1],["you","s"],["speak","v"],["English?","o"]],
+  rules:["刪掉 Do","把 can 搬到句首"],
+  e:"有情態助動詞的句子，問句直接把助動詞搬到句首，不需要另外用 do。",t:"看到 can、should、will → 不用 Do 問。"},
+ {q:"You should to study hard.（改正錯誤）",zh:"你應該用功讀書。",
+  o:["You should study hard.","You should studies hard.","You should studying hard.","You shoulds study hard."],a:[0],
+  from:[["You","s"],["should","a"],["to","o"],["study","v"],["hard.","o"]], to:[["You","s"],["should","a"],["study","v",1],["hard.","o"]],
+  rules:["刪掉 to","should 後面直接接原形動詞 study"],
+  e:"情態助動詞後面接「不帶 to 的原形動詞」。",t:"情態助動詞後面不加 to（ought to 例外）。"},
+ {q:"Can you help me?（改為較委婉的請求）",zh:"你可以幫我嗎？（更委婉）",
+  o:["Could you help me?","Can you helped me?","Do you could help me?","Could you helps me?"],a:[0],
+  from:[["Can","a"],["you","s"],["help","v"],["me?","o"]], to:[["Could","a",1],["you","s"],["help","v"],["me?","o"]],
+  rules:["can 換成過去式形式 could，語氣更委婉","help 維持原形"],
+  e:"過去式形式的情態助動詞（could、would）表示比較客氣、有禮貌，不是過去發生的事。",t:"禮貌階梯：Can → Could → Would。"},
+ {q:"Let's begin.（改為用 Shall 提議的問句）",zh:"我們開始吧。→ 我們開始好嗎？",
+  o:["Shall we begin?","Shall we to begin?","Do we shall begin?","Shall we begins?"],a:[0],
+  from:[["Let's","o"],["begin.","v"]], to:[["Shall","a",1],["we","s",1],["begin?","v",1]],
+  rules:["Let's（我們一起）→ 主詞 we","用 Shall 放句首，提議「我們……好嗎？」","begin 維持原形"],
+  e:"Shall we…? 是提議一起做某事的常用問句。",t:"提議一起做：Shall we…?"},
+ {q:"You ought to exercise.（改為否定句）",zh:"你應該運動。→ 你不應該運動。",
+  o:["You ought not to exercise.","You ought to not exercise.","You don't ought to exercise.","You not ought to exercise."],a:[0],
+  from:[["You","s"],["ought to","a"],["exercise.","v"]], to:[["You","s"],["ought","a"],["not","n",1],["to","a"],["exercise.","v"]],
+  rules:["ought to 當作一個助動詞","not 放在 ought 和 to 中間"],
+  e:"ought to 的否定是 ought not to（縮寫 oughtn't to）。",t:"not 夾在中間：ought not to。"},
+ {q:"You must not open other people's wallet.（改用縮寫）",zh:"你不可以打開別人的皮夾。",
+  o:["You mustn't open other people's wallet.","You must'nt open other people's wallet.","You mustnt open other people's wallet.","You don't must open other people's wallet."],a:[0],
+  from:[["You","s"],["must","a"],["not","n"],["open","v"],["other people's wallet.","o"]], to:[["You","s"],["mustn't","n",1],["open","v"],["other people's wallet.","o"]],
+  rules:["must not 合併成 mustn't","撇號放在被省略的 o 的位置：n(o)t → n't"],
+  e:"must not 縮寫為 mustn't，表示禁止。",t:"縮寫撇號放在省略字母的位置。"}
+];
+
 /* ===== 英文一上第一次期中考 ===== */
 const MID_2 = [
  {q:"I study English every day.（主詞改為 She）",zh:"我每天讀英文。→ 她每天讀英文。",o:["She study English every day.","She studys English every day.","She studies English every day.","She is study English every day."],a:[2],e:"主詞換成 She（第三人稱單數），現在式動詞要變化。study 是「子音＋y」結尾，去 y 加 ies → studies。考卷上寫成 studys 被扣分。",t:"子音＋y → 去 y 加 ies（study → studies、cry → cries）；母音＋y 直接加 s（play → plays）。"},
@@ -1986,7 +2078,8 @@ function renderQuiz(container, key, items, opts = {}){
       <div class="explain">
         <div class="verdict" data-verdict></div>
         <div><b>正確答案：</b>${perm.map((oi,k)=>it.a.includes(oi)?L[k]:null).filter(Boolean).join("、")}${showOrig ? `（原題 ${it.a.map(i => L[i]).join("、")}）` : ""}</div>
-        <div><b>解析：</b>${f(it.e)}</div>
+        ${it.dia ? `<div class="sx-card" style="margin:8px 0"><div style="font-weight:700;margin-bottom:6px">圖式解析</div>${it.dia}</div>` : ""}
+        <div><b>${it.dia ? "說明" : "解析"}：</b>${f(it.e)}</div>
         ${showOrig ? `<div class="zh">※ 選項已隨機排列；解析中的 A～D 指原題順序，可對照選項右側的「原」標示。</div>` : ""}
         <div class="tip"><b>${opts.tipLabel || "記憶技巧"}：</b>${f(it.t)}</div>
       </div>`;
@@ -2195,6 +2288,12 @@ function refreshBmcbReview(){
 document.getElementById("bmcb-review-btn").addEventListener("click", renderBmcbReview);
 refreshBmcbReview();
 renderQuiz(document.getElementById("modal-quiz"), "modal", MODAL_QUIZ, {heading:`助動詞模擬考題（${MODAL_QUIZ.length} 題）`, track:false, tipLabel:"解題技巧"});
+MODAL_RW.forEach(it => {
+  it.dia = `${sxChips(it.from)}
+    <div class="sx-arrow"><span class="ar">▼</span><ol>${it.rules.map(r => `<li>${esc(r)}</li>`).join("")}</ol></div>
+    ${sxChips(it.to)}`;
+});
+renderQuiz(document.getElementById("modal-rw-quiz"), "modalRw", MODAL_RW, {heading:`改寫題練習（${MODAL_RW.length} 題）`, track:false, tipLabel:"解題技巧"});
 [["en-sub","en"],["notes-sub","notes"],["bonus-sub","bonus"],["career-sub","career"],["gram-sub","gram"],["bmcb-sub","bmcb"],["modal-sub","modal"]].forEach(([subId, prefix]) => {
   document.querySelectorAll(`#${subId} button`).forEach(b => b.onclick = () => {
     document.querySelectorAll(`#${subId} button`).forEach(x => x.classList.toggle("active", x===b));
@@ -2228,6 +2327,7 @@ GRAM_QUIZ.forEach((it,i) => ALL_Q.push({...it, _k:"gram", _i:i, _src:"英文文�
 TEST_A.forEach((it,i) => ALL_Q.push({...it, _k:"testA", _i:i, _src:"英文小考 配合題"}));
 TEST_B.forEach((it,i) => ALL_Q.push({...it, _k:"testB", _i:i, _src:"英文小考 填空"}));
 MODAL_QUIZ.forEach((it,i) => ALL_Q.push({...it, _k:"modal", _i:i, _src:"助動詞文法"}));
+MODAL_RW.forEach((it,i) => ALL_Q.push({...it, _k:"modalRw", _i:i, _src:"助動詞改寫題"}));
 [[MID_2,"mid2"],[MID_3,"mid3"],[MID_4,"mid4"],[MID_5,"mid5"],[MID_6,"mid6"]].forEach(([arr,k]) => arr.forEach((it,i) => ALL_Q.push({...it, _k:k, _i:i, _src:"一上期中考"})));
 BMCB.forEach((it,i) => ALL_Q.push({...it, _k:"bmcb", _i:i, _src:"商管認證｜" + bmcbCatName(it.cat)}));
 NOTES_QUIZ.forEach((it,i) => ALL_Q.push({...it, _k:"notes", _i:i, _src:"手寫筆記測驗"}));
