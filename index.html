@@ -132,6 +132,25 @@ td.sx-cell{background:var(--bg);padding:10px}
 .md-row{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line)}
 .md-row:first-of-type{border-top:0}
 .md-row .badge{flex:0 0 auto;font-size:.78rem;font-weight:700;border-radius:6px;padding:2px 8px;border:1.5px solid}
+/* 國文圖解 */
+.fl{display:flex;flex-direction:column;align-items:center}
+.fl .st{border:1.5px solid var(--brand);background:var(--brand-soft);border-radius:10px;padding:6px 12px;text-align:center;max-width:100%}
+.fl .st.end{border-color:var(--bad);background:var(--bad-soft);font-weight:700}
+.fl .st.mid{border-color:var(--tip);background:var(--tip-soft)}
+.fl .ar{color:var(--muted);line-height:1.5;font-size:.95rem}
+.fl-note{margin-top:10px;text-align:center;color:var(--bad);font-weight:700}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.cols3 .col{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}
+.cols3 .col h5{margin:0 0 8px;text-align:center;font-size:.98rem}
+.vs2{display:grid;grid-template-columns:1fr auto 1fr;gap:6px 10px;align-items:center}
+.vs2 .l{border:1.5px solid var(--line);border-radius:8px;padding:4px 10px;text-align:center;background:var(--bg)}
+.vs2 .r{border:1.5px solid var(--ok);border-radius:8px;padding:4px 10px;text-align:center;background:var(--ok-soft);font-weight:600}
+.vs2 .h{font-weight:700;color:var(--muted);text-align:center;font-size:.88rem}
+.vs2 .a{color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.9rem;background:var(--bg)}
+.tags.good span{border-color:var(--ok);background:var(--ok-soft)}
+
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 80px}
 #to-top{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;align-items:center;gap:4px;border:1px solid var(--brand);background:var(--brand);color:#fff;font:inherit;font-size:.9rem;font-weight:600;padding:9px 14px;border-radius:999px;cursor:pointer;box-shadow:0 2px 8px rgba(20,30,60,.25);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
 #to-top.show{opacity:1;visibility:visible;transform:none}
@@ -1294,6 +1313,152 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
   <div id="bmcb-review" class="bmcb-part" hidden></div>
 </section>
 
+<!-- ========== 國文 ========== -->
+<section class="page" id="p-chi">
+  <h2>國文：〈散步去吃豬眼睛〉</h2>
+  <p class="zh">依國文課堂投影片整理（課文賞析＋暖身題：蘇東坡的美食詩文）。資料夾中另有 3 張英文情態助動詞投影片，內容已收在「英文 → 助動詞文法」。</p>
+  <div class="sub" id="chi-sub">
+    <button data-s="sum" class="active">重點整理</button>
+    <button data-s="dia">圖式解釋說明</button>
+    <button data-s="quiz">模擬考題</button>
+  </div>
+
+  <div id="chi-sum" class="chi-part">
+    <div class="tip"><b>一句話記全文：</b>「<b>吃的不是豬眼睛，而是自己的童年。</b>」—— 食物成為記憶的入口，童年成為生命的力量。</div>
+
+    <div class="card">
+      <h3>一、為什麼是「散步去吃豬眼睛」？（主旨）</h3>
+      <div class="tablewrap"><table>
+        <tr><th>層次</th><th>內容</th></tr>
+        <tr><td>表面</td><td>散步 ＋ 小吃 ＋ 童年故事</td></tr>
+        <tr><td>深層</td><td>貧窮 ＋ 勞動 ＋ 兄弟情 ＋ 記憶 ＋ 成長</td></tr>
+        <tr><td>最終</td><td><b>食物成為記憶的入口，童年成為生命的力量</b></td></tr>
+      </table></div>
+      <div class="tip"><b>記憶技巧：</b>「<b>表面吃小吃、深層想童年、最後得力量</b>」。老師的最後提問：如果多年後回頭看，你希望自己記住現在的什麼？</div>
+    </div>
+
+    <div class="card">
+      <h3>二、三個最重要的意象</h3>
+      <div class="tablewrap"><table>
+        <tr><th>意象</th><th>意義的發展</th></tr>
+        <tr><td>① 豬眼睛</td><td>食物 → 記憶 → 童年 → 生命力量</td></tr>
+        <tr><td>② 竹筒</td><td>金錢 → 夢想 → 勞動成果 → 童年共同體</td></tr>
+        <tr><td>③ 雨中的哥哥</td><td>電影 → 失落 → 親情 → 永恆記憶</td></tr>
+      </table></div>
+      <p>三個意象共同指向：<b>「什麼才是值得我們一生記住的？」</b></p>
+      <div class="tip"><b>記憶技巧：</b>三意象「<b>吃的（豬眼睛）、存的（竹筒）、看的（雨中哥哥）</b>」。</div>
+    </div>
+
+    <div class="card">
+      <h3>三、「豬眼睛」成為什麼？</h3>
+      <ul>
+        <li><b>第一次</b>：豬眼睛 ＝ 第一次吃得起夜宵的幸福</li>
+        <li><b>後來</b>：豬眼睛 ＝ 兄弟共同的童年</li>
+        <li><b>成年後</b>：豬眼睛 ＝ 重新回到童年的入口</li>
+        <li><b>最後</b>：豬眼睛 ＝ 勞動、親情、記憶與生命力量</li>
+      </ul>
+      <div class="tip"><b>記憶技巧：</b>「<b>幸福 → 共同 → 入口 → 力量</b>」，豬眼睛的意義越長越大。</div>
+    </div>
+
+    <div class="card">
+      <h3>四、從「童年貧窮」到「童年豐富」</h3>
+      <div class="tablewrap"><table>
+        <tr><th>表面上的童年</th><th>作者眼中的童年：「雖然辛苦，卻色澤豐富」</th></tr>
+        <tr><td>貧窮、沒有錢、無法自由吃夜宵、看電影是奢侈、必須自己勞動賺錢</td><td>溪流、山林、稻田、月亮、北極星、蛙鳴、勞動、兄弟情、自己努力換來的幸福</td></tr>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h3>五、電影事件：全文最大的轉折</h3>
+      <p>「我們終於有錢看電影了！」→ 兩塊錢 → 一張電影票一塊五 → 哥哥只能留在戲院外 → 弟弟進去看電影 → 弟弟卻「怎麼也看不下去」→ 跑出戲院 → <b>兄弟在雨中相擁哭泣</b></p>
+      <div class="tip"><b>記憶技巧：</b>錢只夠一張票 —— 「<b>兩塊錢、一塊五</b>」，算術題就是轉折點。</div>
+    </div>
+
+    <div class="card">
+      <h3>六、雨中的哥哥：全文最重要的畫面</h3>
+      <ul>
+        <li>作者記住的不是電影，而是：「哥哥穿著小學卡其制服」「理的光光的頭顱」「淋著雨」「冷清清的背影」。</li>
+        <li>對比：電影內容 → 多年後完全忘記；哥哥的背影 → 「卻永不能忘」。</li>
+        <li><b>我們記住的，往往不是最精彩的事件，而是最有情感重量的時刻。</b></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>七、寫作技巧整理</h3>
+      <div class="tablewrap"><table>
+        <tr><th>技巧</th><th>文中例子</th></tr>
+        <tr><td>① 以小見大</td><td>一個小吃攤 → 一整段童年</td></tr>
+        <tr><td>② 物件寄託情感</td><td>豬眼睛 → 童年、哥哥、勞動、記憶</td></tr>
+        <tr><td>③ 感官描寫</td><td>味道、月亮、北極星、蛙鳴、雨絲、銅板聲</td></tr>
+        <tr><td>④ 動態敘事</td><td>以「散步」串起不同記憶</td></tr>
+        <tr><td>⑤ 對比</td><td>貧窮↔豐富、豬眼睛↔童年、電影↔兄弟情、雨↔記憶、食物↔生命</td></tr>
+      </table></div>
+      <div class="tip"><b>記憶技巧：</b>五技巧口訣「<b>小見大、物寄情、五感寫、走著說、兩相對</b>」。</div>
+    </div>
+
+    <div class="card">
+      <h3>八、暖身題：詩文中描述的是何種食物？（蘇東坡的美食詩文）</h3>
+      <div class="tablewrap"><table>
+        <tr><th>原文</th><th>白話翻譯</th><th>答案</th></tr>
+        <tr><td>「貴者不肯吃，貧者不解煮」</td><td>有錢人不肯吃，窮人不懂得怎麼煮。</td><td><b>豬肉</b>（〈豬肉頌〉）</td></tr>
+        <tr><td>「纖手搓來玉數尋，碧油煎出嫩黃深。夜來春睡無輕重，壓褊佳人纏臂金。」</td><td>纖細的手把潔白如玉的麵條搓成好幾尋長，放進清油中煎成深黃色。夜裡春睡不知輕重，就像壓扁了美人手臂上纏繞的金手環。</td><td><b>寒具（饊子）</b>，油炸的環狀麵食</td></tr>
+        <tr><td>「肉與漿入水與酒並煮，食之甚美，未始有也。又取其大者，炙熟，正爾啖嚼……每戒過子慎勿說，恐北方君子聞之，爭欲為東坡所為，求謫海南，分我此美也。」</td><td>把蠔肉和汁液加水、加酒一起煮，吃起來非常美味，從來沒吃過。又挑大的烤熟，直接大口吃……常告誡兒子蘇過千萬別說出去，怕北方的君子聽到了，爭著學東坡，請求被貶到海南，來分走我這份美食。</td><td><b>生蠔</b>（〈食蠔〉）</td></tr>
+      </table></div>
+      <div class="tip"><b>記憶技巧：</b>「<b>貴不吃貧不煮 → 豬肉；搓＋油煎＋金手環 → 寒具；海南＋炙熟 → 生蠔</b>」。三則都看得出蘇東坡苦中作樂、熱愛生活的豁達。</div>
+    </div>
+  </div>
+
+  <div id="chi-dia" class="chi-part" hidden>
+    <div class="md-grid">
+      <div class="md-card"><h4>① 主旨三層次</h4><div class="fl"><div class="st">表面：散步＋小吃＋童年故事</div><div class="ar">↓</div><div class="st mid">深層：貧窮＋勞動＋兄弟情＋記憶＋成長</div><div class="ar">↓</div><div class="st end">最終：食物成為記憶的入口<br>童年成為生命的力量</div></div></div>
+      <div class="md-card"><h4>② 「豬眼睛」成為什麼？</h4><div class="fl"><div class="st">第一次：吃得起夜宵的幸福</div><div class="ar">↓</div><div class="st mid">後來：兄弟共同的童年</div><div class="ar">↓</div><div class="st mid">成年後：重新回到童年的入口</div><div class="ar">↓</div><div class="st end">最後：勞動、親情、記憶與生命力量</div></div><div class="fl-note">吃的不是豬眼睛，而是自己的童年。</div></div>
+      <div class="md-card" style="grid-column:1/-1"><h4>③ 三個最重要的意象</h4>
+        <div class="cols3">
+          <div class="col"><h5>① 豬眼睛</h5><div class="fl"><div class="st">食物</div><div class="ar">↓</div><div class="st mid">記憶</div><div class="ar">↓</div><div class="st mid">童年</div><div class="ar">↓</div><div class="st end">生命力量</div></div></div>
+          <div class="col"><h5>② 竹筒</h5><div class="fl"><div class="st">金錢</div><div class="ar">↓</div><div class="st mid">夢想</div><div class="ar">↓</div><div class="st mid">勞動成果</div><div class="ar">↓</div><div class="st end">童年共同體</div></div></div>
+          <div class="col"><h5>③ 雨中的哥哥</h5><div class="fl"><div class="st">電影</div><div class="ar">↓</div><div class="st mid">失落</div><div class="ar">↓</div><div class="st mid">親情</div><div class="ar">↓</div><div class="st end">永恆記憶</div></div></div>
+        </div>
+        <div class="fl-note">三個意象共同指向：「什麼才是值得我們一生記住的？」</div>
+      </div>
+      <div class="md-card"><h4>④ 電影事件：全文最大的轉折</h4><div class="fl"><div class="st">「我們終於有錢看電影了！」</div><div class="ar">↓</div><div class="st mid">兩塊錢</div><div class="ar">↓</div><div class="st mid">一張電影票：一塊五</div><div class="ar">↓</div><div class="st mid">哥哥只能留在戲院外</div><div class="ar">↓</div><div class="st mid">弟弟進去看電影</div><div class="ar">↓</div><div class="st mid">弟弟卻「怎麼也看不下去」</div><div class="ar">↓</div><div class="st mid">跑出戲院</div><div class="ar">↓</div><div class="st end">兄弟在雨中相擁哭泣</div></div></div>
+      <div class="md-card"><h4>⑤ 雨中的哥哥：記住什麼？</h4>
+        <div class="vs2">
+          <div class="h">電影內容</div><div></div><div class="h">哥哥的背影</div>
+          <div class="l">多年後完全忘記</div><div class="a">vs</div><div class="r">「卻永不能忘」</div>
+        </div>
+        <div class="tags" style="margin-top:10px"><span>哥哥穿著小學卡其制服</span><span>理的光光的頭顱</span><span>淋著雨</span><span>冷清清的背影</span></div>
+        <div class="fl-note">我們記住的，往往不是最精彩的事件，<br>而是最有情感重量的時刻。</div>
+      </div>
+      <div class="md-card"><h4>⑥ 從「童年貧窮」到「童年豐富」</h4>
+        <div class="h" style="font-weight:700;color:var(--muted);font-size:.88rem;margin-bottom:6px">表面上，童年：</div>
+        <div class="tags"><span>貧窮</span><span>沒有錢</span><span>無法自由吃夜宵</span><span>看電影是奢侈</span><span>必須自己勞動賺錢</span></div>
+        <div class="fl"><div class="ar" style="font-size:1.3rem">↓</div></div>
+        <div style="font-weight:700;color:var(--ok);font-size:.88rem;margin-bottom:6px">作者卻說：「雖然辛苦，卻色澤豐富的童年。」</div>
+        <div class="tags good"><span>溪流</span><span>山林</span><span>稻田</span><span>月亮</span><span>北極星</span><span>蛙鳴</span><span>勞動</span><span>兄弟情</span><span>自己努力換來的幸福</span></div>
+      </div>
+      <div class="md-card"><h4>⑦ 對比：表面 → 深層</h4>
+        <div class="vs2">
+          <div class="h">表面</div><div></div><div class="h">深層</div>
+          <div class="l">貧窮</div><div class="a">→</div><div class="r">豐富</div>
+          <div class="l">豬眼睛</div><div class="a">→</div><div class="r">童年</div>
+          <div class="l">電影</div><div class="a">→</div><div class="r">兄弟情</div>
+          <div class="l">雨</div><div class="a">→</div><div class="r">記憶</div>
+          <div class="l">食物</div><div class="a">→</div><div class="r">生命</div>
+        </div>
+      </div>
+      <div class="md-card"><h4>⑧ 寫作技巧五招</h4>
+        <div class="md-row"><span class="badge" style="color:var(--brand);border-color:var(--brand)">以小見大</span><div>一個小吃攤 → 一整段童年</div></div>
+        <div class="md-row"><span class="badge" style="color:var(--tip);border-color:var(--tip)">物件寄託情感</span><div>豬眼睛 → 童年、哥哥、勞動、記憶</div></div>
+        <div class="md-row"><span class="badge" style="color:var(--ok);border-color:var(--ok)">感官描寫</span><div>味道、月亮、北極星、蛙鳴、雨絲、銅板聲</div></div>
+        <div class="md-row"><span class="badge" style="color:var(--muted);border-color:var(--muted)">動態敘事</span><div>「散步」串起不同記憶</div></div>
+        <div class="md-row"><span class="badge" style="color:var(--bad);border-color:var(--bad)">對比</span><div>表面的貧窮 ↔ 深層的豐富</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="chi-quiz" class="chi-part" hidden></div>
+</section>
+
 <!-- ========== 加分題 ========== -->
 <section class="page" id="p-bonus">
   <h2>加分題：公司行號常見部門英文縮寫</h2>
@@ -1490,6 +1655,33 @@ const MODAL_QUIZ = [
  {q:"情態助動詞的「過去式形式」（could、would、might）可以表示？（複選）",zh:"",o:["比較客氣、有禮貌","一定是過去發生的事","可能性比較小","語氣比較強硬"],a:[0,2],e:"依課堂投影片：過去式形式表示比較客氣、比較有禮貌，也表示可能性比較小；不一定指過去，語氣也不會更強硬。",t:"過去式形式 ＝ 更客氣、更不確定。"},
  {q:"「Would you open the door?」的 would 在這裡表示？",zh:"可以請你開門嗎？",o:["委婉、禮貌的請求","過去習慣","強烈推測","義務"],a:[0],e:"Would you…? 是禮貌性的請求。",t:"Would you…? ＝ 客氣地拜託別人。"},
  {q:"「She should not go to school late.」的縮寫寫法是？",zh:"她不應該上學遲到。",o:["She shouldn't go to school late.","She shouldnt' go to school late.","She don't should go to school late.","She not should go to school late."],a:[0],e:"should not 縮寫為 shouldn't，撇號放在 n 和 t 中間（代替 o）。",t:"縮寫的撇號放在被省略的字母位置：should n(o)t → shouldn't。"}
+];
+
+/* ===== 國文：〈散步去吃豬眼睛〉模擬考題 ===== */
+const CHI_QUIZ = [
+ {q:"「貴者不肯吃，貧者不解煮」描述的是哪一種食物？",zh:"有錢人不肯吃，窮人不懂得怎麼煮。",o:["豬肉","羊肉","生蠔","寒具（饊子）"],a:[0],e:"出自蘇軾〈豬肉頌〉。宋代豬肉便宜，富人看不上、窮人又不會煮；蘇軾用少水慢火燉煮，就是「東坡肉」的由來。",t:"「貴的不吃、窮的不會煮」→ 便宜卻難煮的豬肉。"},
+ {q:"「纖手搓來玉數尋，碧油煎出嫩黃深。夜來春睡無輕重，壓褊佳人纏臂金。」描述的是哪一種食物？",zh:"纖細的手把潔白如玉的麵條搓成好幾尋長，放進清油中煎成深黃色；夜裡春睡不知輕重，就像壓扁了美人手臂上的金手環。",o:["寒具（饊子，油炸麵食）","湯圓","豬肉","生蠔"],a:[0],e:"蘇軾〈寒具〉詩。「搓來」「碧油煎出」點出是油炸的麵食；「纏臂金」比喻它像環狀的金手環，寒具就是饊子。",t:"找關鍵動作：搓 ＋ 油煎 ＋ 像手環 → 油炸麵食。"},
+ {q:"「肉與漿入水與酒並煮，食之甚美……求謫海南，分我此美也。」描述的是哪一種食物？",zh:"把蠔肉和汁液加水、加酒一起煮，非常美味……怕北方的君子爭著請求被貶到海南，來分走我這份美食。",o:["生蠔","豬肉","魚","螃蟹"],a:[0],e:"蘇軾〈食蠔〉，寫於被貶到海南時。海邊盛產蠔，煮、烤都美味。",t:"地點「海南」＋ 海邊美食 → 蠔。"},
+ {q:"「每戒過子慎勿說，恐北方君子聞之，爭欲為東坡所為，求謫海南，分我此美也」表現了蘇軾怎樣的態度？",zh:"常告誡兒子蘇過千萬別說出去，怕北方的君子聽到了，爭著學東坡請求被貶到海南，來分走我這份美食。",o:["苦中作樂、幽默豁達","憤怒不平","悲傷絕望","炫耀富有"],a:[0],e:"被貶到偏遠的海南本來是苦事，蘇軾卻開玩笑說怕別人搶著被貶來分美食，展現幽默與豁達。",t:"把「被貶」說成「搶著要去」→ 苦中作樂的幽默。"},
+ {q:"〈散步去吃豬眼睛〉中，「豬眼睛」最後象徵什麼？",o:["勞動、親情、記憶與生命力量","貧窮的恥辱","昂貴的美食","父母的嚴厲"],a:[0],e:"豬眼睛的意義層層加深：吃得起夜宵的幸福 → 兄弟共同的童年 → 回到童年的入口 → 最後成為勞動、親情、記憶與生命力量。",t:"看「最後」兩個字，就找意義最大、最深的選項。"},
+ {q:"老師總結：「吃的不是豬眼睛，而是＿＿＿」",o:["自己的童年","家鄉的小吃","哥哥的零用錢","夜市文化"],a:[0],e:"豬眼睛是一把鑰匙，吃它其實是回到自己的童年。",t:"食物是「記憶的入口」→ 入口通往童年。"},
+ {q:"「豬眼睛」的意義變化，正確的順序是？",fix:true,o:["吃得起夜宵的幸福 → 兄弟共同的童年 → 回到童年的入口 → 勞動、親情、記憶與生命力量","兄弟共同的童年 → 吃得起夜宵的幸福 → 生命力量 → 回到童年的入口","回到童年的入口 → 吃得起夜宵的幸福 → 兄弟共同的童年 → 生命力量","生命力量 → 回到童年的入口 → 兄弟共同的童年 → 吃得起夜宵的幸福"],a:[0],e:"依時間發展：第一次（幸福）→ 後來（兄弟共同童年）→ 成年後（回到童年的入口）→ 最後（生命力量）。",t:"「幸福 → 共同 → 入口 → 力量」，跟著年紀長大。"},
+ {q:"下列何者「不是」老師歸納的三個最重要意象？",o:["豬眼睛","竹筒","雨中的哥哥","北極星"],a:[3],e:"三個最重要的意象是豬眼睛、竹筒、雨中的哥哥；北極星屬於感官描寫中的景物。",t:"三意象：吃的、存的、看的。"},
+ {q:"「竹筒」這個意象的發展，何者正確？",fix:true,o:["金錢 → 夢想 → 勞動成果 → 童年共同體","夢想 → 金錢 → 童年共同體 → 勞動成果","勞動成果 → 金錢 → 夢想 → 童年共同體","金錢 → 勞動成果 → 夢想 → 失落"],a:[0],e:"竹筒先是存錢的工具（金錢），代表想看電影的夢想，裡面的錢是勞動成果，最後成為兄弟共同擁有的童年記憶。",t:"竹筒 ＝ 撲滿：存錢 → 存夢想 → 存汗水 → 存兄弟情。"},
+ {q:"「雨中的哥哥」意象的發展，何者正確？",fix:true,o:["電影 → 失落 → 親情 → 永恆記憶","親情 → 電影 → 失落 → 永恆記憶","電影 → 親情 → 失落 → 生命力量","失落 → 電影 → 永恆記憶 → 親情"],a:[0],e:"因為電影票只夠一張，哥哥留在雨中（失落），弟弟感受到哥哥的犧牲（親情），這個畫面成為一生忘不了的記憶。",t:"看電影 → 少一張票 → 感受愛 → 永遠記得。"},
+ {q:"電影事件中，哥哥為什麼只能留在戲院外？",o:["兩塊錢只夠買一張一塊五的電影票","哥哥不喜歡看電影","哥哥要去工作","戲院已經客滿"],a:[0],e:"兄弟只有兩塊錢，一張票就要一塊五，只買得起一張，哥哥把機會讓給弟弟。",t:"算術題：2 元 ÷ 1.5 元 ＝ 只能買 1 張。"},
+ {q:"電影事件最後的結局是？",o:["兄弟在雨中相擁哭泣","兄弟一起看完電影","弟弟把票讓給哥哥","兩人一起去吃豬眼睛"],a:[0],e:"弟弟在戲院裡「怎麼也看不下去」，跑出戲院，兄弟在雨中相擁哭泣。",t:"雨 ＋ 哭泣 ＝ 全文情感最高點。"},
+ {q:"作者說，多年後記住的不是電影，而是哪些畫面？（複選）",o:["哥哥穿著小學卡其制服","理的光光的頭顱","淋著雨、冷清清的背影","電影精彩的結局"],a:[0,1,2],e:"電影內容多年後完全忘記；哥哥穿制服、光頭、淋雨、冷清清的背影「卻永不能忘」。",t:"記住的是「人」，不是「電影」。"},
+ {q:"「雨中的哥哥」這個畫面帶出的道理是？",o:["我們記住的往往不是最精彩的事件，而是最有情感重量的時刻","看電影一定要兩個人一起","下雨天不應該出門","貧窮的人不能看電影"],a:[0],e:"電影本身最精彩卻被忘記，哥哥淋雨的背影最有情感重量，所以永遠記得。",t:"記憶的重量 ＝ 情感的重量。"},
+ {q:"「一個小吃攤 → 一整段童年」運用的寫作技巧是？",o:["以小見大","對比","感官描寫","動態敘事"],a:[0],e:"從一個小小的小吃攤，寫出一整段童年，就是以小見大。",t:"小東西 → 大意義 ＝ 以小見大。"},
+ {q:"「豬眼睛 → 童年、哥哥、勞動、記憶」運用的寫作技巧是？",o:["物件寄託情感","動態敘事","感官描寫","倒敘法"],a:[0],e:"把情感寄託在「豬眼睛」這個物件上，就是物件寄託情感（託物寄情）。",t:"一個「東西」裝滿「感情」＝ 託物寄情。"},
+ {q:"作者用「散步」串起不同的記憶，這是哪一種寫作技巧？",o:["動態敘事","以小見大","對比","物件寄託情感"],a:[0],e:"一邊走（散步）一邊回想，讓記憶跟著移動展開，就是動態敘事。",t:"邊走邊說 ＝ 動態敘事。"},
+ {q:"文中寫到味道、月亮、北極星、蛙鳴、雨絲、銅板聲，屬於哪一種寫作技巧？",o:["感官描寫","對比","動態敘事","以小見大"],a:[0],e:"味道（味覺）、月亮與北極星（視覺）、蛙鳴、雨絲、銅板聲（聽覺），都是感官描寫。",t:"看到「聽、看、吃」的細節 → 感官描寫。"},
+ {q:"下列「表面 → 深層」的對比，哪些正確？（複選）",o:["貧窮 → 豐富","電影 → 兄弟情","雨 → 記憶","豬眼睛 → 昂貴的美食"],a:[0,1,2],e:"投影片的對比是：貧窮→豐富、豬眼睛→童年、電影→兄弟情、雨→記憶、食物→生命。豬眼睛代表童年，不是昂貴美食。",t:"深層的一定是「情感或生命」，不會是物質。"},
+ {q:"作者說童年「雖然辛苦，卻色澤豐富」，下列何者「不是」豐富的來源？",o:["溪流、山林、稻田","蛙鳴與月亮","兄弟情與勞動","可以自由吃夜宵"],a:[3],e:"「無法自由吃夜宵」是表面上的貧窮；自然景物、兄弟情、勞動與努力換來的幸福才是豐富的來源。",t:"豐富來自「自然＋情感＋努力」，不是錢。"},
+ {q:"下列何者「不是」表面上童年的樣子？",o:["貧窮、沒有錢","看電影是奢侈","必須自己勞動賺錢","每天都能吃夜宵"],a:[3],e:"表面上的童年是貧窮、沒錢、無法自由吃夜宵、看電影是奢侈、要自己勞動賺錢。",t:"表面＝缺錢；「每天吃夜宵」是有錢才辦得到。"},
+ {q:"題目「散步去吃豬眼睛」最深層的意義是？",o:["食物成為記憶的入口，童年成為生命的力量","介紹家鄉好吃的小吃","提倡散步對健康有益","批評社會的貧富差距"],a:[0],e:"表面是散步、小吃、童年故事，深層是貧窮、勞動、兄弟情、記憶、成長，最終指向「食物成為記憶的入口，童年成為生命的力量」。",t:"主旨題選「最深、最有生命意義」的那一個。"},
+ {q:"三個意象（豬眼睛、竹筒、雨中的哥哥）共同指向的問題是？",o:["什麼才是值得我們一生記住的？","怎樣才能賺到錢？","豬眼睛要怎麼煮才好吃？","電影好不好看？"],a:[0],e:"三個意象都在回答同一件事：值得一生記住的，是有情感重量的人與時刻。",t:"全文關鍵字：記憶、記住。"}
 ];
 
 /* ===== 助動詞文法：改寫題練習（解析為圖式） =====
@@ -2072,7 +2264,7 @@ function renderQuiz(container, key, items, opts = {}){
     card.className = "card q";
     card.innerHTML = `
       ${opts.review ? `<label class="rv"><input type="checkbox" data-rid="${id}"${(store.review||{})[id]?" checked":""}> 需再複習</label>` : ""}
-      <div class="qhead"><span class="num">${opts.numOf ? opts.numOf(it) : n+1}.</span><div>${f(it.q)}${multi?'<span class="tag">複選</span>':''}${opts.srcLabel?`<span class="tag">${esc(opts.srcLabel(it))}</span>`:''}${it.zh?`<div class="zh">中譯：${f(it.zh)}</div>`:''}</div></div>
+      <div class="qhead"><span class="num">${opts.numOf ? opts.numOf(it) : n+1}.</span><div>${f(it.q)}${multi?'<span class="tag">複選</span>':''}${opts.srcLabel?`<span class="tag">${esc(opts.srcLabel(it))}</span>`:''}${it.zh?`<div class="zh">${opts.zhLabel || "中譯"}：${f(it.zh)}</div>`:''}</div></div>
       <div class="opts">${perm.map((oi,k)=>`<button class="opt" data-oi="${oi}"><span class="letter">${L[k]}</span><span>${f(it.o[oi])}</span>${showOrig ? `<span class="orig">原 ${L[oi]}</span>` : ""}</button>`).join("")}</div>
       ${multi?'<button class="btn primary" data-submit disabled>送出答案</button>':''}
       <div class="explain">
@@ -2153,7 +2345,7 @@ function refreshWrongCount(){
 
 /* ===== 分頁 ===== */
 /* 上排主分頁；「ccs」底下再分子分頁 */
-const TABS = [["ccs","CCS Generative AI Foundations 考古題"],["en","英文"],["notes","手寫筆記整理"],["career","生涯規劃與發展"],["bmcb","商業管理概論暨認證"],["bonus","加分題"]];
+const TABS = [["ccs","CCS Generative AI Foundations 考古題"],["en","英文"],["chi","國文"],["notes","手寫筆記整理"],["career","生涯規劃與發展"],["bmcb","商業管理概論暨認證"],["bonus","加分題"]];
 const CCS_SUB = [["summary","重點整理"],["c1",BANK.c1.short],["c2",BANK.c2.short],["c3",BANK.c3.short],["c4",BANK.c4.short],["wrong","錯題本"]];
 const isCcs = id => CCS_SUB.some(t => t[0] === id);
 const PAGE_IDS = TABS.map(t => t[0]).filter(x => x !== "ccs").concat(CCS_SUB.map(t => t[0]));
@@ -2293,8 +2485,9 @@ MODAL_RW.forEach(it => {
     <div class="sx-arrow"><span class="ar">▼</span><ol>${it.rules.map(r => `<li>${esc(r)}</li>`).join("")}</ol></div>
     ${sxChips(it.to)}`;
 });
+renderQuiz(document.getElementById("chi-quiz"), "chi", CHI_QUIZ, {heading:`〈散步去吃豬眼睛〉模擬考題（${CHI_QUIZ.length} 題）`, track:false, tipLabel:"解題技巧", zhLabel:"白話翻譯"});
 renderQuiz(document.getElementById("modal-rw-quiz"), "modalRw", MODAL_RW, {heading:`改寫題練習（${MODAL_RW.length} 題）`, track:false, tipLabel:"解題技巧"});
-[["en-sub","en"],["notes-sub","notes"],["bonus-sub","bonus"],["career-sub","career"],["gram-sub","gram"],["bmcb-sub","bmcb"],["modal-sub","modal"]].forEach(([subId, prefix]) => {
+[["en-sub","en"],["notes-sub","notes"],["bonus-sub","bonus"],["career-sub","career"],["gram-sub","gram"],["bmcb-sub","bmcb"],["modal-sub","modal"],["chi-sub","chi"]].forEach(([subId, prefix]) => {
   document.querySelectorAll(`#${subId} button`).forEach(b => b.onclick = () => {
     document.querySelectorAll(`#${subId} button`).forEach(x => x.classList.toggle("active", x===b));
     document.querySelectorAll(`.${prefix}-part`).forEach(p => p.hidden = p.id !== `${prefix}-${b.dataset.s}`);
@@ -2310,13 +2503,13 @@ document.getElementById("copy-prompt").onclick = async (e) => {
 refreshWrongCount();
 
 /* ===== 關鍵字搜尋 ===== */
-const SUMMARY_SNIPPETS = [...document.querySelectorAll("#p-summary li, #p-summary tr, #p-summary .tip, #en-pron .tip, #en-verb tr, #en-verb .tip, #p-notes tr, #p-notes li, #p-notes .tip, #notes-prompt, #p-bonus tr, #p-bonus li, #career-summary li, #career-summary tr, #career-summary .tip, #gram-subj tr, #gram-subj li, #gram-subj .tip, #gram-ques tr, #gram-ques .tip, #gram-rule tr, #gram-rule li, #gram-rule .tip, #gram-test tr, #gram-test .tip, #en-mid > .card tr:not(.sx-row), #en-mid > .card .tip, #modal-sum tr, #modal-sum li, #modal-sum .tip,#bmcb-summary li, #bmcb-summary tr, #bmcb-summary .tip")]
+const SUMMARY_SNIPPETS = [...document.querySelectorAll("#p-summary li, #p-summary tr, #p-summary .tip, #en-pron .tip, #en-verb tr, #en-verb .tip, #p-notes tr, #p-notes li, #p-notes .tip, #notes-prompt, #p-bonus tr, #p-bonus li, #career-summary li, #career-summary tr, #career-summary .tip, #gram-subj tr, #gram-subj li, #gram-subj .tip, #gram-ques tr, #gram-ques .tip, #gram-rule tr, #gram-rule li, #gram-rule .tip, #gram-test tr, #gram-test .tip, #en-mid > .card tr:not(.sx-row), #en-mid > .card .tip, #modal-sum tr, #modal-sum li, #modal-sum .tip, #chi-sum tr, #chi-sum li, #chi-sum .tip,#bmcb-summary li, #bmcb-summary tr, #bmcb-summary .tip")]
   .filter(el => !el.querySelector("th"))
   .map(el => {
     const sec = el.closest("section");
     const card = el.closest(".card");
     const h = card && card.querySelector("h3");
-    const page = sec.id === "p-summary" ? "重點整理" : sec.id === "p-notes" ? "手寫筆記" : sec.id === "p-bonus" ? "加分題" : sec.id === "p-career" ? "生涯規劃" : sec.id === "p-bmcb" ? "商管認證" : "英文";
+    const page = sec.id === "p-summary" ? "重點整理" : sec.id === "p-notes" ? "手寫筆記" : sec.id === "p-bonus" ? "加分題" : sec.id === "p-career" ? "生涯規劃" : sec.id === "p-bmcb" ? "商管認證" : sec.id === "p-chi" ? "國文" : "英文";
     const text = el.tagName === "TR" ? [...el.cells].map(c => c.textContent.trim()).join(" ｜ ") : el.textContent;
     return {text: text.replace(/\s+/g, " ").trim(), src: page + (h ? "｜" + h.textContent : "")};
   });
@@ -2328,6 +2521,7 @@ TEST_A.forEach((it,i) => ALL_Q.push({...it, _k:"testA", _i:i, _src:"英文小考
 TEST_B.forEach((it,i) => ALL_Q.push({...it, _k:"testB", _i:i, _src:"英文小考 填空"}));
 MODAL_QUIZ.forEach((it,i) => ALL_Q.push({...it, _k:"modal", _i:i, _src:"助動詞文法"}));
 MODAL_RW.forEach((it,i) => ALL_Q.push({...it, _k:"modalRw", _i:i, _src:"助動詞改寫題"}));
+CHI_QUIZ.forEach((it,i) => ALL_Q.push({...it, _k:"chi", _i:i, _src:"國文"}));
 [[MID_2,"mid2"],[MID_3,"mid3"],[MID_4,"mid4"],[MID_5,"mid5"],[MID_6,"mid6"]].forEach(([arr,k]) => arr.forEach((it,i) => ALL_Q.push({...it, _k:k, _i:i, _src:"一上期中考"})));
 BMCB.forEach((it,i) => ALL_Q.push({...it, _k:"bmcb", _i:i, _src:"商管認證｜" + bmcbCatName(it.cat)}));
 NOTES_QUIZ.forEach((it,i) => ALL_Q.push({...it, _k:"notes", _i:i, _src:"手寫筆記測驗"}));
