@@ -1360,6 +1360,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
     <button data-s="c4">考綱四</button>
     <button data-s="all">完整題庫（80 題）</button>
     <button data-s="multi" id="ab-multi-btn">複選題</button>
+    <button data-s="wrong" id="ab-wrong-btn">錯題本 (0)</button>
     <button data-s="review" id="ab-review-btn">需再複習 (0)</button>
   </div>
   <div id="ab-c1" class="ab-part"></div>
@@ -1368,6 +1369,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
   <div id="ab-c4" class="ab-part" hidden></div>
   <div id="ab-all" class="ab-part" hidden></div>
   <div id="ab-multi" class="ab-part" hidden></div>
+  <div id="ab-wrong" class="ab-part" hidden></div>
   <div id="ab-review" class="ab-part" hidden></div>
 </section>
 
@@ -2629,6 +2631,7 @@ function renderWrong(){
 function refreshWrongCount(){
   const b = document.querySelector('#ccs-sub button[data-p="wrong"]');
   if(b) b.textContent = `錯題本 (${wrongItems().length})`;
+  if(typeof refreshAbWrong === "function") refreshAbWrong();
 }
 
 /* ===== 分頁 ===== */
@@ -2828,8 +2831,22 @@ function renderAbMulti(){
   document.getElementById("ab-multi-btn").textContent = `複選題（${items.length} 題）`;
   renderQuiz(document.getElementById("ab-multi"), "ab", items, abOpts({heading:`複選題（${items.length} 題）`, srcLabel: it => abCatName(it.cat).split("：")[0]}));
 }
-function rerenderAb(){ [1,2,3,4].forEach(renderAbCat); renderAbAll(); renderAbMulti(); renderAbReview(); }
+function rerenderAb(){ [1,2,3,4].forEach(renderAbCat); renderAbAll(); renderAbMulti(); renderAbWrong(); renderAbReview(); }
 [1,2,3,4].forEach(renderAbCat); renderAbAll(); renderAbMulti();
+function renderAbWrong(){
+  const w = store.wrong || {};
+  const items = AB.filter(q => w[`ab-${q._i}`]);
+  const el = document.getElementById("ab-wrong");
+  if(!items.length){ el.innerHTML = `<h2>錯題本</h2><div class="card">目前沒有錯題。在各考綱、完整題庫或複選題作答時答錯的題目，會自動收錄在這裡；之後答對就會移除。</div>`; return; }
+  renderQuiz(el, "ab", items, abOpts({heading:`錯題本（${items.length} 小題）`, srcLabel: it => abCatName(it.cat).split("：")[0]}));
+}
+function refreshAbWrong(){
+  const w = store.wrong || {};
+  const b = document.getElementById("ab-wrong-btn");
+  if(b) b.textContent = `錯題本 (${AB.filter(q => w[`ab-${q._i}`]).length})`;
+}
+document.getElementById("ab-wrong-btn").addEventListener("click", renderAbWrong);
+refreshAbWrong();
 document.getElementById("ab-review-btn").addEventListener("click", renderAbReview);
 refreshAbReview();
 renderQuiz(document.getElementById("chi-quiz"), "chi", CHI_QUIZ, {heading:`〈散步去吃豬眼睛〉模擬考題（${CHI_QUIZ.length} 題）`, track:false, tipLabel:"解題技巧", zhLabel:"白話翻譯"});
