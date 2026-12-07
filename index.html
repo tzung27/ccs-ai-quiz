@@ -114,6 +114,24 @@ td.sx-cell{background:var(--bg);padding:10px}
 .sx-zh{color:var(--muted);font-size:.88rem;margin-top:6px}
 .sx-bad{margin-top:8px;font-size:.88rem;color:var(--bad)}
 .sx-bad s{opacity:.85}
+/* 助動詞圖解 */
+.md-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.md-card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px}
+.md-card h4{margin:0 0 10px;font-size:1rem}
+.md-formula{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px}
+.md-formula .plus{color:var(--muted);font-weight:700}
+.md-bar{margin:10px 0}
+.md-bar .lab{display:flex;justify-content:space-between;font-size:.9rem;font-weight:600}
+.md-bar .track{height:10px;border-radius:6px;background:var(--line);margin:4px 0}
+.md-bar .fill{height:100%;border-radius:6px}
+.md-bar .ex{font-size:.9rem}
+.md-vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.92rem}
+.md-vs .h{font-weight:700;color:var(--muted);font-size:.85rem}
+.md-vs .ok{color:var(--ok)}
+.md-vs .ng{color:var(--bad)}
+.md-row{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line)}
+.md-row:first-of-type{border-top:0}
+.md-row .badge{flex:0 0 auto;font-size:.78rem;font-weight:700;border-radius:6px;padding:2px 8px;border:1.5px solid}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 80px}
 #to-top{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;align-items:center;gap:4px;border:1px solid var(--brand);background:var(--brand);color:#fff;font:inherit;font-size:.9rem;font-weight:600;padding:9px 14px;border-radius:999px;cursor:pointer;box-shadow:0 2px 8px rgba(20,30,60,.25);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
 #to-top.show{opacity:1;visibility:visible;transform:none}
@@ -248,6 +266,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
     <button data-s="quiz">考題</button>
     <button data-s="gram">主動詞、疑問句、文法</button>
     <button data-s="mid">一上第一次期中考考古題</button>
+    <button data-s="modal">助動詞文法</button>
   </div>
 
   <div id="en-pron" class="en-part">
@@ -346,6 +365,192 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
   </div>
 
   <div id="en-quiz" class="en-part" hidden></div>
+
+  <!-- 助動詞文法 -->
+  <div id="en-modal" class="en-part" hidden>
+    <div class="tip"><b>本單元：</b>情態助動詞（Modal Verbs）—— can、could、may、might、must、ought to、shall、should、will、would。依課堂投影片整理，先讀重點、再看圖解，最後做模擬考題。</div>
+    <div class="sub" id="modal-sub">
+      <button data-s="sum" class="active">重點整理</button>
+      <button data-s="dia">圖式解釋說明</button>
+      <button data-s="quiz">模擬考題</button>
+    </div>
+
+    <!-- 重點整理 -->
+    <div id="modal-sum" class="modal-part">
+      <div class="card">
+        <h3>1. 十個情態助動詞與主要用途</h3>
+        <div class="tablewrap"><table>
+          <tr><th>助動詞</th><th>主要用途</th><th>例句（翻譯）</th></tr>
+          <tr><td><b>can</b></td><td>能力、許可</td><td>I can swim.<br><span class="zh">我會游泳。</span></td></tr>
+          <tr><td><b>could</b></td><td>過去的能力、委婉請求、可能性</td><td>Could you help me?<br><span class="zh">可以請你幫我嗎？</span></td></tr>
+          <tr><td><b>may</b></td><td>許可、可能性</td><td>It may rain.<br><span class="zh">可能會下雨。</span></td></tr>
+          <tr><td><b>might</b></td><td>可能性（微弱）</td><td>He might be late.<br><span class="zh">他可能會遲到。</span></td></tr>
+          <tr><td><b>must</b></td><td>義務、強烈推測；must not ＝ 禁止</td><td>You must follow the rules.<br><span class="zh">你必須遵守規定。</span></td></tr>
+          <tr><td><b>ought to</b></td><td>責任、義務（應該）；可能性</td><td>You ought to exercise.<br><span class="zh">你應該運動。</span></td></tr>
+          <tr><td><b>should</b></td><td>建議、預期（應該）</td><td>You should exercise.<br><span class="zh">你應該運動。</span></td></tr>
+          <tr><td><b>shall</b></td><td>提議、正式規定（較正式）</td><td>Shall we begin?<br><span class="zh">我們開始好嗎？</span></td></tr>
+          <tr><td><b>will</b></td><td>未來、意願、承諾</td><td>I will call you.<br><span class="zh">我會打電話給你。</span></td></tr>
+          <tr><td><b>would</b></td><td>委婉請求、假設、過去習慣</td><td>Would you open the door?<br><span class="zh">可以請你開門嗎？</span></td></tr>
+        </table></div>
+        <div class="tip"><b>記憶技巧：</b>「<b>can 能、may 可、must 必、should 該、will 將</b>」。<b>ought 一定要跟 to 一起用</b>，把 ought to 當成一個字。</div>
+      </div>
+
+      <div class="card">
+        <h3>2. 情態助動詞的五大文法規則</h3>
+        <div class="tablewrap"><table>
+          <tr><th>規則</th><th>正確 ✓</th><th>錯誤 ✗</th></tr>
+          <tr><td>① 後面接<b>原形動詞</b>（不帶 to）</td><td>He can <b>play</b> basketball.<br><span class="zh">他會打籃球。</span><br>You should <b>study</b> hard.<br><span class="zh">你應該用功讀書。</span></td><td>He can <s>plays</s> basketball.<br>You should <s>to</s> study hard.<br>She must <s>finishes</s> her homework.</td></tr>
+          <tr><td>② <b>不受主詞人稱影響</b>，不加 s</td><td>He <b>can play</b> tennis.<br><span class="zh">他會打網球。</span></td><td>He <s>cans</s> play tennis.<br>He can <s>plays</s> tennis.</td></tr>
+          <tr><td>③ 否定句：直接在後面加 <b>not</b></td><td>I <b>cannot</b> swim.<br><span class="zh">我不會游泳。</span></td><td>I <s>don't can</s> swim.</td></tr>
+          <tr><td>④ 疑問句：直接<b>移到句首</b>，不用 do / does / did</td><td><b>Can</b> you speak English?<br><span class="zh">你會說英文嗎？</span></td><td><s>Do you can</s> speak English?<br><s>Does he should</s> go to the hospital?</td></tr>
+          <tr><td>⑤ <b>兩個</b>情態助動詞<b>不能連用</b></td><td>I will <b>be able to</b> swim.<br>She will <b>have to</b> work.<br>He may <b>be able to</b> come.</td><td>I <s>will can</s> swim.<br>She <s>will must</s> work.<br>He <s>may can</s> come.</td></tr>
+        </table></div>
+        <div class="tip"><b>記憶技巧：</b>五大規則口訣「<b>原形、不加 s、not 跟後、問句搬前、不能疊</b>」。要連用時，can 換成 <b>be able to</b>、must 換成 <b>have to</b>。</div>
+      </div>
+
+      <div class="card">
+        <h3>3. 三種句型</h3>
+        <div class="tablewrap"><table>
+          <tr><th>句型</th><th>公式</th><th>例句（翻譯）</th></tr>
+          <tr><td>肯定句</td><td>主詞 ＋ 情態助動詞 ＋ 原形動詞 ＋ …</td><td>You should practice speaking English more.<br><span class="zh">你應該多練習說英文。</span><br>We could reach our new client via Skype.<br><span class="zh">我們可以透過 Skype 聯絡新客戶。</span></td></tr>
+          <tr><td>否定句</td><td>主詞 ＋ 情態助動詞 ＋ <b>not</b> ＋ 原形動詞 ＋ …</td><td>You must not (= mustn't) open other people's wallet.<br><span class="zh">你不可以打開別人的皮夾。</span><br>She should not (= shouldn't) go to school late.<br><span class="zh">她不應該上學遲到。</span></td></tr>
+          <tr><td>疑問句</td><td>情態助動詞 ＋ 主詞 ＋ 原形動詞 ＋ …？</td><td>May I ask you to sign your name here?<br><span class="zh">可以請您在這裡簽名嗎？</span><br>Shall I transfer your call to Ms. Jenkins?<br><span class="zh">需要我幫您把電話轉給 Jenkins 小姐嗎？</span></td></tr>
+        </table></div>
+      </div>
+
+      <div class="card">
+        <h3>4. 否定形式與縮寫</h3>
+        <div class="tablewrap"><table>
+          <tr><th>助動詞</th><th>否定形式</th><th>縮寫</th><th>備註</th></tr>
+          <tr><td>can</td><td>cannot</td><td>can't</td><td>通常不寫成 can not</td></tr>
+          <tr><td>could</td><td>could not</td><td>couldn't</td><td></td></tr>
+          <tr><td>may</td><td>may not</td><td>mayn't</td><td>mayn't 並不常用</td></tr>
+          <tr><td>might</td><td>might not</td><td>mightn't</td><td></td></tr>
+          <tr><td>must</td><td>must not</td><td>mustn't</td><td>must not ＝ 禁止</td></tr>
+          <tr><td>ought to</td><td>ought not to</td><td>oughtn't to</td><td>not 放在 ought 和 to 中間</td></tr>
+          <tr><td>shall</td><td>shall not</td><td>shan't</td><td>不是 shalln't</td></tr>
+          <tr><td>should</td><td>should not</td><td>shouldn't</td><td></td></tr>
+          <tr><td>will</td><td>will not</td><td><b>won't</b></td><td>特殊變化，不是 willn't</td></tr>
+          <tr><td>would</td><td>would not</td><td>wouldn't</td><td></td></tr>
+        </table></div>
+        <div class="tip"><b>記憶技巧：</b>三個特別的縮寫要背：<b>can't</b>（只有一個 n）、<b>won't</b>（will 變 wo）、<b>shan't</b>（shall 少了 ll）。</div>
+      </div>
+
+      <div class="card">
+        <h3>5. 語氣與禮貌</h3>
+        <ul>
+          <li><b>過去式形式</b>（could、would、might）表示<b>比較客氣、比較有禮貌</b>，也可以表示<b>可能性比較小</b>。</li>
+          <li>請求的禮貌程度：<b>Can</b> you help me?（一般請求）→ <b>Could</b> you help me?（較委婉的請求）→ <b>Would</b> you help me?（較客氣的請求）。</li>
+          <li>以「繳交報告」為例，語氣由強到弱：<b>must</b>（強制要求）＞ <b>should</b>（建議）＞ <b>may</b>（許可）。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>6. 依功能分類</h3>
+        <div class="tablewrap"><table>
+          <tr><th>功能</th><th>助動詞</th><th>中文意義</th></tr>
+          <tr><td rowspan="3"><b>Offers</b><br>主動表示願意做某事、提議</td><td>shall</td><td>比較正式，有「提議、將要、承諾」的意思</td></tr>
+          <tr><td>could</td><td>「過去可以」、禮貌性請求、可能性或建議</td></tr>
+          <tr><td>can</td><td>能力、建議／選擇，也可表示「不可能」、請求</td></tr>
+          <tr><td><b>Permission</b><br>許可、允許、同意</td><td>may</td><td>可能；也有「請求允許」的意思（比較正式）</td></tr>
+          <tr><td rowspan="4"><b>Request</b><br>請求、要求</td><td>could</td><td>有能力（能、會）、請求、建議、應該、猜測</td></tr>
+          <tr><td>can</td><td>能力、建議／選擇，也可表示「不可能」、請求</td></tr>
+          <tr><td>would</td><td>禮貌性請求、想要、邀請、渴望、過去習慣</td></tr>
+          <tr><td>will</td><td>將要；也有承諾、有意願、禮貌性請求的意思</td></tr>
+          <tr><td rowspan="2"><b>Suggest</b><br>建議、暗示</td><td>should</td><td>建議、應該</td></tr>
+          <tr><td>could</td><td>過去可以、禮貌性請求、可能性或建議</td></tr>
+          <tr><td><b>Advise</b><br>勸告、忠告</td><td>should</td><td>建議、應該、猜測</td></tr>
+          <tr><td>責任、義務</td><td>ought to</td><td>應該、應當；也可表示預期與高度可能性</td></tr>
+          <tr><td>推測、必須</td><td>must</td><td>可能、合理推測；必須、需要；must not ＝ 禁止</td></tr>
+          <tr><td>可能</td><td>might</td><td>微弱的可能性</td></tr>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- 圖式解釋說明 -->
+    <div id="modal-dia" class="modal-part" hidden>
+      <div class="sx-legend"><span class="chip s">主詞</span><span class="chip a">情態助動詞</span><span class="chip v">原形動詞</span><span class="chip n">not</span><span class="chip o">其他</span><span class="chip o chg">外框加粗 = 有改變</span></div>
+      <div class="md-grid">
+        <div class="md-card">
+          <h4>① 基本公式</h4>
+          <div class="md-formula"><span class="chip s">主詞 S</span><span class="plus">＋</span><span class="chip a">情態助動詞</span><span class="plus">＋</span><span class="chip v">原形動詞 V</span></div>
+          <div class="chips"><span class="chip s">She</span><span class="chip a">can</span><span class="chip v">swim.</span></div>
+          <div class="sx-zh">她會游泳。</div>
+          <div class="sx-bad">✗ <s>She can swims.</s>　✗ <s>She can to swim.</s></div>
+        </div>
+
+        <div class="md-card">
+          <h4>② 疑問句：助動詞搬到句首</h4>
+          <div class="chips"><span class="chip s">You</span><span class="chip a">can</span><span class="chip v">drive</span><span class="chip o">a car.</span></div>
+          <div class="sx-arrow"><span class="ar">▼</span><ol><li>can 和 you 交換位置</li><li>不需要另外用 do、does 或 did</li></ol></div>
+          <div class="chips"><span class="chip a chg">Can</span><span class="chip s chg">you</span><span class="chip v">drive</span><span class="chip o chg">a car?</span></div>
+          <div class="sx-zh">你會開車。→ 你會開車嗎？</div>
+          <div class="sx-bad">✗ <s>Do you can drive a car?</s></div>
+        </div>
+
+        <div class="md-card">
+          <h4>③ 否定句：助動詞後面加 not</h4>
+          <div class="chips"><span class="chip s">She</span><span class="chip a">must</span><span class="chip v">leave.</span></div>
+          <div class="sx-arrow"><span class="ar">▼</span><ol><li>在 must 後面加 not</li><li>動詞維持原形</li></ol></div>
+          <div class="chips"><span class="chip s">She</span><span class="chip a">must</span><span class="chip n chg">not</span><span class="chip v">leave.</span></div>
+          <div class="sx-zh">她必須離開。→ 她不可以離開。</div>
+          <div class="sx-bad">✗ <s>She doesn't must leave.</s></div>
+        </div>
+
+        <div class="md-card">
+          <h4>④ 不受主詞影響，不加 s</h4>
+          <div class="md-vs">
+            <div class="h">一般動詞</div><div class="h">加入情態助動詞</div>
+            <div>I play tennis.</div><div>I can play tennis.</div>
+            <div>He <b style="color:var(--tip)">plays</b> tennis.</div><div>He <b class="ok">can play</b> tennis.</div>
+            <div>She <b style="color:var(--tip)">plays</b> tennis.</div><div>She <b class="ok">can play</b> tennis.</div>
+            <div>They play tennis.</div><div>They can play tennis.</div>
+          </div>
+          <div class="sx-zh">有了 can，動詞一律回原形，主詞是誰都一樣。</div>
+        </div>
+
+        <div class="md-card">
+          <h4>⑤ 兩個情態助動詞不能連用</h4>
+          <div class="md-vs">
+            <div class="h">錯誤 ✗</div><div class="h">正確 ✓</div>
+            <div class="ng"><s>I will can swim.</s></div><div class="ok">I will be able to swim.</div>
+            <div class="ng"><s>She will must work.</s></div><div class="ok">She will have to work.</div>
+            <div class="ng"><s>He may can come.</s></div><div class="ok">He may be able to come.</div>
+          </div>
+          <div class="sx-zh">can → be able to；must → have to</div>
+        </div>
+
+        <div class="md-card">
+          <h4>⑥ must、should、may 的語氣強度（繳交報告）</h4>
+          <div class="md-bar"><div class="lab"><span style="color:var(--bad)">must</span><span>強制要求</span></div><div class="track"><div class="fill" style="width:100%;background:var(--bad)"></div></div><div class="ex">You must submit the report.<br><span class="zh">你必須繳交報告。</span></div></div>
+          <div class="md-bar"><div class="lab"><span style="color:var(--tip)">should</span><span>建議</span></div><div class="track"><div class="fill" style="width:62%;background:var(--tip)"></div></div><div class="ex">You should submit the report.<br><span class="zh">你應該繳交報告。</span></div></div>
+          <div class="md-bar"><div class="lab"><span style="color:var(--ok)">may</span><span>許可</span></div><div class="track"><div class="fill" style="width:28%;background:var(--ok)"></div></div><div class="ex">You may submit the report.<br><span class="zh">你可以繳交報告。</span></div></div>
+          <div class="sx-zh">※ 語氣示意，並非固定的強度數值。</div>
+        </div>
+
+        <div class="md-card">
+          <h4>⑦ 請求的禮貌程度</h4>
+          <div class="md-bar"><div class="lab"><span>Can you help me?</span><span>一般請求</span></div><div class="track"><div class="fill" style="width:35%;background:var(--brand)"></div></div></div>
+          <div class="md-bar"><div class="lab"><span>Could you help me?</span><span>較委婉</span></div><div class="track"><div class="fill" style="width:68%;background:var(--brand)"></div></div></div>
+          <div class="md-bar"><div class="lab"><span>Would you help me?</span><span>較客氣</span></div><div class="track"><div class="fill" style="width:100%;background:var(--brand)"></div></div></div>
+          <div class="sx-zh">三句都是「你可以幫我嗎？」；過去式形式（could、would）比較客氣、有禮貌。</div>
+        </div>
+
+        <div class="md-card">
+          <h4>⑧ 同一個動作，不同的情態助動詞</h4>
+          <div class="sx-zh" style="margin:0 0 6px">I study English. 我學習英文。（單純陳述）</div>
+          <div class="md-row"><span class="badge" style="color:var(--ok);border-color:var(--ok)">能力</span><div>I <b>can</b> study English.<br><span class="zh">我會／能夠學習英文。</span></div></div>
+          <div class="md-row"><span class="badge" style="color:var(--brand);border-color:var(--brand)">建議</span><div>I <b>should</b> study English.<br><span class="zh">我應該學習英文。</span></div></div>
+          <div class="md-row"><span class="badge" style="color:var(--bad);border-color:var(--bad)">義務</span><div>I <b>must</b> study English.<br><span class="zh">我必須學習英文。</span></div></div>
+          <div class="md-row"><span class="badge" style="color:var(--muted);border-color:var(--muted)">可能性</span><div>I <b>may</b> study English.<br><span class="zh">我可能會學習英文。</span></div></div>
+          <div class="md-row"><span class="badge" style="color:var(--tip);border-color:var(--tip)">未來／意願</span><div>I <b>will</b> study English.<br><span class="zh">我將會學習英文。</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 模擬考題 -->
+    <div id="modal-quiz" class="modal-part" hidden></div>
+  </div>
 
   <!-- 一上第一次期中考考古題 -->
   <div id="en-mid" class="en-part" hidden>
@@ -1246,6 +1451,40 @@ const GRAM_QUIZ = [
  {q:"___ your parents at home now?",o:["Is","Are","Do","Does"],a:[1],fix:true,e:"your parents 是複數，at home 是地點（be 動詞），用 Are。",t:"複數 → Are。"}
 ];
 
+/* ===== 助動詞文法：模擬考題 ===== */
+const MODAL_QUIZ = [
+ {q:"He can ___ basketball.",zh:"他會打籃球。",o:["play","plays","to play","playing"],a:[0],e:"情態助動詞 can 後面一定接原形動詞，不加 s、不加 to、不用 V-ing。",t:"看到 can / should / must，後面動詞直接用原形。"},
+ {q:"You should ___ hard.",zh:"你應該用功讀書。",o:["study","to study","studies","studying"],a:[0],e:"should 後面接不帶 to 的原形動詞 study。You should to study 是常見錯誤。",t:"should 後面不加 to（ought 才要加 to）。"},
+ {q:"She must ___ her homework.",zh:"她必須完成她的作業。",o:["finish","finishes","to finish","finished"],a:[0],e:"主詞 She 是第三人稱單數，但有 must 時動詞仍用原形 finish，不加 es。",t:"有情態助動詞，他她它也不加 s。"},
+ {q:"下列哪一句是正確的？",zh:"她會游泳。",o:["She cans swim.","She can swims.","She can swim.","She can to swim."],a:[2],e:"情態助動詞本身不加 s（不是 cans），後面動詞用原形（不是 swims），也不加 to。",t:"公式：主詞＋情態助動詞＋原形動詞。"},
+ {q:"They ___ play tennis.",zh:"他們會打網球。",o:["can","cans","can to","are can"],a:[0],e:"情態助動詞不受主詞人稱影響，永遠是 can；也不能和 be 動詞連用。",t:"can 一字走天下，不加 s、不加 be。"},
+ {q:"把「You can drive a car.」改成疑問句：",zh:"你會開車。→ 你會開車嗎？",o:["Can you drive a car?","Do you can drive a car?","Are you can drive a car?","Can you drives a car?"],a:[0],e:"情態助動詞的疑問句，直接把 can 搬到句首，不需要另外用 do / does / did。",t:"問句：助動詞自己跳到最前面。"},
+ {q:"下列哪一句疑問句是「錯誤」的？",zh:"選項意思：你會說英文嗎？／他應該去醫院嗎？／我可以進來嗎？（其中一句文法錯誤）",o:["Can you speak English?","Should he go to the hospital?","Does he should go to the hospital?","May I come in?"],a:[2],e:"should 是情態助動詞，問句直接把 should 搬到句首（Should he go…?），不能再加 Does。",t:"情態助動詞和 do / does / did 不會同時出現。"},
+ {q:"把「He will come.」改成否定句：",zh:"他會來。→ 他不會來。",o:["He will not come.","He not will come.","He doesn't will come.","He will no come."],a:[0],e:"否定句直接在情態助動詞後面加 not：will not（= won't）。",t:"not 永遠跟在助動詞後面。"},
+ {q:"will not 的縮寫是？",zh:"不會、將不",o:["willn't","won't","wont","will'nt"],a:[1],e:"will not 的縮寫是特殊變化 won't，不是 willn't。",t:"will 縮寫變 wo：won't。"},
+ {q:"shall not 的縮寫是？",zh:"不應、不會（正式）",o:["shalln't","shan't","shaln't","sha'nt"],a:[1],e:"shall not 的縮寫是 shan't，不是 shalln't。",t:"shall 縮寫時 ll 不見了：shan't。"},
+ {q:"can 的否定形式，一般寫成？",zh:"不能、不會",o:["can not","cannot","cann't","canot"],a:[1],e:"can 的否定通常寫成一個字 cannot，縮寫為 can't；分開寫成 can not 通常不用。",t:"cannot 黏在一起寫；縮寫 can't 只有一個 n。"},
+ {q:"I will ___ swim next year.",zh:"我明年將能夠游泳。",o:["can","be able to","could","may"],a:[1],e:"兩個情態助動詞不能連用（will can ✗），要把 can 換成 be able to。",t:"will + can → will be able to。"},
+ {q:"She will ___ work this weekend.（必須）",zh:"她這個週末將必須工作。",o:["must","have to","has to","should"],a:[1],e:"will must ✗ 不能連用，要把 must 換成 have to；will 後面接原形，所以是 have to，不是 has to。",t:"will + must → will have to。"},
+ {q:"He may ___ come.（能夠）",zh:"他也許能來。",o:["can","be able to","could","able"],a:[1],e:"may can ✗ 不能連用，要用 may be able to。",t:"may + can → may be able to。"},
+ {q:"老師要求「一定要」交報告，下列哪一句語氣最強？",zh:"你必須繳交報告。",o:["You must submit the report.","You should submit the report.","You may submit the report.","You might submit the report."],a:[0],e:"must 表示強制要求；should 是建議；may 是許可；might 是微弱的可能。",t:"語氣強度：must ＞ should ＞ may。"},
+ {q:"下列哪一個請求「最客氣」？",zh:"你可以幫我嗎？",o:["Can you help me?","Could you help me?","Would you help me?","Help me."],a:[2],e:"依課堂投影片：Can 是一般請求，Could 較委婉，Would 較客氣；過去式形式比較有禮貌。",t:"禮貌階梯：Can → Could → Would。"},
+ {q:"It ___ rain tomorrow.（可能）",zh:"明天可能會下雨。",o:["may","must","should","shall"],a:[0],e:"may 可表示可能性；must 是義務或強烈推測，should 是建議，shall 是提議。",t:"may ＝ 可能 / 可以。"},
+ {q:"___ we begin?",zh:"我們開始好嗎？",o:["Shall","Will","Must","Do"],a:[0],e:"Shall we…? 用來提議「我們……好嗎？」。",t:"提議一起做：Shall we…?"},
+ {q:"You ___ follow the rules.（必須）",zh:"你必須遵守規定。",o:["must","might","may","could"],a:[0],e:"must 表示義務、必須。",t:"must ＝ 必須（規定、義務）。"},
+ {q:"You ___ open other people's wallet.（禁止）",zh:"你不可以打開別人的皮夾。",o:["mustn't","may","can","would"],a:[0],e:"must not（mustn't）表示禁止。",t:"mustn't ＝ 禁止，比 shouldn't 更強。"},
+ {q:"___ I transfer your call to Ms. Jenkins?",zh:"需要我幫您把電話轉給 Jenkins 小姐嗎？",o:["Shall","Must","Do","Am"],a:[0],e:"Shall I…? 用來主動提議幫忙（Offers），電話英文常用。",t:"主動幫忙：Shall I…?"},
+ {q:"May I ask you to ___ your name here?",zh:"可以請您在這裡簽名嗎？",o:["sign","signs","to sign","signing"],a:[0],e:"這裡的 ask you to + 原形動詞，to 後面接原形 sign。May I…? 表示禮貌地請求允許。",t:"May I…? ＝ 正式、有禮貌地請求允許。"},
+ {q:"You ought ___ exercise more.",zh:"你應該多運動。",o:["to","for","not","be"],a:[0],e:"ought 習慣要和 to 一起使用，把 ought to 當作一個情態助動詞。",t:"ought 後面一定跟 to。"},
+ {q:"ought to 的否定形式是？",zh:"不應該",o:["ought not to","ought to not","doesn't ought to","not ought to"],a:[0],e:"ought to 的否定是 ought not to（縮寫 oughtn't to），not 放在 ought 和 to 中間。",t:"not 夾在中間：ought not to。"},
+ {q:"He ___ be late.（可能性很小）",zh:"他可能會遲到（但不太確定）。",o:["might","must","shall","will"],a:[0],e:"might 表示微弱的可能性；must 是強烈推測。",t:"might ＝ 可能性最低的「可能」。"},
+ {q:"「I can swim.」中的 can 表示什麼？",zh:"我會游泳。",o:["能力","義務","建議","未來"],a:[0],e:"can 表示能力（會、能夠）。",t:"can ＝ 能力、許可。"},
+ {q:"「You should exercise.」中的 should 表示什麼？",zh:"你應該運動。",o:["建議","義務","許可","能力"],a:[0],e:"should 表示建議、應該。",t:"should ＝ 建議（應該）。"},
+ {q:"情態助動詞的「過去式形式」（could、would、might）可以表示？（複選）",zh:"",o:["比較客氣、有禮貌","一定是過去發生的事","可能性比較小","語氣比較強硬"],a:[0,2],e:"依課堂投影片：過去式形式表示比較客氣、比較有禮貌，也表示可能性比較小；不一定指過去，語氣也不會更強硬。",t:"過去式形式 ＝ 更客氣、更不確定。"},
+ {q:"「Would you open the door?」的 would 在這裡表示？",zh:"可以請你開門嗎？",o:["委婉、禮貌的請求","過去習慣","強烈推測","義務"],a:[0],e:"Would you…? 是禮貌性的請求。",t:"Would you…? ＝ 客氣地拜託別人。"},
+ {q:"「She should not go to school late.」的縮寫寫法是？",zh:"她不應該上學遲到。",o:["She shouldn't go to school late.","She shouldnt' go to school late.","She don't should go to school late.","She not should go to school late."],a:[0],e:"should not 縮寫為 shouldn't，撇號放在 n 和 t 中間（代替 o）。",t:"縮寫的撇號放在被省略的字母位置：should n(o)t → shouldn't。"}
+];
+
 /* ===== 英文一上第一次期中考 ===== */
 const MID_2 = [
  {q:"I study English every day.（主詞改為 She）",zh:"我每天讀英文。→ 她每天讀英文。",o:["She study English every day.","She studys English every day.","She studies English every day.","She is study English every day."],a:[2],e:"主詞換成 She（第三人稱單數），現在式動詞要變化。study 是「子音＋y」結尾，去 y 加 ies → studies。考卷上寫成 studys 被扣分。",t:"子音＋y → 去 y 加 ies（study → studies、cry → cries）；母音＋y 直接加 s（play → plays）。"},
@@ -1955,7 +2194,8 @@ function refreshBmcbReview(){
 }
 document.getElementById("bmcb-review-btn").addEventListener("click", renderBmcbReview);
 refreshBmcbReview();
-[["en-sub","en"],["notes-sub","notes"],["bonus-sub","bonus"],["career-sub","career"],["gram-sub","gram"],["bmcb-sub","bmcb"]].forEach(([subId, prefix]) => {
+renderQuiz(document.getElementById("modal-quiz"), "modal", MODAL_QUIZ, {heading:`助動詞模擬考題（${MODAL_QUIZ.length} 題）`, track:false, tipLabel:"解題技巧"});
+[["en-sub","en"],["notes-sub","notes"],["bonus-sub","bonus"],["career-sub","career"],["gram-sub","gram"],["bmcb-sub","bmcb"],["modal-sub","modal"]].forEach(([subId, prefix]) => {
   document.querySelectorAll(`#${subId} button`).forEach(b => b.onclick = () => {
     document.querySelectorAll(`#${subId} button`).forEach(x => x.classList.toggle("active", x===b));
     document.querySelectorAll(`.${prefix}-part`).forEach(p => p.hidden = p.id !== `${prefix}-${b.dataset.s}`);
@@ -1971,7 +2211,7 @@ document.getElementById("copy-prompt").onclick = async (e) => {
 refreshWrongCount();
 
 /* ===== 關鍵字搜尋 ===== */
-const SUMMARY_SNIPPETS = [...document.querySelectorAll("#p-summary li, #p-summary tr, #p-summary .tip, #en-pron .tip, #en-verb tr, #en-verb .tip, #p-notes tr, #p-notes li, #p-notes .tip, #notes-prompt, #p-bonus tr, #p-bonus li, #career-summary li, #career-summary tr, #career-summary .tip, #gram-subj tr, #gram-subj li, #gram-subj .tip, #gram-ques tr, #gram-ques .tip, #gram-rule tr, #gram-rule li, #gram-rule .tip, #gram-test tr, #gram-test .tip, #en-mid > .card tr:not(.sx-row), #en-mid > .card .tip,#bmcb-summary li, #bmcb-summary tr, #bmcb-summary .tip")]
+const SUMMARY_SNIPPETS = [...document.querySelectorAll("#p-summary li, #p-summary tr, #p-summary .tip, #en-pron .tip, #en-verb tr, #en-verb .tip, #p-notes tr, #p-notes li, #p-notes .tip, #notes-prompt, #p-bonus tr, #p-bonus li, #career-summary li, #career-summary tr, #career-summary .tip, #gram-subj tr, #gram-subj li, #gram-subj .tip, #gram-ques tr, #gram-ques .tip, #gram-rule tr, #gram-rule li, #gram-rule .tip, #gram-test tr, #gram-test .tip, #en-mid > .card tr:not(.sx-row), #en-mid > .card .tip, #modal-sum tr, #modal-sum li, #modal-sum .tip,#bmcb-summary li, #bmcb-summary tr, #bmcb-summary .tip")]
   .filter(el => !el.querySelector("th"))
   .map(el => {
     const sec = el.closest("section");
@@ -1987,6 +2227,7 @@ EN_QUIZ.forEach((it,i) => ALL_Q.push({...it, _k:"en", _i:i, _src:"英文考題"}
 GRAM_QUIZ.forEach((it,i) => ALL_Q.push({...it, _k:"gram", _i:i, _src:"英文文法模擬題"}));
 TEST_A.forEach((it,i) => ALL_Q.push({...it, _k:"testA", _i:i, _src:"英文小考 配合題"}));
 TEST_B.forEach((it,i) => ALL_Q.push({...it, _k:"testB", _i:i, _src:"英文小考 填空"}));
+MODAL_QUIZ.forEach((it,i) => ALL_Q.push({...it, _k:"modal", _i:i, _src:"助動詞文法"}));
 [[MID_2,"mid2"],[MID_3,"mid3"],[MID_4,"mid4"],[MID_5,"mid5"],[MID_6,"mid6"]].forEach(([arr,k]) => arr.forEach((it,i) => ALL_Q.push({...it, _k:k, _i:i, _src:"一上期中考"})));
 BMCB.forEach((it,i) => ALL_Q.push({...it, _k:"bmcb", _i:i, _src:"商管認證｜" + bmcbCatName(it.cat)}));
 NOTES_QUIZ.forEach((it,i) => ALL_Q.push({...it, _k:"notes", _i:i, _src:"手寫筆記測驗"}));
