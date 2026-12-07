@@ -108,6 +108,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
   <div class="tabs" id="tabs"></div>
 </nav>
 <main id="main">
+<div class="sub" id="ccs-sub" hidden></div>
 
 <!-- ========== 重點整理 ========== -->
 <section class="page" id="p-summary">
@@ -1653,21 +1654,33 @@ function renderWrong(){
   renderQuiz(el, "wrong", items, {heading:`錯題本（${items.length} 題）`, idOf:(it)=>`${it._k}-${it._i}`, srcLabel:(it)=>it._k === "bmcb" ? "商管認證" : (BANK[it._k] || CAREER_SETS[it._k]).short});
 }
 function refreshWrongCount(){
-  const b = document.querySelector('.tabs button[data-p="wrong"]');
+  const b = document.querySelector('#ccs-sub button[data-p="wrong"]');
   if(b) b.textContent = `錯題本 (${wrongItems().length})`;
 }
 
 /* ===== 分頁 ===== */
-const TABS = [["summary","重點整理"],["c1",BANK.c1.short],["c2",BANK.c2.short],["c3",BANK.c3.short],["c4",BANK.c4.short],["wrong","錯題本"],["en","英文"],["notes","手寫筆記整理"],["career","生涯規劃與發展"],["bmcb","商業管理概論暨認證"],["bonus","加分題"]];
+/* 上排主分頁；「ccs」底下再分子分頁 */
+const TABS = [["ccs","CCS Generative AI Foundations 考古題"],["en","英文"],["notes","手寫筆記整理"],["career","生涯規劃與發展"],["bmcb","商業管理概論暨認證"],["bonus","加分題"]];
+const CCS_SUB = [["summary","重點整理"],["c1",BANK.c1.short],["c2",BANK.c2.short],["c3",BANK.c3.short],["c4",BANK.c4.short],["wrong","錯題本"]];
+const isCcs = id => CCS_SUB.some(t => t[0] === id);
+const PAGE_IDS = TABS.map(t => t[0]).filter(x => x !== "ccs").concat(CCS_SUB.map(t => t[0]));
+let lastCcs = "summary";
 const tabsEl = document.getElementById("tabs");
+const ccsSubEl = document.getElementById("ccs-sub");
 TABS.forEach(([id,label]) => { const b=document.createElement("button"); b.textContent=label; b.dataset.p=id; b.onclick=()=>show(id); tabsEl.appendChild(b); });
+CCS_SUB.forEach(([id,label]) => { const b=document.createElement("button"); b.textContent=label; b.dataset.p=id; b.onclick=()=>show(id); ccsSubEl.appendChild(b); });
 function show(id, fromSearch){
   if(!fromSearch && id !== "search"){
     const s = document.getElementById("search"); if(s && s.value){ s.value = ""; document.getElementById("search-clear").hidden = true; }
   }
   if(id === "search" && !fromSearch) id = "summary";
+  if(id === "ccs") id = lastCcs;
+  if(isCcs(id)) lastCcs = id;
+  const top = isCcs(id) ? "ccs" : id;
   document.querySelectorAll("section.page").forEach(s => s.classList.toggle("active", s.id===`p-${id}`));
-  tabsEl.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.p===id));
+  tabsEl.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.p===top));
+  ccsSubEl.hidden = !isCcs(id);
+  ccsSubEl.querySelectorAll("button").forEach(b => b.classList.toggle("active", b.dataset.p===id));
   const ab = tabsEl.querySelector("button.active"); if(ab) tabsEl.scrollLeft = ab.offsetLeft - tabsEl.clientWidth/2 + ab.offsetWidth/2;
   if(id==="wrong") renderWrong();
   if(id !== "search"){
@@ -1791,7 +1804,7 @@ function runSearch(){
   if(qs.length) renderQuiz(quizEl, "search", qs, {heading:"相關題目", hl:ts, idOf:it=>`${it._k}-${it._i}`, srcLabel:it=>it._src, track:false});
   else quizEl.innerHTML = "";
   if(!document.getElementById("p-search").classList.contains("active")){
-    const cur = tabsEl.querySelector("button.active"); if(cur) lastTab = cur.dataset.p;
+    const cur = tabsEl.querySelector("button.active"); if(cur) lastTab = cur.dataset.p === "ccs" ? lastCcs : cur.dataset.p;
     show("search", true);
   }
 }
@@ -1800,8 +1813,8 @@ searchEl.addEventListener("keydown", e => { if(e.key === "Escape"){ searchEl.val
 clearEl.onclick = () => { searchEl.value = ""; runSearch(); searchEl.focus(); };
 
 let start = location.hash.slice(1);
-if(!TABS.some(t=>t[0]===start)){ try{ start = localStorage.getItem(LS_KEY+"_tab") || "summary"; }catch(e){ start="summary"; } }
-show(TABS.some(t=>t[0]===start) ? start : "summary");
+if(!PAGE_IDS.includes(start)){ try{ start = localStorage.getItem(LS_KEY+"_tab") || "summary"; }catch(e){ start="summary"; } }
+show(PAGE_IDS.includes(start) ? start : "summary");
 
 /* ===== 回到頂端 ===== */
 const toTop = document.getElementById("to-top");
