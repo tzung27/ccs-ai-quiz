@@ -319,6 +319,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
     <button data-s="gram">主動詞、疑問句、文法</button>
     <button data-s="mid">一上第一次期中考考古題</button>
     <button data-s="modal">助動詞文法</button>
+    <button data-s="wrong" id="en-wrong-btn">錯題本 (0)</button>
   </div>
 
   <div id="en-pron" class="en-part">
@@ -417,6 +418,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
   </div>
 
   <div id="en-quiz" class="en-part" hidden></div>
+  <div id="en-wrong" class="en-part" hidden></div>
 
   <!-- 助動詞文法 -->
   <div id="en-modal" class="en-part" hidden>
@@ -877,6 +879,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
     <button data-s="study">學習與筆記技巧</button>
     <button data-s="quiz">單字自我測驗</button>
     <button data-s="todo">考試與待辦</button>
+    <button data-s="wrong" id="notes-wrong-btn">錯題本 (0)</button>
   </div>
 
   <div id="notes-pc" class="notes-part">
@@ -1059,6 +1062,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
   </div>
 
   <div id="notes-quiz" class="notes-part" hidden></div>
+  <div id="notes-wrong" class="notes-part" hidden></div>
 
   <div id="notes-todo" class="notes-part" hidden>
     <div class="card">
@@ -1083,6 +1087,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
     <button data-s="summary" class="active">重點整理</button>
     <button data-s="past">測驗 14 題考古題</button>
     <button data-s="extra">延伸練習 20 題</button>
+    <button data-s="wrong" id="career-wrong-btn">錯題本 (0)</button>
   </div>
 
   <div id="career-summary" class="career-part">
@@ -1178,6 +1183,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
 
   <div id="career-past" class="career-part" hidden></div>
   <div id="career-extra" class="career-part" hidden></div>
+  <div id="career-wrong" class="career-part" hidden></div>
 </section>
 
 <!-- ========== 商業管理概論暨認證 ========== -->
@@ -1190,6 +1196,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
     <button data-s="cat">分類題庫</button>
     <button data-s="all">完整題庫（200 題）</button>
     <button data-s="multi">複選題（36 題）</button>
+    <button data-s="wrong" id="bmcb-wrong-btn">錯題本 (0)</button>
     <button data-s="review" id="bmcb-review-btn">需再複習 (0)</button>
   </div>
 
@@ -1346,6 +1353,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
   </div>
   <div id="bmcb-all" class="bmcb-part" hidden></div>
   <div id="bmcb-multi" class="bmcb-part" hidden></div>
+  <div id="bmcb-wrong" class="bmcb-part" hidden></div>
   <div id="bmcb-review" class="bmcb-part" hidden></div>
 </section>
 
@@ -1381,6 +1389,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
     <button data-s="sum" class="active">重點整理</button>
     <button data-s="dia">圖式解釋說明</button>
     <button data-s="quiz">模擬考題</button>
+    <button data-s="wrong" id="chi-wrong-btn">錯題本 (0)</button>
   </div>
 
   <div id="chi-sum" class="chi-part">
@@ -1517,6 +1526,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
   </div>
 
   <div id="chi-quiz" class="chi-part" hidden></div>
+  <div id="chi-wrong" class="chi-part" hidden></div>
 </section>
 
 <!-- ========== 加分題 ========== -->
@@ -1527,6 +1537,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
     <button data-s="table" class="active">部門總表</button>
     <button data-s="tip">易混淆與記憶技巧</button>
     <button data-s="quiz">加分考題</button>
+    <button data-s="wrong" id="bonus-wrong-btn">錯題本 (0)</button>
   </div>
   <div id="bonus-table" class="bonus-part"></div>
   <div id="bonus-tip" class="bonus-part" hidden>
@@ -1555,6 +1566,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
     </div>
   </div>
   <div id="bonus-quiz" class="bonus-part" hidden></div>
+  <div id="bonus-wrong" class="bonus-part" hidden></div>
 </section>
 
 </main>
@@ -2502,6 +2514,496 @@ const BONUS_QUIZ = [
  {q:"負責整合採購、生產、庫存到出貨整條流程的部門縮寫是？",o:["SCM","PMO","OPS","ENG"],a:[0],e:"SCM = Supply Chain Management 供應鏈管理。",t:"Supply Chain = 供應「鏈」，管整條鏈。"}
 ];
 
+/* ===== 全站題目圖解規格（key = 題組-索引） ===== */
+const DIA_SPECS = {"c1-0":{"kind":"vs","title":"搜尋引擎 vs 生成式 AI","left":"搜尋引擎","right":"生成式 AI","rows":[["依條件列出結果清單","產生全新內容"],["不用神經網路造內容","用神經網路建立輸出"],["找既有網頁","文字、圖像、語音皆可"],["—","可重新訓練以更貼近目的"]],"note":"「結果清單」屬於搜尋引擎，不是生成式 AI"},
+"c1-1":{"kind":"flow","title":"LLM 如何選出每個詞","steps":["讀取前面的上下文","預測下一個詞的機率分布","依機率選出一個詞","接上後重複，直到完成"],"note":"像文字接龍：每個詞都是機率性選擇"},
+"c1-2":{"kind":"vs","title":"搜尋引擎 vs 生成式 AI","left":"搜尋引擎","right":"生成式 AI","rows":[["✓ 能指出資訊來源","✗ 不保證附可靠來源"],["✗ 不會創作新文章","✓ 能生成網路上沒有的內容"],["像圖書館員","像作家"]],"note":"正確：A 搜尋講來源、B 生成造新內容"},
+"c1-3":{"kind":"map","title":"看任務選 AI 類型","rows":[["估算未來數值（2200 年氣溫）","預測性 AI ✓"],["創作文字、圖像","生成式 AI"],["辨識影像內容","電腦視覺 AI"],["照固定規則判斷","規則式專家系統"]],"note":"「用歷史資料推估未來」→ 預測性 AI"},
+"c1-4":{"kind":"flow","title":"LLM 訓練四步驟","steps":["① 收集資料集（買菜）","② 預處理和清理（洗菜）","③ 準備輸入資料（備料）","④ 微調超參數（調味）"],"note":"先有資料才能清理，最後才調參數"},
+"c1-5":{"kind":"map","title":"輸入 → 輸出 類型","rows":[["輸入：劇本文字","文字"],["想要：聽不同口音","輸出 = 語音"],["文字 → 語音","文字生成語音 ✓"],["語音 → 文字","語音轉文字（方向相反）"]],"note":"想「聽」，輸出一定是語音"},
+"c1-6":{"kind":"map","title":"海報由什麼組成","rows":[["寵物照片、插圖","圖像 ✓"],["標題、聯絡資訊","文字 ✓"],["會動的畫面","影片（海報不需要）"],["程式碼","與海報無關"]],"note":"海報 = 圖 + 字"},
+"c1-7":{"kind":"check","title":"客製化 GPT / Copilot","ok":["✓ 輸入指令與參考資訊","✓ 讓它專注特定任務"],"ng":["✗ 從零重新訓練大型模型","✗ 買 GPU 只是加速","✗ 等官方新功能"],"note":"客製化 = 給它「說明書 + 資料」"},
+"c1-8":{"kind":"map","title":"任務 → 適合的技術","rows":[["融合兩位作家文字風格","Transformer 輕量 GPT ✓"],["生成畫像","擴散模型（不是文字）"],["列作品清單","搜尋（不會融合風格）"],["預測銷量","預測性 AI（離題）"]],"note":"學「文字風格」→ Transformer / GPT"},
+"c1-9":{"kind":"vs","title":"多科目輔導工具做法","left":"✗ 一個通用提示詞","right":"✓ 每科客製指令","rows":[["所有科目混在一起","一科一份說明書"],["回答容易不準","針對科目需求調整"],["通用模型","客製 Transformer 模型"]],"note":"每科需求不同，分科給指令才準確"},
+"c1-10":{"kind":"flow","title":"LangChain 串接多代理人","steps":["代理人 A：獲取信用記錄","代理人 B：信用評分","代理人 C：發送簡訊","LangChain 把各步驟串成鏈"],"note":"多代理人分工合作 → LangChain"},
+"c1-11":{"kind":"map","title":"需求 → 工具","rows":[["現成、立刻能用的對話工具","ChatGPT ✓"],["串接多代理人開發","LangChain"],["企業 AI 開發平台","Azure AI Studio"],["試算表計算","Excel"]],"note":"快速產出商業文件 → ChatGPT"},
+"c1-12":{"kind":"map","title":"功能 → 工具","rows":[["生成圖像＋風格字體","Adobe Express ✓"],["排程發佈到社群","Adobe Express ✓"],["企業串連 AI 業務","Azure AI Studio"],["多代理人串接","LangChain"]],"note":"Express = 快遞，準時送到社群"},
+"c1-13":{"kind":"map","title":"功能 → 平台","rows":[["關聯一系列 AI 執行業務","Azure AI Studio ✓"],["設計、簡報素材","Canva"],["圖像＋社群排程","Adobe Express"],["對話產出內容","ChatGPT"]],"note":"Azure = 企業工作室，把 AI 串起來"},
+"c1-14":{"kind":"check","title":"Canva 的主要功能","ok":["✓ 建立設計、簡報","✓ 製作行銷素材"],"ng":["✗ 訓練 LLM","✗ 多代理人分工","✗ 預測股價"],"note":"Canva ≈ Canvas（畫布）→ 做設計"},
+"c2-0":{"kind":"map","title":"提示詞四大組成","rows":[["「你是一位…經理」","角色 Role ✓"],["「生成、撰寫…」動詞","特定指令"],["背景、資料來源","上下文"],["語氣、字數、範例","約束條件及舉例"]],"note":"「你是…」= 指定 AI 扮演的角色"},
+"c2-1":{"kind":"map","title":"提示詞四大組成","rows":[["「你是一位…」","角色"],["「為他們生成郵件」","特定指令 ✓"],["清單、試算表連結","上下文"],["語氣、個性化要求","約束條件及舉例"]],"note":"告訴 AI「做什麼」= 特定指令"},
+"c2-2":{"kind":"map","title":"提示詞四大組成","rows":[["「你是一位…」","角色"],["「生成、撰寫…」","特定指令"],["清單、試算表連結","完整上下文 ✓"],["語氣、限制","約束條件及舉例"]],"note":"提供背景 + 資料來源 = 上下文"},
+"c2-3":{"kind":"map","title":"提示詞四大組成","rows":[["「你是一位…」","角色"],["「生成郵件」","特定指令"],["清單、背景資料","上下文"],["需個性化、模仿摯友語氣","約束條件及舉例 ✓"]],"note":"「需要、應該、語氣」→ 約束條件"},
+"c2-4":{"kind":"flow","title":"提示詞鏈接 Chaining","steps":["大任務拆成子任務","提示詞 1 → 輸出 1","輸出 1 當作提示詞 2 的輸入","提示詞 2 → 輸出 2 …接力完成"],"note":"像接力賽：輸出就是交給下一棒的棒子"},
+"c2-5":{"kind":"flow","title":"思維鏈 CoT 示範","steps":["給範例：紅 + 藍","寫出推理：兩色混合…","得出答案：紫色","模型照樣逐步推理新問題"],"note":"把「思考過程」寫出來 = Chain of Thought"},
+"c2-6":{"kind":"flow","title":"反向提示詞流程","steps":["使用者：請先問我需要的資訊","AI 反過來提出問題","使用者回答細節","AI 生成最終內容"],"note":"反向 = 角色對調，換 AI 發問"},
+"c2-7":{"kind":"check","title":"反向提示詞寫簡歷","ok":["✓ 讓我提供每個關鍵細節","✓ 然後用這些資訊生成"],"ng":["✗「幫我寫一份簡歷」直接產出","✗「最厲害的簡歷」沒蒐集資訊","✗ 列範本網站是搜尋"],"note":"關鍵：先蒐集細節，再生成"},
+"c2-8":{"kind":"flow","title":"擴散模型生成圖像","steps":["① 分詞：解析提示詞","② 雜訊：產生隨機像素","③ 擴散：逐步改數值成圖","④ 優化：讓圖符合提示詞"],"note":"「分、噪、擴、優」：看懂→撒點→顯影→修圖"},
+"c2-9":{"kind":"check","title":"好的行程提示詞","ok":["✓ 時間：十天","✓ 地點：美國西部景點","✓ 方式：飛近景點機場＋租車","✓ 目標：制定行程"],"ng":["✗「好玩的地方」太模糊","✗「美國好玩嗎」是是非題","✗ 只問機票價格"],"note":"好提示詞 = 時間 + 地點 + 方式 + 目標"},
+"c2-10":{"kind":"map","title":"判斷提示詞類型","rows":[["《魔戒》情節 500 字概括","總結 ✓"],["會議主要議題＋會議記錄","總結 ✓"],["寫全新奇幻故事","創作"],["預測明天股市","預測"]],"note":"總結 = 已經有內容 + 要變短"},
+"c2-11":{"kind":"check","title":"學習用簡報提示詞","ok":["✓ 轉換成吸引人的格式","✓ 易於理解"],"ng":["✗ 全部複製到投影片","✗ 做很多字的簡報","✗ 只是找範本"],"note":"學習用簡報 = 好看 + 好懂"},
+"c3-0":{"kind":"vs","title":"有偏見 vs 無偏見提示詞","left":"有偏見","right":"無偏見 ✓","rows":[["「主要成就」","獨立協力廠商研究"],["「有多麼成功」","可行性見解"],["「所有好處」","潛在策略"],["預設結論","不預設立場"]],"note":"中立關鍵字：獨立、可行性、潛在"},
+"c3-1":{"kind":"check","title":"判斷提示詞是否有偏見","ok":["✓「強調…更低、更可靠」","✓ 已預設可再生能源較好","✓ → 有偏見的請求"],"ng":["✗ 中立請求：未預設結論","✗ 反向提示、思維鏈：無關"],"note":"看到「強調、更好、最」→ 有偏見"},
+"c3-2":{"kind":"flow","title":"改進個人化提示詞","steps":["發現計畫不適合自己","補充我的時間表","說明身體狀況與限制","AI 產出合適的健身計畫"],"note":"個人化 = 給 AI「我的」條件"},
+"c3-3":{"kind":"check","title":"更詳細有針對性的提示","ok":["✓ 要求「詳細的範例」","✓ 指定主題：最近的突破","✓ 指定領域：汽車、金融"],"ng":["✗「告訴我機器學習」太廣","✗「好不好」是是非題","✗ 只列公司名稱"],"note":"要詳細：給範例 + 給範圍"},
+"c3-4":{"kind":"check","title":"保留資料原意的故事","ok":["✓ 故事中包含圖表資料","✓ 用「暗示關係」呈現"],"ng":["✗ 與圖表無關的童話","✗「一定會致命」誇大","✗ 刪除數據"],"note":"保留原意 = 資料放進去 + 不誇大"},
+"c3-5":{"kind":"flow","title":"轉成正規季度報告","steps":["每週淨利潤資料","依季度分組","計算總淨利潤","計算平均淨利潤","→ 季度報告"],"note":"正規報告 = 彙總（總和 + 平均）"},
+"c4-0":{"kind":"check","title":"生成式 AI 的正面影響","ok":["✓ 醫：海量資料助醫學研究","✓ 農：促進高效耕作","✓ 文：詳細瞭解世界文化"],"ng":["✗ 完全取代人類、免監督"],"note":"正面影響「醫、農、文」，仍需人監督"},
+"c4-1":{"kind":"flow","title":"健康資料未受保護","steps":["未採取防護措施","敏感健康資料外洩","身分被盜用","陷入隱私訴訟","客戶失去信任"],"note":"三傷：被盜、被告、被討厭（與速度無關）"},
+"c4-2":{"kind":"check","title":"客服聊天機器人風險","ok":["✓ 敏感資料處理不當","✓ 缺乏人為監督而不準確","✓ 歧視性輸入導致偏見"],"ng":["✗ 保證零錯誤"],"note":"任何 AI 都無法保證零錯誤"},
+"c4-3":{"kind":"check","title":"AI 偏見敘述","ok":["✓ 偏見資料 → 偏見圖像","✓ 應人工審查偏見","✓ 偏見可能出在資料收集"],"ng":["✗ ChatGPT 能可靠消除偏見（錯誤敘述）"],"note":"偏見要靠人來抓，不能交給 AI 自己抓"},
+"c4-4":{"kind":"map","title":"自駕車偏見四階段","rows":[["攝像頭只在白天錄影","資料收集 ✓"],["只標註部分物件","數據標注"],["依身高給不同加權","模型訓練"],["只在單一城市測試","部署"]],"note":"拍攝取得資料 = 收"},
+"c4-5":{"kind":"map","title":"自駕車偏見四階段","rows":[["只在白天錄影","資料收集"],["只標註停車標誌與號誌","數據標注 ✓"],["依身高給不同加權","模型訓練"],["只在單一城市測試","部署"]],"note":"貼標籤 = 標"},
+"c4-6":{"kind":"map","title":"自駕車偏見四階段","rows":[["只在白天錄影","資料收集"],["只標註部分物件","數據標注"],["依身高採不同加權值","模型訓練 ✓"],["只在單一城市測試","部署"]],"note":"「加權」是訓練時的設定 → 訓"},
+"c4-7":{"kind":"map","title":"自駕車偏見四階段","rows":[["只在白天錄影","資料收集"],["只標註部分物件","數據標注"],["依身高給不同加權","模型訓練"],["銷往各處但只測一城","部署 ✓"]],"note":"上市範圍 > 測試範圍 → 部署偏見"},
+"c4-8":{"kind":"check","title":"查證 AI 輸出的方法","ok":["✓ 搜尋學術資源查事實","✓ 可靠的歷史資料庫","✓ 權威機構報告"],"ng":["✗ 用另一個 AI 平台查證"],"note":"AI 不能幫 AI 作證：可能同樣幻覺"},
+"c4-9":{"kind":"map","title":"AI 招募涉及的法律","rows":[["求職者個人資料","個人資料保護法 ✓"],["勞動權益、公平雇用","勞動法 ✓"],["AI 產出內容權利","智慧財產權法 ✓"],["交通規則","道路交通條例（無關）"]],"note":"招募三法「個、勞、智」"},
+"c4-10":{"kind":"check","title":"AI 協助發明申請專利","ok":["✓ 須有實質人類貢獻","✓ 人用 AI 當工具改設計"],"ng":["✗ AI 登記為唯一發明人","✗ 完全由 AI 生成即可","✗ AI 參與一律不准"],"note":"AI 是工具，人才是發明人"},
+"c4-11":{"kind":"check","title":"不放入提示詞的 PII","ok":["✓ 姓名","✓ 年齡","✓ 位置","✓ 社群媒體帳號"],"ng":["✗ 以為只有姓名才算個資"],"note":"四項都是可識別個人資訊，全部不放"},
+"c4-12":{"kind":"check","title":"AI 內容的法律責任","ok":["✓ 使用者對內容負責","✓ 侵權可能引發民刑事訴訟"],"ng":["✗ AI 公司全權負責","✗ 沒有人需要負責","✗ 網路平台負責"],"note":"誰用誰負責"},
+"en-0":{"kind":"map","title":"空格位置 → 代名詞","rows":[["動詞 am 前面（主詞）","主格 I ✓"],["動詞後面（受詞）","受格 me"],["名詞前面","所有格 my"],["單獨使用","所有格代名詞 mine"]],"note":"動詞前 = 主格"},
+"en-1":{"kind":"map","title":"空格位置 → 代名詞","rows":[["動詞前面（主詞）","we"],["showed 後面（受詞）","受格 us ✓"],["名詞前面","our"],["單獨使用","ours"]],"note":"動詞後 = 受格"},
+"en-2":{"kind":"map","title":"空格位置 → 代名詞","rows":[["動詞前面（主詞）","she"],["後面接名詞 AI project","her ✓"],["單獨使用","hers"],["「她自己」","herself"]],"note":"後面有名詞 → 所有格形容詞 her"},
+"en-3":{"kind":"vs","title":"their vs theirs","left":"their","right":"theirs ✓","rows":[["後面要接名詞","後面不接名詞"],["their report","The report is theirs."],["所有格形容詞","所有格代名詞"]],"note":"句尾單獨使用 → theirs"},
+"en-4":{"kind":"vs","title":"its vs it's","left":"its ✓","right":"it's","rows":[["= 它的（所有格）","= it is"],["its data 它的資料","it's data 它是資料 ✗"],["沒有撇號","有撇號"]],"note":"有撇號 it's = it is；its = 它的"},
+"en-5":{"kind":"map","title":"「自己」用反身代名詞","rows":[["by + oneself","獨自、靠自己"],["主詞 She","herself ✓"],["her / hers / she","不是反身代名詞"]],"note":"「自己」→ -self / -selves"},
+"en-6":{"kind":"flow","title":"現在簡單式主詞動詞一致","steps":["主詞 ChatGPT","= 第三人稱單數（it）","現在簡單式動詞加 -s","generate → generates"],"note":"他她它，動詞要加 s"},
+"en-7":{"kind":"flow","title":"verify 加 -s 的規則","steps":["主詞 The AI tool = 單數","動詞要加 -s","verify：子音 r + y 結尾","去 y 加 ies → verifies"],"note":"子音+y → ies；母音+y → s"},
+"en-8":{"kind":"vs","title":"have vs has","left":"have","right":"has ✓","rows":[["I / you / we / they","he / she / it / 單數名詞"],["They have a laptop.","My classmate has…"],["原形","第三人稱單數特例"]],"note":"have 的三單是 has，不是 haves"},
+"en-9":{"kind":"flow","title":"一般動詞疑問句","steps":["動詞 understand = 一般動詞","主詞 the chatbot = 第三人稱單數","句首用 Does","動詞回原形 understand"],"note":"does 扛走 s，動詞回原形"},
+"en-10":{"kind":"map","title":"時間線索 → 時態","rows":[["right now","現在進行式 are training ✓"],["yesterday","過去式 trained"],["every day","現在簡單式 train"]],"note":"now → be + V-ing"},
+"en-11":{"kind":"map","title":"時間線索 → 時態","rows":[["yesterday","過去式 tested ✓"],["every day","現在簡單式 test"],["tomorrow","未來式 will test"]],"note":"yesterday → 過去式"},
+"en-12":{"kind":"map","title":"時間線索 → 時態","rows":[["tomorrow","will + 原形 ✓"],["yesterday","did / 過去式"],["now","am + V-ing"]],"note":"tomorrow → will check"},
+"en-13":{"kind":"map","title":"write 三態","rows":[["原形","write"],["過去式","wrote"],["過去分詞","written ✓"],["has already + ___","現在完成式要過去分詞"]],"note":"write-wrote-written（ABC 型）"},
+"en-14":{"kind":"map","title":"build 三態","rows":[["線索 last year","用過去式"],["原形","build"],["過去式","built ✓"],["builded","錯誤：不規則動詞"]],"note":"build-built-built（ABB 型）"},
+"en-15":{"kind":"map","title":"teach 不規則變化","rows":[["線索 last week","用過去式"],["teach 過去式","taught ✓"],["teached","錯誤：不加 -ed"],["同族","thought、bought"]],"note":"-ought / -aught 一族"},
+"en-16":{"kind":"map","title":"AI 動詞 → 中文","rows":[["predict","預測 ✓"],["generate","生成"],["deploy","部署"],["label","標注"]],"note":"pre（事先）+ dict（說）= 預測"},
+"en-17":{"kind":"map","title":"AI 動詞 → 中文","rows":[["verify","查證 ✓"],["refine","優化"],["collect","收集"],["summarize","總結"]],"note":"veri- = true，verify = 確認是真的"},
+"en-18":{"kind":"check","title":"三單否定句","ok":["✓ He doesn't use…","✓ doesn't + 原形 use"],"ng":["✗ don't：He 要用 doesn't","✗ doesn't uses：動詞沒回原形","✗ He not use：少了助動詞"],"note":"doesn't 後面動詞一定回原形"},
+"en-19":{"kind":"map","title":"主詞 → be 動詞","rows":[["I","am"],["單數（He / It）","is"],["複數 Users","are ✓"]],"note":"複數通通都用 are"},
+"gram-0":{"kind":"map","title":"主詞 → be 動詞","rows":[["I","am ✓"],["He / She / It","is"],["We / You / They","are"]],"note":"I 只能配 am"},
+"gram-1":{"kind":"map","title":"主詞 → be 動詞","rows":[["I","am"],["She（他她它）","is ✓"],["We / You / They","are"]],"note":"is 給他她它"},
+"gram-2":{"kind":"map","title":"主詞 → be 動詞","rows":[["I","am"],["He / She / It","is"],["They（複數）","are ✓"]],"note":"are 給你們大家"},
+"gram-3":{"kind":"flow","title":"A and B 當主詞","steps":["My brother and I","= 兩個人 = we","複數主詞","be 動詞用 are"],"note":"別被最靠近的 I 騙了，and → 複數"},
+"gram-4":{"kind":"vs","title":"不可數 vs 可數複數","left":"不可數名詞","right":"可數複數","rows":[["information","apps"],["water、money","computers"],["視為單數 → is ✓","複數 → are"]],"note":"不可數名詞一律當單數用 is"},
+"gram-5":{"kind":"map","title":"主詞 → 單複數","rows":[["Everyone / Everybody","單數 → is ✓"],["Every student","單數 → is"],["All students","複數 → are"]],"note":"every- 一個一個算 → 單數"},
+"gram-6":{"kind":"flow","title":"找出真正的主詞","steps":["One of my coworkers","of my coworkers 只是修飾","真正主詞 = One（一個）","單數 → is"],"note":"one of… 看 one → 單數"},
+"gram-7":{"kind":"vs","title":"be 動詞現在 vs 過去","left":"現在","right":"過去（Yesterday）","rows":[["I am","I was ✓"],["He / She / It is","was"],["We / You / They are","were"]],"note":"am、is → was；are → were"},
+"gram-8":{"kind":"vs","title":"be 動詞現在 vs 過去","left":"現在","right":"過去（last night）","rows":[["I am / He is","was"],["We are","We were ✓"],["They are","were"]],"note":"are 的過去式是 were"},
+"gram-9":{"kind":"flow","title":"三單動詞加 -es","steps":["主詞 He = 第三人稱單數","every day → 現在簡單式","動詞要加 s","go 以 o 結尾 → goes"],"note":"o 結尾加 es：go→goes、do→does"},
+"gram-10":{"kind":"check","title":"一句一個主要動詞","ok":["✓ I am a nurse.（be）","✓ I go to school.（一般動詞）","✓ I am going…（進行式）"],"ng":["✗ I am go to school."],"note":"am 和 go 不能同時當主要動詞"},
+"gram-11":{"kind":"flow","title":"這題用 be 還是 Do？","steps":["句中有一般動詞嗎？→ 沒有","a nurse 是名詞 → be 動詞句","主詞 she 配 is","Is she a nurse?"],"note":"沒有一般動詞 → be 動詞放句首"},
+"gram-12":{"kind":"flow","title":"這題用 be 還是 Do？","steps":["句中有一般動詞 like","→ 要請助動詞幫忙","主詞 you → Do","Do you like coffee?"],"note":"一般動詞疑問句用 Do / Does / Did"},
+"gram-13":{"kind":"flow","title":"這題用 Do 還是 Does？","steps":["speak 是一般動詞","主詞 your manager","= 第三人稱單數","→ Does"],"note":"第三人稱單數 → Does"},
+"gram-14":{"kind":"map","title":"線索 → 助動詞","rows":[["一般動詞 finish","用 Do / Does / Did"],["yesterday（過去）","Did ✓"],["Did 之後","動詞原形 finish"]],"note":"過去的一般動詞疑問句 → Did"},
+"gram-15":{"kind":"check","title":"Does 之後的動詞","ok":["✓ Does he live…？原形"],"ng":["✗ lives：s 已被 Does 拿走","✗ living / lived"],"note":"助動詞出現，動詞回原形"},
+"gram-16":{"kind":"map","title":"怎麼問就怎麼答","rows":[["Is … ?","Yes, he is. ✓"],["Does … ?","Yes, he does."],["肯定簡答","不可縮寫成 he's"]],"note":"用什麼問就用什麼答；Yes 簡答不縮寫"},
+"gram-17":{"kind":"flow","title":"簡答怎麼接","steps":["問 Are you…?","問 you → 用 I 回答","I 配 am","否定 → No, I am not."],"note":"問 you 答 I；沒有 amn't 這種縮寫"},
+"gram-18":{"kind":"map","title":"怎麼問就怎麼答","rows":[["Do they…?","Yes, they do. ✓"],["Are they…?","Yes, they are."],["Does he…?","Yes, he does."]],"note":"Do → do"},
+"gram-19":{"kind":"map","title":"答句線索 → 疑問詞","rows":[["upstairs（地點）","Where ✓"],["時間","When"],["人","Who"],["事物、名字","What"]],"note":"問地點 → Where"},
+"gram-20":{"kind":"map","title":"答句線索 → 疑問詞","rows":[["My name is Amy.","What ✓"],["人是誰","Who"],["方式、狀況","How"],["哪一個","Which"]],"note":"What is your name? 固定說法"},
+"gram-21":{"kind":"map","title":"答句線索 → 疑問詞","rows":[["Because…（原因）","Why ✓"],["By bus（方式）","How"],["時間","When"],["事物","What"]],"note":"Because 答 Why"},
+"gram-22":{"kind":"map","title":"答句線索 → 疑問詞","rows":[["By bus（方式）","How ✓"],["地點","Where"],["事物","What"],["人","Who"]],"note":"問方式、交通工具 → How"},
+"gram-23":{"kind":"vs","title":"How many vs much","left":"How many ✓","right":"How much","rows":[["可數名詞複數","不可數名詞 / 價錢"],["chairs、rooms","water、money"],["There are six.","It's 100 dollars."]],"note":"chairs 可數 → How many"},
+"gram-24":{"kind":"flow","title":"There is / are 怎麼選","steps":["There 不是主詞","往後看名詞","a printer = 單數","→ There is"],"note":"There 句看後面的名詞"},
+"gram-25":{"kind":"flow","title":"There is / are 怎麼選","steps":["There 不是主詞","往後看名詞","three meeting rooms = 複數","→ There are"],"note":"後面很多個 → are"},
+"gram-26":{"kind":"flow","title":"There are 改疑問句","steps":["There are supplies…","supplies = 複數","把 are 移到句首","Are there any supplies…?"],"note":"There are → Are there?"},
+"gram-27":{"kind":"flow","title":"be 動詞否定","steps":["at the front desk 是地點","→ be 動詞句","主詞 She 配 is","否定：is + not = isn't"],"note":"be 動詞否定直接加 not"},
+"gram-28":{"kind":"flow","title":"一般動詞否定","steps":["like 是一般動詞","主詞 He = 第三人稱單數","否定用 doesn't","doesn't + 原形 like"],"note":"一般動詞否定請 don't / doesn't 幫忙"},
+"gram-29":{"kind":"flow","title":"現在進行式","steps":["right now → 正在做","be + V-ing","主詞 They 配 are","They are working…"],"note":"be 和 ing 一定成對出現"},
+"gram-30":{"kind":"flow","title":"be 動詞句改疑問句","steps":["He is a manager.","is 是 be 動詞","把 is 搬到句首","Is he a manager?"],"note":"be 動詞自己跳到前面"},
+"gram-31":{"kind":"flow","title":"一般動詞句改疑問句","steps":["She works in HR.","works 是一般動詞（三單）","句首加 Does","works 的 s 拿掉 → work","Does she work in HR?"],"note":"Does 把 s 拿走"},
+"gram-32":{"kind":"flow","title":"Wh- 疑問句語序","steps":["疑問詞 Where","+ be 動詞 is（單數）","+ 主詞 the meeting room","Where is the room?"],"note":"疑問詞 + be + 主詞 …?"},
+"gram-33":{"kind":"map","title":"主詞 → be 動詞","rows":[["I","am ✓ → I am not"],["He / She / It","is"],["We / You / They","are"]],"note":"I 用 am，否定 am not"},
+"gram-34":{"kind":"flow","title":"選疑問句開頭","steps":["at home 是地點 → be 動詞","主詞 your parents","= 複數","→ Are your parents…?"],"note":"複數 → Are"},
+"testA-0":{"kind":"map","title":"主詞決定 be 動詞","rows":[["I","am"],["It（它）= 單數","is ✓"],["we / you / they","are"]],"note":"It 是第三人稱單數 → is"},
+"testA-1":{"kind":"flow","title":"名詞主詞怎麼選 be","steps":["找主詞：The book","換成代名詞：it","it → is","The book is on the desk."],"note":"單數名詞 = it → is"},
+"testA-2":{"kind":"map","title":"主詞決定 be 動詞","rows":[["I","am"],["he / she / it","is"],["We（我們）= 複數","are ✓"]],"note":"we 是複數 → are"},
+"testA-3":{"kind":"map","title":"複數主詞用 are","rows":[["They（他們）","複數"],["複數主詞","are ✓"],["teachers","也是複數 ✓"]],"note":"They → are"},
+"testA-4":{"kind":"map","title":"主詞決定 be 動詞","rows":[["I","am"],["He（他）= 單數","is ✓"],["we / you / they","are"]],"note":"he、she、it → is"},
+"testA-5":{"kind":"map","title":"主詞決定 be 動詞","rows":[["I（我）","am ✓"],["he / she / it","is"],["we / you / they","are"]],"note":"I 只配 am"},
+"testA-6":{"kind":"map","title":"主詞決定 be 動詞","rows":[["I","am"],["She（她）= 單數","is ✓"],["we / you / they","are"]],"note":"she → is"},
+"testA-7":{"kind":"flow","title":"A and B 用哪個 be","steps":["主詞：Tom and Jerry","兩個人 = they","they → are","Tom and Jerry are …"],"note":"A and B = 複數 → are"},
+"testA-8":{"kind":"flow","title":"人當主詞怎麼選 be","steps":["主詞：Mother","一個女生 = she","she → is","Mother is home."],"note":"一個人 → is"},
+"testA-9":{"kind":"map","title":"you 永遠用 are","rows":[["you（你）","are ✓"],["you（你們）","are ✓"],["I","am"]],"note":"不論單複數，you 都配 are"},
+"testA-10":{"kind":"vs","title":"It's vs Its","left":"It's","right":"Its","rows":[["= It is（它是）","= 它的"],["當主詞＋動詞","後面接名詞"],["It's a dog. ✓","Its tail…"]],"note":"有撇號 = It is"},
+"testA-11":{"kind":"map","title":"名詞前放所有格","rows":[["I","主格：當主詞"],["me","受格：放動詞後"],["my（我的）","所有格 + 名詞 ✓"],["___ pen","pen 是名詞 → my"]],"note":"名詞前面用 my、your、his…"},
+"testB-0":{"kind":"flow","title":"動詞要不要加 s","steps":["看主詞：He","He = 第三人稱單數","肯定句動詞加 s","He likes ice cream."],"note":"他她它，動詞加 s"},
+"testB-1":{"kind":"map","title":"主詞決定動詞形","rows":[["he / she / it","動詞 + s"],["They（複數）","原形 play ✓"],["I / you / we","原形"]],"note":"複數主詞 → 原形"},
+"testB-2":{"kind":"flow","title":"watch 怎麼加 s","steps":["She = 第三人稱單數","動詞要加 s","watch 字尾是 ch","ch 結尾 → 加 es","watches"],"note":"s、x、ch、sh、o 結尾加 es"},
+"testB-3":{"kind":"map","title":"主詞決定動詞形","rows":[["he / she / it","goes"],["We（複數）","go ✓"],["I / you / they","go"]],"note":"we → 原形"},
+"testB-4":{"kind":"flow","title":"名詞主詞先換代名詞","steps":["主詞：My father","換成 he","he = 第三人稱單數","work → works"],"note":"my father = he → 加 s"},
+"testB-5":{"kind":"flow","title":"Do 問句的動詞","steps":["句首有 Do","Do 是助動詞","後面動詞用原形","Do you read …?"],"note":"看到 do / does → 原形"},
+"testB-6":{"kind":"check","title":"Does 後面用原形","ok":["✓ Does he speak …?"],"ng":["✗ Does he speaks …?"],"note":"Does 已帶 s，動詞不再加 s"},
+"testB-7":{"kind":"flow","title":"Wh- 問句的語序","steps":["疑問詞：Where","助動詞：does","主詞：your sister","原形動詞：live"],"note":"does 出現 → 動詞回原形"},
+"testB-8":{"kind":"check","title":"Do 後面用原形","ok":["✓ Do they study hard?"],"ng":["✗ Do they studies hard?"],"note":"Do 後面 → 原形"},
+"testB-9":{"kind":"flow","title":"Wh- 問句的語序","steps":["疑問詞：What time","助動詞：does","主詞：the train","原形動詞：leave"],"note":"does 出現，動詞不加 s"},
+"testB-10":{"kind":"flow","title":"不變的事實用現在式","steps":["主詞：The sun","換成 it","事實 → 現在簡單式","it → rises"],"note":"the sun = it → 加 s"},
+"testB-11":{"kind":"map","title":"主詞單複數看清楚","rows":[["My friend（單數）","visits"],["My friends（複數）","visit ✓"]],"note":"名詞有 s，動詞不加 s"},
+"testB-12":{"kind":"flow","title":"頻率副詞不影響動詞","steps":["主詞：She","忽略 always","She = 第三人稱單數","drink → drinks"],"note":"夾了 always 照樣看主詞"},
+"testB-13":{"kind":"map","title":"主詞決定動詞形","rows":[["I（我）","like ✓"],["you / we / they","like"],["he / she / it","likes"]],"note":"I 和 you 不加 s"},
+"testB-14":{"kind":"vs","title":"y 結尾怎麼加 s","left":"母音 + y","right":"子音 + y","rows":[["直接加 s","去 y 加 ies"],["play → plays ✓","study → studies"],["say → says","cry → cries"]],"note":"play 是 a + y → plays"},
+"testB-15":{"kind":"check","title":"Do 後面用原形","ok":["✓ Do you like …?"],"ng":["✗ Do you likes …?"],"note":"Do 後面 → 原形"},
+"testB-16":{"kind":"map","title":"Does 拿走 s / es","rows":[["Mary goes …","肯定句加 es"],["Does Mary ___ …?","es 被 Does 拿走"],["→ go","原形 ✓"]],"note":"goes → Does … go"},
+"testB-17":{"kind":"flow","title":"Wh- 問句的語序","steps":["疑問詞：How often","助動詞：do","主詞：you","原形動詞：visit"],"note":"疑問詞 + do + 主詞 + 原形"},
+"testB-18":{"kind":"flow","title":"Wh- 問句的語序","steps":["疑問詞：What","助動詞：does","主詞：your teacher","原形動詞：teach"],"note":"does 出現，動詞回原形"},
+"testB-19":{"kind":"check","title":"Do 後面用原形","ok":["✓ Do cats like water?"],"ng":["✗ Do cats likes water?"],"note":"Do 後面 → 原形"},
+"mid2-0":{"kind":"flow","title":"主詞改 She 的步驟","steps":["主詞換成 She","She = 第三人稱單數","study：子音 d + y","去 y 加 ies → studies","She studies English…"],"note":"子音 + y → 去 y 加 ies"},
+"mid2-1":{"kind":"flow","title":"改成疑問句","steps":["找動詞：likes（一般動詞）","主詞 he → 用 Does","Does 放句首","likes 回原形 like","Does he like milk?"],"note":"Does 把 s 拿走"},
+"mid2-2":{"kind":"flow","title":"I 的句子改疑問句","steps":["找動詞：play（一般動詞）","問對方：I 換成 you","you → 用 Do","Do 放句首，動詞原形","Do you play basketball?"],"note":"問「你」：Do you …?"},
+"mid2-3":{"kind":"check","title":"主詞改 He","ok":["✓ He lives in Taipei."],"ng":["✗ He live in Taipei.","✗ He is live in Taipei.","✗ He living in Taipei."],"note":"be 動詞和一般動詞不並用"},
+"mid2-4":{"kind":"flow","title":"改成疑問句","steps":["找動詞：drinks（一般動詞）","一般動詞 → 不用 Is","主詞 he → 用 Does","drinks 回原形 drink","Does he drink tea?"],"note":"一般動詞用 Do / Does 問"},
+"mid2-5":{"kind":"flow","title":"改成否定句","steps":["找動詞：speak（一般動詞）","主詞 They → 用 don't","don't 放主詞後面","動詞用原形 speak","They don't speak …"],"note":"一般動詞否定用 don't / doesn't"},
+"mid3-0":{"kind":"map","title":"主詞決定 be 動詞","rows":[["I","am"],["he / she / it","is"],["We（我們）= 複數","are ✓"]],"note":"we 是複數 → are"},
+"mid3-1":{"kind":"vs","title":"It's vs Its","left":"It's","right":"Its","rows":[["= It is（它是）","= 它的"],["當主詞＋動詞","後面接名詞"],["It's a dog. ✓","Its name…"]],"note":"有撇號才是 It is"},
+"mid3-2":{"kind":"flow","title":"人當主詞怎麼選 be","steps":["主詞：Mother","一個女生 = she","she → is","Mother is home."],"note":"一個人 → is"},
+"mid3-3":{"kind":"flow","title":"A and B 用哪個 be","steps":["主詞：Tom and Jerry","兩個人 = they","they → are","Tom and Jerry are …"],"note":"A and B = 複數 → are"},
+"mid3-4":{"kind":"flow","title":"名詞主詞怎麼選 be","steps":["找主詞：The book","換成代名詞：it","it → is","The book is on the desk."],"note":"單數名詞 = it → is"},
+"mid3-5":{"kind":"map","title":"找線索決定加 s","rows":[["My mother","= she（單數）"],["every day","習慣 → 現在式"],["she + 現在式","cook → cooks ✓"]],"note":"先把主詞換成 he / she"},
+"mid3-6":{"kind":"flow","title":"不變的事實用現在式","steps":["主詞：The sun","換成 it","事實 → 現在簡單式","it → rises"],"note":"the sun = it → 加 s"},
+"mid3-7":{"kind":"map","title":"主詞決定動詞形","rows":[["I（我）","drink ✓"],["you / we / they","drink"],["he / she / it","drinks"]],"note":"I 和 you 不加 s"},
+"mid3-8":{"kind":"map","title":"主詞決定動詞形","rows":[["he / she / it","plays"],["They（複數）","play ✓"],["I / you / we","play"]],"note":"複數主詞 → 原形"},
+"mid3-9":{"kind":"map","title":"名詞前放所有格","rows":[["he","主格：當主詞"],["him","受格：放動詞後"],["his（他的）","所有格 + 名詞 ✓"],["___ bag","bag 是名詞 → his"]],"note":"名詞前面用所有格"},
+"mid3-10":{"kind":"flow","title":"選對疑問句開頭","steps":["找動詞：speak（一般動詞）","一般動詞 → Do / Does","主詞 he = 第三人稱單數","用 Does，動詞原形"],"note":"一般動詞 + he → Does"},
+"mid4-0":{"kind":"check","title":"Do 後面用原形","ok":["✓ Do you like apples?"],"ng":["✗ Do you likes apples?","✗ Do you liking apples?"],"note":"看到 do / does → 原形"},
+"mid4-1":{"kind":"flow","title":"kiss 怎麼加 s","steps":["主詞 = 第三人稱單數","動詞要加 s","kiss 字尾是 ss","ss 結尾 → 加 es","kisses"],"note":"s、x、ch、sh、o 結尾加 es"},
+"mid4-2":{"kind":"vs","title":"y 結尾怎麼加 s","left":"子音 + y","right":"母音 + y","rows":[["去 y 加 ies","直接加 s"],["cry → cries ✓","play → plays"],["study → studies","say → says"]],"note":"cry 是 r + y → cries"},
+"mid4-3":{"kind":"map","title":"選 Do 還是 Does","rows":[["eat","一般動詞 → 不用 Is"],["Heather","一個人 = she"],["she","→ Does ✓"]],"note":"人名 = he / she → Does"},
+"mid4-4":{"kind":"check","title":"miss 加 es","ok":["✓ She misses you."],"ng":["✗ She miss you.","✗ She missies you."],"note":"ss 結尾加 es"},
+"mid4-5":{"kind":"vs","title":"It's vs Its","left":"It's","right":"Its","rows":[["= It is（它是）","= 它的"],["It is your fault. 通","Its your fault. 不通"]],"note":"能換成 It is 就用 It's"},
+"mid4-6":{"kind":"vs","title":"y 結尾怎麼加 s","left":"母音 + y","right":"子音 + y","rows":[["直接加 s","去 y 加 ies"],["play → plays ✓","study → studies"]],"note":"play 是 a + y → plays"},
+"mid4-7":{"kind":"vs","title":"y 結尾怎麼加 s","left":"子音 + y","right":"母音 + y","rows":[["去 y 加 ies","直接加 s"],["study → studies ✓","play → plays"],["✗ studys","say → says"]],"note":"study 是 d + y → studies"},
+"mid4-8":{"kind":"flow","title":"人名主詞加 s","steps":["主詞：Oscar","換成 he","he = 第三人稱單數","write → writes"],"note":"人名先換成 he / she"},
+"mid4-9":{"kind":"map","title":"否定句用哪個助動詞","rows":[["play","一般動詞 → 不用 am"],["I / you / we / they","do not ✓"],["he / she / it","does not"]],"note":"I do not play basketball."},
+"mid5-0":{"kind":"map","title":"kitchen 的意思","rows":[["kitchen","廚房 ✓"],["break room","休息室"],["restroom","洗手間"]],"note":"kitchen = 廚房"},
+"mid5-1":{"kind":"map","title":"拆字記 design","rows":[["de + sign（記號）","畫出記號"],["design","設計 ✓"]],"note":"design = 設計"},
+"mid5-2":{"kind":"map","title":"拆字記 personality","rows":[["person","人"],["-ality","特質"],["personality","個性 ✓"]],"note":"一個人的特質 = 個性"},
+"mid5-3":{"kind":"map","title":"拆字記 mistaken","rows":[["mistake","錯誤（名詞）"],["mistaken","錯誤的 ✓"],["You are mistaken.","你弄錯了。"]],"note":"mistaken = 錯誤的"},
+"mid5-4":{"kind":"map","title":"拆字記 coworker","rows":[["co-","一起"],["worker","工作的人"],["coworker","同事 ✓"]],"note":"一起工作的人 = 同事"},
+"mid5-5":{"kind":"vs","title":"restroom 洗手間","left":"restroom","right":"break room","rows":[["洗手間 ✓","休息室"],["Where is the restroom?","喝咖啡的地方"]],"note":"rest 不是休息室，是洗手間"},
+"mid5-6":{"kind":"map","title":"supplies 的意思","rows":[["supply","供應（動詞）"],["supplies","補給品、用品 ✓"]],"note":"供應來的東西 = 補給品"},
+"mid5-7":{"kind":"map","title":"environment 的意思","rows":[["environment","環境 ✓"],["department","部門"],["design","設計"]],"note":"environment = 環境"},
+"mid5-8":{"kind":"vs","title":"downstairs 樓下","left":"downstairs","right":"upstairs","rows":[["down（下）+ stairs","up（上）+ stairs"],["樓下 ✓","樓上"]],"note":"downstairs = 樓下"},
+"mid5-9":{"kind":"map","title":"拆字記 impress","rows":[["im-","進入"],["press","壓"],["impress","使印象深刻 ✓"]],"note":"壓進腦海 = 印象深刻"},
+"mid5-10":{"kind":"map","title":"casual 的意思","rows":[["casual","休閒的、隨意的 ✓"],["casual Friday","週五便服日"]],"note":"casual = 休閒的"},
+"mid5-11":{"kind":"map","title":"cubicle 的意思","rows":[["cube","立方體"],["cubicle","辦公小隔間 ✓"]],"note":"一格一格的小隔間"},
+"mid5-12":{"kind":"vs","title":"break room 休息室","left":"break room","right":"restroom","rows":[["休息室 ✓","洗手間"],["take a break 的地方","上廁所的地方"]],"note":"break room = 休息室"},
+"mid5-13":{"kind":"vs","title":"attitude 態度","left":"attitude","right":"personality","rows":[["態度 ✓","個性"],["positive attitude","friendly personality"]],"note":"attitude = 態度"},
+"mid5-14":{"kind":"map","title":"拆字記 department","rows":[["depart","分開"],["-ment","名詞字尾"],["department","部門 ✓"]],"note":"公司分開的單位 = 部門"},
+"mid5-15":{"kind":"vs","title":"staff vs coworker","left":"staff","right":"coworker","rows":[["員工 ✓（全體）","同事（一位）"],["Our staff are…","My coworker helps…"]],"note":"staff 指整群員工"},
+"mid6-0":{"kind":"map","title":"看字尾分詞性","rows":[["create","動詞：創造"],["creation","名詞：創作"],["creature","名詞：生物"],["creative","形容詞：有創意的 ✓"]],"note":"-ive 常是形容詞"},
+"mid6-1":{"kind":"map","title":"run + 介系詞片語","rows":[["run out","用完 ✓"],["run away","逃跑"],["run into","偶遇"],["run over","輾過"]],"note":"out → 東西跑光了 = 用完"},
+"mid6-2":{"kind":"vs","title":"privacy vs private","left":"privacy","right":"private","rows":[["名詞：隱私 ✓","形容詞：私人的"],["p-r-i-v-a-c-y","p-r-i-v-a-t-e"]],"note":"拼完整：privacy"},
+"mid6-3":{"kind":"check","title":"「在船、飛機上」","ok":["✓ on board","✓ Welcome on board!"],"ng":["✗ in board","✗ at board","✗ by board"],"note":"介系詞用 on"},
+"mid6-4":{"kind":"vs","title":"exercise vs game","left":"exercise","right":"game","rows":[["運動 ✓","遊戲、比賽"],["I exercise every day.","play a game"]],"note":"運動 = exercise"},
+"modal-0":{"kind":"check","title":"can + 原形動詞","ok":["✓ can play basketball"],"ng":["✗ plays：不加 s","✗ to play：不加 to","✗ playing：不用 V-ing"],"note":"情態助動詞後一律接原形動詞"},
+"modal-1":{"kind":"check","title":"should + 原形動詞","ok":["✓ You should study hard."],"ng":["✗ should to study","✗ should studies","✗ should studying"],"note":"should 後面不帶 to"},
+"modal-2":{"kind":"flow","title":"主詞單數也用原形","steps":["She（第三人稱單數）","遇到 must","動詞維持原形 finish","She must finish…"],"note":"有情態助動詞就不加 s/es"},
+"modal-3":{"kind":"check","title":"情態助動詞兩不原則","ok":["✓ She can swim."],"ng":["✗ cans：助動詞不加 s","✗ swims：動詞不加 s","✗ can to swim：不加 to"],"note":"助動詞不變、動詞用原形"},
+"modal-4":{"kind":"check","title":"can 不隨主詞變化","ok":["✓ They can play tennis."],"ng":["✗ cans：不加 s","✗ can to：不加 to","✗ are can：不和 be 連用"],"note":"不論主詞是誰，都寫 can"},
+"modal-5":{"kind":"flow","title":"改疑問句：can 移句首","steps":["You can drive a car.","把 can 搬到句首","Can you drive a car?"],"note":"不需要另加 do / does / did"},
+"modal-6":{"kind":"check","title":"情態問句不加 Does","ok":["✓ Can you speak English?","✓ Should he go…?","✓ May I come in?"],"ng":["✗ Does he should go…?"],"note":"should 自己移到句首即可"},
+"modal-7":{"kind":"flow","title":"改否定句：助動詞後加 not","steps":["He will come.","在 will 後面加 not","He will not come.","縮寫：He won't come."],"note":"not 放在情態助動詞後面"},
+"modal-8":{"kind":"map","title":"will not 的縮寫","rows":[["will not","won't ✓"],["willn't","✗ 不存在"],["wont","✗ 少了撇號"]],"note":"won't 是特殊變化，要硬記"},
+"modal-9":{"kind":"map","title":"shall not 的縮寫","rows":[["shall not","shan't ✓"],["shalln't","✗ 不存在"],["sha'nt","✗ 撇號位置錯"]],"note":"shall not → shan't"},
+"modal-10":{"kind":"map","title":"can 的否定寫法","rows":[["一般寫法","cannot（連寫）✓"],["縮寫","can't"],["can not","分開寫，通常不用"]],"note":"can 否定寫成一個字 cannot"},
+"modal-11":{"kind":"flow","title":"兩個助動詞不能連用","steps":["I will can swim. ✗","will + can 不能連用","can 換成 be able to","will be able to swim ✓"],"note":"未來的能力用 will be able to"},
+"modal-12":{"kind":"flow","title":"will 後的「必須」","steps":["She will must work. ✗","must 換成 have to","will 後接原形 → have","She will have to work. ✓"],"note":"不是 has to：will 後用原形"},
+"modal-13":{"kind":"flow","title":"may 後的「能夠」","steps":["He may can come. ✗","can 換成 be able to","may be able to come ✓"],"note":"助動詞連用時改 be able to"},
+"modal-14":{"kind":"map","title":"語氣強弱排行","rows":[["must","強制要求（最強）"],["should","建議"],["may","許可"],["might","微弱可能"]],"note":"「一定要」用 must"},
+"modal-15":{"kind":"map","title":"請求的禮貌程度","rows":[["Help me.","命令句，最不客氣"],["Can you…?","一般請求"],["Could you…?","較委婉"],["Would you…?","較客氣（本題答案）"]],"note":"依課堂投影片：Would 最客氣"},
+"modal-16":{"kind":"map","title":"各助動詞的意思","rows":[["may","可能 ✓"],["must","義務／強烈推測"],["should","建議"],["shall","提議"]],"note":"表示「可能」選 may"},
+"modal-17":{"kind":"map","title":"Shall 的提議用法","rows":[["Shall we…?","我們……好嗎？（提議）"],["Shall I…?","要我……嗎？（主動幫忙）"]],"note":"Shall we begin? 我們開始好嗎？"},
+"modal-18":{"kind":"map","title":"義務 vs 可能","rows":[["must","必須、義務 ✓"],["might","微弱可能"],["may","許可／可能"],["could","能力／委婉"]],"note":"「必須」用 must"},
+"modal-19":{"kind":"vs","title":"must vs mustn't","left":"must","right":"mustn't","rows":[["必須做","禁止做"],["You must follow…","You mustn't open…"]],"note":"must not = 禁止"},
+"modal-20":{"kind":"map","title":"電話英文的提議","rows":[["Shall I transfer…?","要我幫你轉接嗎？✓"],["Shall I…?","主動提議幫忙（Offers）"],["Must / Do / Am","不能表示提議"]],"note":"Shall I…? 主動提議幫忙"},
+"modal-21":{"kind":"flow","title":"拆解句子結構","steps":["May I…?（禮貌請求允許）","ask you to + 原形","to sign your name here"],"note":"to 後接原形動詞 sign"},
+"modal-22":{"kind":"check","title":"ought 要搭配 to","ok":["✓ ought to = 一個情態助動詞","✓ ought to exercise more"],"ng":["✗ ought for / not / be"],"note":"把 ought to 當成一組記"},
+"modal-23":{"kind":"flow","title":"ought to 的否定","steps":["ought to","not 插在 ought 和 to 中間","ought not to","縮寫：oughtn't to"],"note":"不是 ought to not"},
+"modal-24":{"kind":"map","title":"推測的把握程度","rows":[["must","強烈推測（很確定）"],["will","預測會發生"],["might","可能性很小 ✓"]],"note":"可能性很小用 might"},
+"modal-25":{"kind":"map","title":"助動詞與意義","rows":[["can","能力 ✓"],["must","義務"],["should","建議"],["will","未來"]],"note":"I can swim. = 我會游泳"},
+"modal-26":{"kind":"map","title":"助動詞與意義","rows":[["should","建議 ✓"],["must","義務"],["may","許可"],["can","能力"]],"note":"should = 應該（建議）"},
+"modal-27":{"kind":"check","title":"過去式形式的意義","ok":["✓ 比較客氣、有禮貌","✓ 可能性比較小"],"ng":["✗ 不一定指過去的事","✗ 語氣不會更強硬"],"note":"could/would/might 更委婉"},
+"modal-28":{"kind":"map","title":"Would you…? 的功能","rows":[["Would you…?","委婉、禮貌的請求 ✓"],["過去習慣","不是本句用法"],["強烈推測","是 must"],["義務","是 must / have to"]],"note":"Would you open…? 請你開門好嗎"},
+"modal-29":{"kind":"flow","title":"should not 縮寫","steps":["should not","去掉 not 的 o","撇號放 n 和 t 之間","shouldn't"],"note":"She shouldn't go late."},
+"chi-0":{"kind":"map","title":"〈豬肉頌〉線索","rows":[["貴者不肯吃","宋代豬肉便宜，富人看不上"],["貧者不解煮","窮人不會煮"],["少水慢火燉","東坡肉的由來"]],"note":"答案：豬肉"},
+"chi-1":{"kind":"map","title":"〈寒具〉詩線索","rows":[["纖手搓來","麵團搓成條"],["碧油煎出","油炸"],["纏臂金","環狀像金手環"]],"note":"油炸環狀麵食 → 寒具（饊子）"},
+"chi-2":{"kind":"map","title":"〈食蠔〉線索","rows":[["肉與漿入水與酒並煮","煮蠔的做法"],["求謫海南","海南海邊盛產蠔"]],"note":"答案：生蠔"},
+"chi-3":{"kind":"flow","title":"從苦事到玩笑","steps":["被貶海南（苦事）","發現生蠔美味","怕北方君子搶著被貶","苦中作樂、幽默豁達"],"note":"把貶謫寫成趣事＝豁達"},
+"chi-4":{"kind":"flow","title":"豬眼睛的意義加深","steps":["吃得起夜宵的幸福","兄弟共同的童年","回到童年的入口","勞動、親情、記憶與生命力量"],"note":"最終象徵：生命的力量"},
+"chi-5":{"kind":"flow","title":"豬眼睛是一把鑰匙","steps":["吃豬眼睛","打開記憶","回到自己的童年"],"note":"吃的不是豬眼睛，是童年"},
+"chi-6":{"kind":"flow","title":"依時間排序","steps":["第一次：吃得起夜宵的幸福","後來：兄弟共同的童年","成年後：回到童年的入口","最後：勞動親情記憶與生命力量"],"note":"順著時間由淺入深"},
+"chi-7":{"kind":"check","title":"三個最重要意象","ok":["✓ 豬眼睛","✓ 竹筒","✓ 雨中的哥哥"],"ng":["✗ 北極星：屬感官描寫的景物"],"note":"北極星不是三大意象"},
+"chi-8":{"kind":"flow","title":"竹筒意象的發展","steps":["金錢（存錢工具）","夢想（想看電影）","勞動成果（辛苦賺的錢）","童年共同體"],"note":"金錢→夢想→勞動成果→共同體"},
+"chi-9":{"kind":"flow","title":"雨中的哥哥意象","steps":["電影（只買得起一張票）","失落（哥哥留在雨中）","親情（感受哥哥犧牲）","永恆記憶"],"note":"電影→失落→親情→永恆記憶"},
+"chi-10":{"kind":"flow","title":"為何只能進一人","steps":["兄弟只有兩塊錢","一張票要一塊五","只買得起一張","哥哥讓給弟弟，留在外面"],"note":"2 元 < 1.5 元 × 2"},
+"chi-11":{"kind":"flow","title":"電影事件的結局","steps":["弟弟進戲院看電影","怎麼也看不下去","跑出戲院","兄弟在雨中相擁哭泣"],"note":"弟弟沒看完電影"},
+"chi-12":{"kind":"vs","title":"忘記的 vs 記住的","left":"多年後忘記","right":"永不能忘","rows":[["電影內容","卡其制服、光光的頭顱"],["電影精彩的結局","淋雨、冷清清的背影"]],"note":"記住的是哥哥，不是電影"},
+"chi-13":{"kind":"vs","title":"精彩 vs 情感重量","left":"最精彩的事件","right":"最有情感重量","rows":[["電影本身","哥哥淋雨的背影"],["多年後忘記","一生永遠記得"]],"note":"記住的是有情感重量的時刻"},
+"chi-14":{"kind":"map","title":"寫作技巧對照","rows":[["小吃攤 → 整段童年","以小見大 ✓"],["物件承載情感","物件寄託情感"],["散步串起記憶","動態敘事"],["味道、聲音、景物","感官描寫"]],"note":"從小處寫出大意義"},
+"chi-15":{"kind":"map","title":"寫作技巧對照","rows":[["豬眼睛→童年、哥哥","物件寄託情感 ✓"],["散步串起記憶","動態敘事"],["味覺、視覺、聽覺","感官描寫"]],"note":"把情感放進物件＝託物寄情"},
+"chi-16":{"kind":"flow","title":"動態敘事","steps":["一邊散步","一邊回想","記憶跟著移動展開"],"note":"用「走」串起記憶＝動態敘事"},
+"chi-17":{"kind":"map","title":"感官描寫分類","rows":[["味道","味覺"],["月亮、北極星","視覺"],["蛙鳴、銅板聲","聽覺"],["雨絲","視覺／觸覺"]],"note":"多種感官並用＝感官描寫"},
+"chi-18":{"kind":"map","title":"表面 → 深層","rows":[["貧窮","豐富 ✓"],["電影","兄弟情 ✓"],["雨","記憶 ✓"],["豬眼睛","童年（不是昂貴美食）"]],"note":"豬眼睛→昂貴美食 是錯的"},
+"chi-19":{"kind":"vs","title":"表面貧窮 vs 豐富來源","left":"表面的貧窮","right":"豐富的來源","rows":[["無法自由吃夜宵","溪流、山林、稻田"],["看電影是奢侈","蛙鳴與月亮"],["沒有錢","兄弟情與勞動"]],"note":"「自由吃夜宵」不是豐富來源"},
+"chi-20":{"kind":"check","title":"表面上的童年","ok":["✓ 貧窮、沒有錢","✓ 看電影是奢侈","✓ 必須自己勞動賺錢"],"ng":["✗ 每天都能吃夜宵（相反）"],"note":"童年是無法自由吃夜宵"},
+"chi-21":{"kind":"vs","title":"題目的表層與深層","left":"表面","right":"深層","rows":[["散步","記憶與成長"],["小吃","記憶的入口"],["童年故事","生命的力量"]],"note":"食物是入口，童年是力量"},
+"chi-22":{"kind":"flow","title":"三意象共同指向","steps":["豬眼睛、竹筒、雨中的哥哥","都承載情感重量","什麼值得一生記住？"],"note":"答案：有情感重量的人與時刻"},
+"notes-0":{"kind":"map","title":"字根拆解","rows":[["reception","接待處"],["-ist","做某事的人"],["receptionist","接待員 ✓"]],"note":"在接待處工作的人"},
+"notes-1":{"kind":"map","title":"片語拆解","rows":[["fill out","填寫完成"],["form","表格"],["fill out a form","填寫表格 ✓"]],"note":"form 是表格，不是檔案"},
+"notes-2":{"kind":"vs","title":"upstairs vs down","left":"upstairs","right":"downstairs","rows":[["up 上 + stairs 樓梯","down 下 + stairs 樓梯"],["樓上 ✓","樓下"]],"note":"走廊是 hall"},
+"notes-3":{"kind":"map","title":"字首拆解","rows":[["co-","一起"],["worker","工作者"],["coworker","同事 ✓（= colleague）"]],"note":"一起工作的人＝同事"},
+"notes-4":{"kind":"map","title":"片語拆解","rows":[["short","不足、短缺"],["supply","供應"],["short supply","供應不足 ✓"]],"note":"We are short on supplies."},
+"careerPast-0":{"kind":"flow","title":"何倫的適配觀","steps":["個人人格類型","對應工作環境特質","符合度越高","生涯越穩定、越滿意"],"note":"關鍵：人與環境的適配"},
+"careerPast-1":{"kind":"check","title":"Swain 模式辨析","ok":["✓ 先了解興趣、價值觀、能力、人格"],"ng":["✗ 父母阻力要納入考量","✗ 職場條件屬教育職業資訊","✗ 價值觀≠熱忱興趣"],"note":"第一步是「探索自我」"},
+"careerPast-2":{"kind":"map","title":"Super 五階段","rows":[["成長 0–14","自我概念、認識工作"],["探索 15–24","課業打工中探索"],["建立 25–44","黃金奮鬥期"],["維持 45–64","保持地位成就"],["衰退 65+","轉向家庭社區"]],"note":"黃金奮鬥期是建立期，非探索"},
+"careerPast-3":{"kind":"check","title":"Holland 能測什麼","ok":["✓ 了解人格特質與興趣","✓ 人格類型與環境適配"],"ng":["✗ 不能直接測出工作能力"],"note":"錯誤敘述：說可瞭解工作能力"},
+"careerPast-4":{"kind":"check","title":"Holland 六型 RIASEC","ok":["✓ 實際、研究、藝術","✓ 社會、企業、事務"],"ng":["✗ 創作型：不在六型內"],"note":"是「藝術型」不是「創作型」"},
+"careerPast-5":{"kind":"check","title":"人格特質敘述","ok":["✓ 依特質找工作","✓ 不同工作需不同特質","✓ 穩定滿意植基於適配"],"ng":["✗ 分五大類 → 應為六大類"],"note":"Holland 是六大類型"},
+"careerPast-6":{"kind":"vs","title":"Swain vs Super","left":"Swain 模式","right":"Super 生涯彩虹","rows":[["探索自我","時間"],["自己與環境的關係","廣度"],["教育與職業資訊","深度：對角色投入心力"]],"note":"投入心力屬 Super 的深度"},
+"careerPast-7":{"kind":"map","title":"教育與職業資訊管道","rows":[["參觀訪問","✓"],["演講座談","✓"],["文書媒體","✓"],["職業訪談","✓"]],"note":"敘述正確：O"},
+"careerPast-8":{"kind":"vs","title":"價值觀 vs 興趣","left":"工作價值觀","right":"生涯興趣","rows":[["主導選擇方向","對工作的熱忱"],["生涯選擇的主因","喜歡的程度"]],"note":"熱忱與興趣不是價值觀：X"},
+"careerPast-9":{"kind":"flow","title":"林幸台生涯公式","steps":["興趣 × 能力","× 人格特質","× 工作價值觀","＝ 成功"],"note":"相乘：任一項為零就難成功"},
+"careerPast-10":{"kind":"map","title":"類型與職業配對","rows":[["事務型","簿記、金融分析、稅務"],["企業型","行銷業務、管理"]],"note":"行銷業務屬企業型：X"},
+"careerPast-11":{"kind":"map","title":"Super 的生涯定義","rows":[["時間","青春期至退休之後"],["有酬職位","正職工作、副業"],["無酬角色","家庭、公民角色"]],"note":"生涯不只正職：O"},
+"careerPast-12":{"kind":"map","title":"生涯彩虹三層面","rows":[["時間","生命階段"],["廣度","扮演角色的數量"],["深度","對角色的投入程度"]],"note":"時間、廣度、深度：O"},
+"careerPast-13":{"kind":"map","title":"類型與職業配對","rows":[["社會型","教師、輔導員（面對人）"],["實際型","設備維修（操作機具）"]],"note":"設備維修屬實際型：X"},
+"careerExtra-0":{"kind":"map","title":"生涯彩虹三層面","rows":[["同時多種角色","廣度 ✓"],["對角色投入多寡","深度"],["生命階段","時間"]],"note":"學生＋打工＋長女＝廣度"},
+"careerExtra-1":{"kind":"map","title":"生涯彩虹三層面","rows":[["對某角色投入增加","深度 ✓"],["同時多種角色","廣度"],["生命階段","時間"]],"note":"更投入學生角色＝深度"},
+"careerExtra-2":{"kind":"flow","title":"Super 五階段","steps":["成長 0–14","探索 15–24","建立 25–44","維持 45–64","衰退 65+"],"note":"成長→探索→建立→維持→衰退"},
+"careerExtra-3":{"kind":"map","title":"線索 → 階段","rows":[["20 歲","落在 15–24 歲"],["課業、社團、打工","探索與工作的關係"],["瞭解適合什麼工作","探索階段 ✓"]],"note":"大學生多在探索階段"},
+"careerExtra-4":{"kind":"map","title":"線索 → 階段","rows":[["50 歲","落在 45–64 歲"],["保持職位與成就","維持階段 ✓"]],"note":"重點在「保持」＝維持"},
+"careerExtra-5":{"kind":"flow","title":"憤怒時的處理","steps":["感到非常憤怒","先數到 10 或深呼吸 3 次","暫停即時反應","情緒降低後再表達"],"note":"第一步：暫停，不是壓抑"},
+"careerExtra-6":{"kind":"check","title":"建設性表達","ok":["✓ 具體發生的事件","✓ 自己的感受","✓ 希望採取的做法"],"ng":["✗ 批評對方的人格缺點"],"note":"談事件與感受，不攻擊人格"},
+"careerExtra-7":{"kind":"flow","title":"焦慮的建設性行動","steps":["對未來感到焦慮","源於不確定、缺安全感","蒐集職場資訊","充分準備"],"note":"用行動回應焦慮，不逃避"},
+"careerExtra-8":{"kind":"flow","title":"反向題換算","steps":["越同意「不知道為何生氣」","代表越不清楚自己情緒","反向計分","換算分數越低"],"note":"反向題：同意越多分數越低"},
+"careerExtra-9":{"kind":"flow","title":"情緒管理三步驟","steps":["察覺感受","暫停衝動","平復後表達"],"note":"先覺察，再暫停，後表達"},
+"careerExtra-10":{"kind":"map","title":"線索 → 價值觀","rows":[["公司穩定、做到退休","工作安定與保障 ✓"],["用到專長","發揮所長"],["收入高","薪資收入"],["同事氣氛好","團隊與工作環境"]],"note":"重視穩定＝安定與保障"},
+"careerExtra-11":{"kind":"map","title":"線索 → 價值觀","rows":[["用到設計專長","發揮所長 ✓"],["公司穩定","工作安定與保障"],["收入高","薪資收入"],["同事氣氛好","團隊與工作環境"]],"note":"運用專長＝發揮所長"},
+"careerExtra-12":{"kind":"flow","title":"林幸台生涯公式","steps":["興趣","× 能力","× 人格特質","× 工作價值觀","＝ 成功"],"note":"缺的是工作價值觀"},
+"careerExtra-13":{"kind":"map","title":"RIASEC 六型","rows":[["R","實際型"],["I","研究型"],["A","藝術型"],["S","社會型"],["E","企業型"],["C","事務型"]],"note":"沒有創作、分析、服務型"},
+"careerExtra-14":{"kind":"map","title":"線索 → Holland 類型","rows":[["說服、領導、追業績","企業型 ✓"],["助人、教學","社會型"],["文書、數據","事務型"],["分析、研究","研究型"]],"note":"適合行銷業務、管理職"},
+"careerExtra-15":{"kind":"map","title":"線索 → Holland 類型","rows":[["操作機械、工具","實際型 ✓"],["創作、表達","藝術型"],["助人、教學","社會型"],["說服、領導","企業型"]],"note":"適合技師、設備維修"},
+"careerExtra-16":{"kind":"map","title":"自我認同四面向","rows":[["族群文化、傳承","文化與傳承 ✓"],["外貌、性別","外觀與性別"],["我是誰、扮演角色","自我概念與角色生活"],["自信、尊重決定","自我接納與人格統整"]],"note":"認同族群文化＝文化與傳承"},
+"careerExtra-17":{"kind":"map","title":"自我認同四面向","rows":[["自信、尊重決定","自我接納與人格統整 ✓"],["族群文化","文化與傳承"],["外貌、性別","外觀與性別"],["扮演角色","自我概念與角色生活"]],"note":"有助人格穩定"},
+"careerExtra-18":{"kind":"map","title":"Swain 環境因素","rows":[["政府政策、產業外移","社會經濟因素 ✓"],["父母期望","家庭因素"],["證照、經驗","個人助力"],["待加強技能","個人阻力"]],"note":"外部大環境變動＝社會經濟"},
+"careerExtra-19":{"kind":"vs","title":"個人助力 vs 阻力","left":"個人助力","right":"個人阻力","rows":[["已取得證照","所需但未具備的技能"],["已有實習經驗","仍待加強的能力"]],"note":"能推進目標的資源＝助力"},
+"bonus-0":{"kind":"map","title":"HR 全名","rows":[["H","Human"],["R","Resources"],["HR","人力資源部"]],"note":"負責招募、薪酬、訓練"},
+"bonus-1":{"kind":"map","title":"R&D 全名","rows":[["R","Research 研究"],["D","Development 開發"],["R&D","研發部"]],"note":"研究與開發＝研發部"},
+"bonus-2":{"kind":"map","title":"問題 → 部門","rows":[["薪資、勞健保","HR 人資 ✓"],["電腦網路","IT 資訊"],["媒體形象","PR 公關"],["產品檢驗","QC 品管"]],"note":"薪酬福利找 HR"},
+"bonus-3":{"kind":"map","title":"問題 → 部門","rows":[["電腦、網路","IT 資訊部 ✓"],["客訴","CS 客服"],["行銷廣告","MKT 行銷"],["記帳報表","ACCT 會計"]],"note":"IT = Information Technology"},
+"bonus-4":{"kind":"map","title":"問題 → 部門","rows":[["客戶抱怨","CS 客服部 ✓"],["研發新品","R&D 研發"],["資金規劃","FIN 財務"],["存放貨品","WH 倉儲"]],"note":"CS = Customer Service"},
+"bonus-5":{"kind":"vs","title":"QA vs QC","left":"QA 品質保證","right":"QC 品質管制","rows":[["管「流程」","管「產品」"],["事前預防","事後檢驗 ✓"]],"note":"找出不良品＝QC"},
+"bonus-6":{"kind":"vs","title":"PR vs IR","left":"PR 公關部","right":"IR 投資人關係","rows":[["面對媒體、大眾","面對投資人"],["企業形象危機 ✓","財報、股東溝通"]],"note":"媒體採訪找 PR"},
+"bonus-7":{"kind":"map","title":"任務 → 部門","rows":[["審閱合約條款","Legal 法務 ✓"],["銷售","Sales 業務"],["物流運送","LOG 物流"],["資訊系統","MIS 資管"]],"note":"合約與法規找法務"},
+"bonus-8":{"kind":"map","title":"容易混淆的縮寫","rows":[["PUR","Purchasing 採購部 ✓"],["PR","Public Relations 公關"],["PMO","專案管理辦公室"]],"note":"採購原料、設備與用品"},
+"bonus-9":{"kind":"map","title":"MKT 拆解","rows":[["MKT","Marketing"],["中文","行銷部 ✓"],["負責","市調、廣告、品牌"]],"note":"MKT 不是市場倉儲"},
+"bonus-10":{"kind":"vs","title":"ACCT vs FIN","left":"ACCT 會計","right":"FIN 財務","rows":[["記錄已發生帳務 ✓","規劃未來資金"],["編財報、報稅 ✓","籌資、投資"]],"note":"記帳報稅＝會計"},
+"bonus-11":{"kind":"map","title":"Dept. 縮寫","rows":[["Dept.","Department 部門 ✓"],["例","Sales Dept. 業務部"]],"note":"名片常見：XX Dept."},
+"bonus-12":{"kind":"check","title":"縮寫配對檢查","ok":["✓ LOG — 物流部","✓ WH — 倉儲部","✓ BD — 業務開發部"],"ng":["✗ IR 是投資人關係，資訊部是 IT"],"note":"IR ≠ IT"},
+"bonus-13":{"kind":"flow","title":"SCM 供應鏈管理","steps":["採購","生產","庫存","出貨"],"note":"串起整條流程＝SCM"},
+"bmcb-0":{"kind":"check","title":"美國優先的經貿取向","ok":["✓ 交易導向，看結果對美國是否有利"],"ng":["✗ 多邊規則優先（實為偏好雙邊談判）","✗ 降關稅、淡化國安（實為相反）","✗ 援助減債為主軸"],"note":"美國優先＝交易性、結果導向"},
+"bmcb-1":{"kind":"flow","title":"2025年美國關稅轉變","steps":["過去：個別案件／個別產業課稅","2025年起：對等關稅等全面措施","系統性的美國優先貿易架構"],"note":"關鍵字：由個別走向系統性"},
+"bmcb-2":{"kind":"flow","title":"關稅多變→企業反應","steps":["關稅措施可變動性提高","不確定性上升","報價、接單、設廠更保守","分散供應鏈風險"],"note":"極端選項（全停、只投美、不調整）皆錯"},
+"bmcb-3":{"kind":"flow","title":"加徵關稅的連鎖效應","steps":["加徵關稅","進口成本上升、轉嫁消費者","通膨壓力上升 ↑","貿易、消費、投資受壓抑","經濟成長受拖累 ↓"],"note":"關稅：通膨↑、成長↓"},
+"bmcb-4":{"kind":"map","title":"美國成長引擎","rows":[["民間消費約占GDP七成","內需為主引擎"],["＋投資、政府支出","內需（消費投資政府）"],["出口占比不高","出口主導 ✗"],["「完全依賴」單一因素","過於極端 ✗"]],"note":"美國＝內需型經濟"},
+"bmcb-5":{"kind":"map","title":"中國大陸景氣特徵","rows":[["出口","相對有韌性"],["內需／消費","偏弱"],["房地產","低迷拖累信心"],["地方債務","壓力大"],["政策","持續托底刺激"]],"note":"外強內弱＋房地產拖累"},
+"bmcb-6":{"kind":"flow","title":"AI浪潮的擴張方向","steps":["模型與應用","算力需求暴增","資料中心、AI伺服器、晶片","基礎設施大規模投資"],"note":"AI擴張到算力與基礎設施"},
+"bmcb-7":{"kind":"flow","title":"AI算力的隱藏瓶頸","steps":["AI伺服器大量建置","資料中心極度耗電","電力與能源供給成為瓶頸"],"note":"最易被忽視的關鍵：電力"},
+"bmcb-8":{"kind":"flow","title":"供應鏈資安成為門檻","steps":["數位化使攻擊面擴大","AI被用於攻擊與詐騙","供應商一出事波及上下游","供應鏈資安成基本門檻"],"note":"風險會外溢到供應商"},
+"bmcb-9":{"kind":"check","title":"生技醫療發展主軸","ok":["✓ 精準化、數位化、AI化"],"ng":["✗ 回到手寫病歷紙本","✗ 只擴量不重視資料","✗ 停止研發新藥醫材"],"note":"趨勢＝精準＋數位＋AI"},
+"bmcb-10":{"kind":"map","title":"WTO相關年份","rows":[["1947年","GATT簽署"],["1995年","WTO成立 ✓"],["2002年","台灣加入WTO"]],"note":"WTO於1995年1月1日成立"},
+"bmcb-11":{"kind":"map","title":"國際組織分工","rows":[["多邊貿易談判","GATT→WTO ✓"],["國際金融穩定","IMF"],["開發援助","世界銀行"],["東南亞區域合作","東協ASEAN"]],"note":"WTO承接GATT的多邊貿易傳統"},
+"bmcb-12":{"kind":"map","title":"兩岸入WTO時間","rows":[["WTO成立","1995年"],["中國大陸入會","2001年12月"],["台灣入會","2002年1月1日"],["兩岸約同時加入","2002年 ✓"]],"note":"依官方答案：2002年"},
+"bmcb-13":{"kind":"map","title":"FTA優惠關稅判定","rows":[["判定是否原產於締約方","原產地規則 ✓"],["給所有會員同等待遇","最惠國待遇（WTO）"],["進口品與本國品同等","國民待遇（WTO）"],["共同貨幣","貨幣同盟（無關）"]],"note":"享FTA優惠稅率看原產地"},
+"bmcb-14":{"kind":"vs","title":"台灣與日韓產業強項","left":"台灣","right":"日韓","rows":[["半導體、零組件","品牌整機"],["精密製造","全球通路"],["ODM／OEM代工體系","汽車整車出口"]],"note":"台灣強在零組件與代工體系"},
+"bmcb-15":{"kind":"vs","title":"社會主義市場經濟","left":"市場面","right":"政府面","rows":[["市場機制運作","計畫與產業政策"],["企業競爭存在","國有部門影響力強"]],"note":"市場運作＋政府強影響力"},
+"bmcb-16":{"kind":"vs","title":"中國大陸市場開放","left":"開放","right":"控管","rows":[["擴大參與全球分工","提高可控性"],["吸引外資與貿易","敏感領域加強審查"]],"note":"開放與國安審查並行"},
+"bmcb-17":{"kind":"flow","title":"美中關稅戰的影響","steps":["關稅戰升溫","經營環境不確定","企業預期改變","重新評估供應鏈風險"],"note":"重點在不確定性與供應鏈"},
+"bmcb-18":{"kind":"flow","title":"台灣經濟長期路徑","steps":["戰後重建","工業化","出口擴張","科技化","供應鏈韌性與規則競爭"],"note":"外向型經濟持續升級"},
+"bmcb-19":{"kind":"flow","title":"二次進口替代期","steps":["1970年代產業升級需求","推動十大建設","發展鋼鐵、石化等上游工業","強化能源能力、提升韌性"],"note":"重點：強化上游基礎工業"},
+"bmcb-20":{"kind":"flow","title":"科技騰飛期的轉折","steps":["自由化、國際化","設立新竹科學園區","研發投入與人才培育","高科技產業群聚"],"note":"科技園區帶動產業群聚"},
+"bmcb-21":{"kind":"vs","title":"兩岸分工期","left":"台灣本地","right":"海外（大陸）","rows":[["接單、研發","製造組裝"],["關鍵零組件","勞力密集產線"]],"note":"台灣接單、海外生產"},
+"bmcb-22":{"kind":"map","title":"台灣經濟各期特徵","rows":[["二次進口替代期","上游基礎工業"],["科技騰飛期","科學園區群聚"],["兩岸分工期","台灣接單海外生產"],["創新驅動與全球供應鏈","半導體、資通訊關鍵節點 ✓"]],"note":"現今台灣是全球供應鏈要角"},
+"bmcb-23":{"kind":"map","title":"台美經貿關係","rows":[["半導體投資","科技合作"],["供應鏈重組","供應鏈合作"],["21世紀貿易倡議","規範議題"],["整體取向","科技與供應鏈導向 ✓"]],"note":"貿易、投資、規範交織"},
+"bmcb-24":{"kind":"flow","title":"台灣就業結構挑戰","steps":["少子化＋高齡化","勞動供給趨緩","基層缺工","高階缺人才（並存）"],"note":"缺工與缺人才並存"},
+"bmcb-25":{"kind":"vs","title":"經常性薪資vs總薪資","left":"經常性薪資","right":"總薪資","rows":[["本薪＋經常性津貼","經常性＋非經常性"],["接近固定月薪","含年終、獎金、加班費"]],"note":"經常性＝每月固定給付"},
+"bmcb-26":{"kind":"vs","title":"台灣產業薪資差距","left":"高附加價值製造","right":"部分服務業","rows":[["如半導體","時薪制、部分工時多"],["平均薪資較高","平均薪資較低"]],"note":"產業間薪資差距明顯"},
+"bmcb-27":{"kind":"map","title":"台灣就業人口分布","rows":[["服務業","約六成，為主"],["製造業","約三成，仍關鍵"],["農業","約5%，占比小"]],"note":"服務為主、製造關鍵、農業小"},
+"bmcb-28":{"kind":"map","title":"管理學派關鍵字","rows":[["統計、數學模型、模擬","計量管理學派 ✓"],["人性、行為","組織行為學派"],["管理原則","一般管理學派"],["工作方法、效率","科學管理學派"]],"note":"看到數學模型→計量管理"},
+"bmcb-29":{"kind":"map","title":"費堯原則關鍵字","rows":[["只聽一位上司","命令統一 ✓"],["服從規範","紀律原則"],["決策權集中程度","集權化原則"],["專業化","分工原則"]],"note":"一人一主管＝命令統一"},
+"bmcb-30":{"kind":"vs","title":"有為說vs無為說","left":"有為說","right":"無為說","rows":[["儒家：重典章禮制","道家：無為而治"],["法家：重刑罰威嚇","代表：老子（道家）"],["領導者積極作為","順其自然"]],"note":"道家（老家）不屬有為說，B為非"},
+"bmcb-31":{"kind":"vs","title":"主要vs次要利害關係人","left":"主要（直接）","right":"次要","rows":[["員工","工會（員工代表）"],["消費者","社區、媒體等"],["投資者（股東）","政府、利益團體"]],"note":"依官方答案：工會非主要"},
+"bmcb-32":{"kind":"map","title":"需求理論對照","rows":[["成就、親密、權力","麥克里蘭三需求 ✓"],["生存、關係、成長","Alderfer ERG理論"]],"note":"麥克里蘭：成就／親密／權力"},
+"bmcb-33":{"kind":"vs","title":"正式vs非正式溝通","left":"正式溝通","right":"非正式溝通","rows":[["斜向溝通","小道消息"],["平行溝通","葡萄藤式消息網 ✓"],["循組織管道","不循組織管道"]],"note":"小道消息走非正式消息網"},
+"bmcb-34":{"kind":"vs","title":"業種vs業態","left":"業種（賣什麼）","right":"業態（怎麼賣）","rows":[["阿瘦皮鞋：鞋","複合式誠品書店 ✓"],["新竹貨運：運輸","書＋文具＋餐飲＋服飾"],["休閒小站：飲料","難以單一業種歸類"]],"note":"複合式經營→用業態區分"},
+"bmcb-35":{"kind":"vs","title":"水平vs垂直整合","left":"水平整合","right":"垂直整合","rows":[["相同性質、同一階段","上下游不同階段"],["商店併購商店 ✓","製造商併購通路"]],"note":"同性質合併＝水平整合"},
+"bmcb-36":{"kind":"vs","title":"業種vs業態","left":"業種","right":"業態","rows":[["賣什麼（商品種類）","怎麼賣（經營方式）"],["鞋店、書店","店鋪零售、購物中心 ✓"]],"note":"依販賣經營方式＝業態"},
+"bmcb-37":{"kind":"vs","title":"外在vs內部因素","left":"外在環境（不可控）","right":"內部因素（可調整）","rows":[["經濟層面 ✓","經營型態"],["景氣、所得、利率","經營管理、結構變化"]],"note":"經濟層面屬外在環境"},
+"bmcb-38":{"kind":"map","title":"明茲伯格管理者角色","rows":[["人際角色","代表人、領導者、聯絡人"],["資訊角色","監督者、傳播者、發言人"],["決策角色 ✓","企業家、資源分配者等"]],"note":"採購、研發、行銷是企業功能"},
+"bmcb-39":{"kind":"vs","title":"耐久vs非耐久商品","left":"耐久性商品","right":"非耐久性商品","rows":[["使用年限長","一次或少數次耗用"],["購買頻率低","購買頻率高"],["價格高，如汽車家電","價格低，如日用品"]],"note":"少買、耐用、高價＝耐久性"},
+"bmcb-40":{"kind":"check","title":"員工培訓趨勢","ok":["✓ 整合性","✓ 自由化","✓ 協同式"],"ng":["✗ 對立性（與合作學習相反）"],"note":"培訓趨勢重合作，對立性為非"},
+"bmcb-41":{"kind":"map","title":"人資功能活動","rows":[["招募甄選","選才"],["任用配置","用才"],["技能訓練與才能發展","育才 ✓"],["升遷","晉才"]],"note":"訓練發展＝育才"},
+"bmcb-42":{"kind":"vs","title":"招募來源","left":"內升制","right":"外聘制","rows":[["內部人員直接補充","外部徵聘適職人選"],["第一個空格","第二個空格"]],"note":"順序：內升；外聘"},
+"bmcb-43":{"kind":"map","title":"股份有限公司股東數","rows":[["現行公司法","2人以上 ✓"],["政府或法人股東","1人即可"],["舊法規定","7人以上"]],"note":"現行法：二人以上"},
+"bmcb-44":{"kind":"map","title":"就業吸收主力","rows":[["服務業","占GDP與就業最高 ✓"],["製造業","比重逐漸下降"],["勞力密集產業","外移、比重降"],["農業","占比最小"]],"note":"服務業是吸收就業主力"},
+"bmcb-45":{"kind":"check","title":"商業外在環境","ok":["✓ 屬於組織外部的因素","✓ 組織本身無法控制"],"ng":["✗ 以上皆非"],"note":"A、B皆對→以上皆是"},
+"bmcb-46":{"kind":"flow","title":"物流中心的流通過程","steps":["進貨","流通加工","庫存管理","揀貨出貨","運輸配送"],"note":"全部流通過程＝物流中心"},
+"bmcb-47":{"kind":"check","title":"業種與業態","ok":["✓ 業態以銷售方式區分","✓ 業態店消費者資訊多、選擇多","✓ 業種店販賣特定物品為主"],"ng":["✗ 只選單一項會漏答"],"note":"三項皆正確→以上皆是"},
+"bmcb-48":{"kind":"map","title":"企業組織型態","rows":[["一人出資","獨資"],["二人以上訂約共同出資經營","合夥 ✓"],["共負損益、連帶無限責任","合夥"],["依公司法設立的法人","公司"]],"note":"契約＋共資共營共負＝合夥"},
+"bmcb-49":{"kind":"vs","title":"企業功能vs管理功能","left":"企業五功能","right":"管理五功能","rows":[["產、銷、人、發","規劃、組織、用人"],["財（財務管理）✓","領導、控制"]],"note":"產銷人發財"},
+"bmcb-50":{"kind":"flow","title":"管理五大功能","steps":["規劃","組織","用人","領導","控制"],"note":"最後一環是控制"},
+"bmcb-51":{"kind":"map","title":"古典管理學派人物","rows":[["泰勒","科學管理"],["費堯","一般行政（管理原則）"],["韋伯：官僚體制","一般行政 ✓"]],"note":"韋伯、費堯同屬一般行政學派"},
+"bmcb-52":{"kind":"map","title":"管理學「之父」","rows":[["費堯：五功能、十四原則","現代管理理論之父 ✓"],["泰勒","科學管理之父"],["韋伯","組織理論之父"],["甘特","甘特圖"]],"note":"現代管理理論之父＝費堯"},
+"bmcb-53":{"kind":"vs","title":"例行vs非例行決策","left":"例行性（程式化）","right":"非例行性","rows":[["有明確規則、重複發生","不常發生、影響重大"],["資本額<500萬先付款 ✓","升任經理、新廠選址"],["偶發、影響小則非此類","購併下游廠商"]],"note":"有固定規則可循＝例行性"},
+"bmcb-54":{"kind":"map","title":"認知謬誤關鍵字","rows":[["受第一印象影響","先入為主 ✓"],["只看想看的資訊","選擇性認知"],["歸因內在或外在","歸因效果"],["不敢冒險","過於保守"]],"note":"第一印象偏見＝先入為主"},
+"bmcb-55":{"kind":"map","title":"資訊系統功能","rows":[["記錄處理日常交易","交易處理系統TPS ✓"],["文書處理","辦公室自動化系統"],["監控生產流程","流程控制系統"],["提供管理報表","資訊報告系統"]],"note":"日常交易資料→TPS"},
+"bmcb-56":{"kind":"flow","title":"組織惰性的影響","steps":["面臨變革","成員僵硬、墨守成規","阻撓組織變革","失去反應力與競爭力"],"note":"A、B、C皆是→以上皆是"},
+"bmcb-57":{"kind":"check","title":"杜拉克成功創新要件","ok":["✓ 辛勤專注的投入","✓ 與社會經濟變遷相連結","✓ 創新者具熱情、發揮長處"],"ng":["✗ 只選單一項會漏答"],"note":"三項皆要件→以上皆是"},
+"bmcb-58":{"kind":"vs","title":"消費性vs工業性商品","left":"消費性商品","right":"工業性商品","rows":[["個人或家人最終消費 ✓","企業生產營運用"],["如食品、衣物","如原料、機器設備"]],"note":"自己或家人用＝消費性商品"},
+"bmcb-59":{"kind":"map","title":"人才培育原則","rows":[["人才培育（第一空）","目標導向"],["主管才能發展（第二空）","職內訓練"],["職內訓練內容","實務歷練、輪調、教導"]],"note":"順序：目標導向；職內訓練"},
+"bmcb-60":{"kind":"map","title":"行銷觀念演進","rows":[["重產量與效率","生產導向"],["重品質功能","產品導向"],["重強力推銷","銷售導向"],["從顧客需求與價值出發","行銷導向 ✓"]],"note":"以消費者價值出發＝行銷導向"},
+"bmcb-61":{"kind":"flow","title":"管理理論的興起","steps":["18世紀工業革命","工廠制度、大規模生產","組織與效率問題浮現","管理理論興起"],"note":"源頭是工業革命"},
+"bmcb-62":{"kind":"vs","title":"官僚式vs有機式","left":"官僚式","right":"有機式","rows":[["層級多、規章繁瑣","彈性高、分權"],["規模過大→規模不經濟","利於創新"],["創新降低、反應遲鈍 ✓","市場反應靈敏"]],"note":"創新低、反應慢＝官僚式"},
+"bmcb-63":{"kind":"flow","title":"行銷近視症的成因","steps":["生產（產品）導向思維","只盯自家產品與生產","忽略顧客真正需求","行銷近視症（Levitt）"],"note":"解藥是行銷導向"},
+"bmcb-64":{"kind":"map","title":"BCG矩陣","rows":[["高成長、低佔有","問題（問號）✓"],["高成長、高佔有","明星"],["低成長、高佔有","金牛"],["低成長、低佔有","髒狗"]],"note":"高成長低佔有＝問題事業"},
+"bmcb-65":{"kind":"map","title":"目標關係分類","rows":[["各目標互不影響","中性目標 ✓"],["各目標相互促進","和諧性目標"],["依時間分類","長期目標"],["依衡量方式","量化目標"]],"note":"互不影響＝中性目標"},
+"bmcb-66":{"kind":"flow","title":"自有品牌PB的策略","steps":["大賣場開發自有品牌","商品與其他通路不同","強化品牌形象","商品差異化"],"note":"PB＝商品差異化策略"},
+"bmcb-67":{"kind":"flow","title":"管理功能以規劃為核心","steps":["規劃：設定目標與方案（核心）","組織","用人","領導","控制"],"note":"其他功能皆依規劃展開"},
+"bmcb-68":{"kind":"map","title":"連鎖加盟類型","rows":[["直營連鎖","總部控制力最強"],["自願加盟","各店可自定價格"],["委託加盟","須支付加盟權利金"],["三敘述皆正確","以上皆是 ✓"]],"note":"依官方答案：以上皆是"},
+"bmcb-69":{"kind":"flow","title":"依層次高低的規劃","steps":["策略性規劃（高層）","戰術性／功能性規劃（中層）","作業性規劃（基層）"],"note":"功能性、作業性皆屬→以上皆是"},
+"bmcb-70":{"kind":"flow","title":"異業結盟的目標","steps":["不同產業企業合作","資源互補、共享顧客","創造綜效","策略性合作目標"],"note":"異業結盟＝策略性目標"},
+"bmcb-71":{"kind":"check","title":"麥克里蘭三需求","ok":["✓ 成就、親密、權力三需求","✓ 親密需求＝建立良好關係","✓ 高權力需求者給予自主規劃"],"ng":["✗ 低成就需求≠沒有責任感"],"note":"B過度推論，為非"},
+"bmcb-72":{"kind":"map","title":"貿易相關稅","rows":[["對進口貨物課稅","關稅 ✓"],["對出口貨物課稅","出口稅"],["免貿易稅、外包稅款","非正式名詞 ✗"]],"note":"進口課稅＝關稅"},
+"bmcb-73":{"kind":"vs","title":"正常財vs劣等財","left":"正常財","right":"劣等財","rows":[["所得↑→需求↑","所得↑→需求↓"],["所得↓→需求↓ ✓","所得↓→需求↑"],["所得彈性為正","所得彈性為負"]],"note":"正常財：所得與需求同向"},
+"bmcb-74":{"kind":"vs","title":"過剩vs短缺","left":"過剩","right":"短缺","rows":[["供給量＞需求量","需求量＞供給量"],["超額供給 ✓","超額需求"],["價格高於均衡","價格低於均衡"]],"note":"過剩＝超額供給"},
+"bmcb-75":{"kind":"vs","title":"獨占vs完全競爭","left":"獨占廠商","right":"完全競爭廠商","rows":[["需求曲線負斜率","需求曲線水平"],["要多賣必須降價 ✓","價格接受者，不必降價"],["MR＜P","MR＝AR＝P"],["短期也可能虧損","長期僅正常利潤"]],"note":"多賣要降價是獨占特徵"},
+"bmcb-76":{"kind":"map","title":"商品分類標準","rows":[["人們認為生活必須","必需品 ✓"],["非必要、所得高才買","奢侈品"],["依商品間關係分類","替代品、互補品"]],"note":"認為必須的商品＝必需品"},
+"bmcb-77":{"kind":"check","title":"經濟學基本觀念","ok":["✓ 看不見的手＝市場力量","✓ 經濟學是分析社會現象的工具","✓ 經濟問題源於資源稀少性"],"ng":["✗ 經濟學只研究企業如何獲利"],"note":"經濟學研究稀少資源的配置"},
+"bmcb-78":{"kind":"flow","title":"會計恆等式展開","steps":["資產＝負債＋股東權益","本期損益＝收入－費用","損益歸入股東權益","資產＝負債＋(權益＋(收入－費用))"],"note":"資產單獨在左邊"},
+"bmcb-79":{"kind":"flow","title":"金融工具風險低→高","steps":["政府債券（國家擔保）","公司債（固定收益優先受償）","特別股（股利優先）","普通股（最後受償）","衍生性商品（槓桿）"],"note":"受償順序越後，風險越高"},
+"bmcb-80":{"kind":"check","title":"完全競爭長期均衡","ok":["✓ 長期經濟利潤為零","✓ 長期總成本達到最低","✓ 生產於LAC最低點"],"ng":["✗ 只選單一項會漏答"],"note":"P＝LAC最低點→以上皆是"},
+"bmcb-81":{"kind":"flow","title":"節儉的矛盾","steps":["自發性儲蓄意願提高","消費減少","乘數效果使所得產出下降","誘發性儲蓄減少更多","實際儲蓄反而下降"],"note":"三敘述皆正確→以上皆是"},
+"bmcb-82":{"kind":"vs","title":"GDP vs GNP","left":"GDP","right":"GNP","rows":[["以國境為準","以國民為準"],["含外國人在本國所得","＋本國人在國外所得"],["不論國籍，只看境內","－外國人在本國所得"]],"note":"GNP＝GDP＋國外所得－外人所得"},
+"bmcb-83":{"kind":"vs","title":"訂價法分類","left":"成本導向","right":"競爭導向","rows":[["成本加成訂價","與同業比較訂價 ✓"],["投資報酬率訂價","跟隨市場價格"],["損益兩平點訂價","參考對手價格"]],"note":"同業比較屬競爭導向，非成本導向"},
+"bmcb-84":{"kind":"check","title":"關於廠商","ok":["✓ 組合生產要素生產並銷售","✓ 經濟學成本指機會成本","✓ 寇斯：廠商可節省交易成本"],"ng":["✗ 只選單一項會漏答"],"note":"三敘述皆正確→以上皆是"},
+"bmcb-85":{"kind":"flow","title":"季芬財需求曲線","steps":["季芬財：特殊劣等財","所得效果＞替代效果","價格↑→需求量↑","需求曲線正斜率"],"note":"一般劣等財仍為負斜率"},
+"bmcb-86":{"kind":"map","title":"何時適合發行公司債","rows":[["市場資金寬鬆","利率低、發債成本低 ✓"],["普通股價偏高","適合發行新股"],["物價上漲、景氣繁榮","利率上升、發債較貴"]],"note":"資金寬鬆→發債最划算"},
+"bmcb-87":{"kind":"vs","title":"擴張vs緊縮財政政策","left":"擴張性","right":"緊縮性","rows":[["增加政府支出","減少政府支出 ✓"],["減稅","增稅 ✓"],["提高總需求","抑制通膨"]],"note":"增減利率屬貨幣政策"},
+"bmcb-88":{"kind":"map","title":"邊際概念對照","rows":[["多一單位勞動增加的產量","MPL ✓"],["多一單位勞動增加的營收","MRP（邊際收益產量）"],["商譽、獲利","非MPL定義"]],"note":"MPL是實物「產量」概念"},
+"bmcb-89":{"kind":"check","title":"GDP中的投資","ok":["✓ 購買生產性設備","✓ 存貨增加","✓ 購買新房子"],"ng":["✗ 股票、債券：金融資產移轉","✗ 午餐：屬消費支出"],"note":"投資＝資本形成"},
+"bmcb-90":{"kind":"check","title":"速動比率","ok":["✓ 速動資產÷流動負債×100%"],"ng":["✗ 鹼性測驗→應為酸性測驗","✗ 速動資產不含存貨、固定資產","✗ 大於1代表償債能力好"],"note":"速動比率愈高，短期償債愈強"},
+"bmcb-91":{"kind":"check","title":"有價證券風險","ok":["✓ 利率變動致資本損失＝利率風險","✓ 變現力風險＝能否合理價出售","✓ 期限愈短，利率風險愈小"],"ng":["✗ 股票購買力風險較長債高（相反）"],"note":"通膨時固定收益長債較吃虧"},
+"bmcb-92":{"kind":"vs","title":"出超vs入超","left":"出超（順差）","right":"入超（逆差）","rows":[["輸出＞輸入","輸出＜輸入 ✓"]],"note":"輸出小於輸入＝入超"},
+"bmcb-93":{"kind":"flow","title":"電子業景氣上升","steps":["電子業景氣上升","廠商增產","需要更多作業員","勞動需求曲線右移"],"note":"景氣影響需求面，非供給面"},
+"bmcb-94":{"kind":"map","title":"企業社會責任層次","rows":[["追求獲利","經濟責任"],["依法必須履行（防性騷）","法律責任 ✓"],["法未要求但合乎道德","倫理責任"],["公益慈善","自由裁量責任"]],"note":"性平法明文規定→法律責任"},
+"bmcb-95":{"kind":"check","title":"職場倫理","ok":["✓ 對競爭對手也要「相敬」","✓ 對自己長官團體合乎禮儀","✓ 差異再大也盡量合作"],"ng":["✗ 利益衝突要加倍奉還"],"note":"報復心態違反職場倫理"},
+"bmcb-96":{"kind":"flow","title":"職場最起碼的倫理","steps":["尊重","包容","欣賞","接納","肯定"],"note":"寬恕、禮讓、鼓勵、合作非標準五項"},
+"bmcb-97":{"kind":"check","title":"維持辦公環境整潔","ok":["✓ 公物用畢，物歸原位"],"ng":["✗ 交給清潔人員就好","✗ 剩食放桌上有空再處理","✗ 伴手禮等吃完再處理"],"note":"整潔人人有責、隨手整理"},
+"bmcb-98":{"kind":"map","title":"語言類型","rows":[["各行業專業術語","行話 ✓"],["通俗口語","俚語"],["前後兩段俏皮話","歇後語"],["刻意保密的隱語","暗語"]],"note":"行業術語＝行話"},
+"bmcb-99":{"kind":"check","title":"報告陳述的方式","ok":["✓ 簡單扼要，先說重點"],"ng":["✗ 短話長說：浪費時間","✗ 避重就輕：隱匿重點","✗ 模稜兩可：無所適從"],"note":"報告先講結論與重點"},
+"bmcb-100":{"kind":"check","title":"與人互動的禮貌","ok":["✓ 讓「有禮」成為習慣"],"ng":["✗ 嫌請謝謝對不起生疏","✗ 犯錯推給別人","✗ 當眾糾正對方"],"note":"有禮是習慣，不是偶爾為之"},
+"bmcb-101":{"kind":"check","title":"談話時該注意什麼","ok":["✓ 觀察聆聽者是否感興趣","✓ 適時調整話題"],"ng":["✗ 大聲笑出來（失態）","✗ 一味附和（敷衍）","✗ 打哈欠（顯得無聊）"],"note":"說話要看對方反應"},
+"bmcb-102":{"kind":"check","title":"公共區域無人使用時","ok":["✓ 配合宣導隨手關電源"],"ng":["✗ 電燈開著給下一位","✗ 等別人來處理","✗ 開著電源像在上班"],"note":"節能是每個人的責任"},
+"bmcb-103":{"kind":"check","title":"面對他人私事","ok":["✓ 尊重隱私，不宜過問"],"ng":["✗ 好奇到處打探","✗ 茶餘飯後談論","✗ 湊過去聽八卦"],"note":"私事＝隱私，不打聽不傳播"},
+"bmcb-104":{"kind":"check","title":"守信：找出錯誤敘述","ok":["✓ 信用最可貴，勿失信","✓ 分輕重緩急逐項處理","✓ 守時守信一體兩面"],"ng":["✗ 做不完是應該的（答案）"],"note":"有困難應及早溝通，不是藉口"},
+"bmcb-105":{"kind":"check","title":"成為八卦對象時","ok":["✓ 理性真誠面對","✓ 日久見人心"],"ng":["✗ 大聲哭鬧","✗ 與談論者辯論","✗ 召集眾人澄清"],"note":"激烈反應只會讓八卦延燒"},
+"bmcb-106":{"kind":"check","title":"辦公室說話注意事項","ok":["✓ 不了解別人工作不亂評論"],"ng":["✗ 到處抱怨公司制度","✗ 吹捧誇大自己","✗ 一味表達個人想法"],"note":"不懂的事不憑直覺下評論"},
+"bmcb-107":{"kind":"check","title":"主管不平等對待時","ok":["✓ 平常心對待","✓ 仍嚴守上下分際"],"ng":["✗ 對主管表達憤怒","✗ 向他人抱怨","✗ 記恨在心"],"note":"必要時循正當管道溝通"},
+"bmcb-108":{"kind":"check","title":"對資深員工的態度","ok":["✓ 尊重有禮貌","✓ 虛心請益"],"ng":["✗ 當作沒看到","✗ 怒目以對","✗ 看輕對方"],"note":"經驗是資產，尊重是倫理"},
+"bmcb-109":{"kind":"map","title":"「仁心仁術」屬於哪一面","rows":[["仁心（仁愛之心）","專業倫理 ✓"],["知識","專業知能"],["技術","專業技術"],["能力","專業能力"]],"note":"有「心」的層面＝倫理"},
+"bmcb-110":{"kind":"check","title":"時間管理技巧（找非）","ok":["✓ 排定優先順序","✓ 擬定清單","✓ 簡化作業"],"ng":["✗ 做完才整理環境（答案）"],"note":"環境要隨時整理，省找東西時間"},
+"bmcb-111":{"kind":"flow","title":"制定行動清單步驟","steps":["收集：列出所有待辦","組織：分類整理","排程：安排時間","行動：逐項執行"],"note":"口訣：收→組→排→行"},
+"bmcb-112":{"kind":"map","title":"面對顧客的態度","rows":[["誠懇以對","✓ 正確"],["以客為尊","✓ 正確"],["親切有禮","✓ 正確"],["三者皆對","選「以上皆是」"]],"note":"三項都是服務基本態度"},
+"bmcb-113":{"kind":"check","title":"依業績對待顧客？","ok":["✓ 一視同仁，盡量做到最好"],"ng":["✗ 只服務大訂單客戶","✗ 對沒業績者口氣差","✗ 不理小額顧客"],"note":"小客戶也可能變大客戶"},
+"bmcb-114":{"kind":"map","title":"獲取信任的方法","rows":[["展現能力","✓ 專業可靠"],["正直表現","✓ 誠信"],["真心關心他人","✓ 關懷"],["三者缺一不可","選「以上皆是」"]],"note":"能力＋正直＋關懷＝信任"},
+"bmcb-115":{"kind":"flow","title":"同事提出不合理要求","steps":["先理性溝通說明","溝通不成","再向上級反應"],"note":"不委屈、不默認、不私了"},
+"bmcb-116":{"kind":"map","title":"預測方法分類","rows":[["次級資料蒐集","量化"],["問卷調查","量化"],["時間序列分析","量化"],["專家意見、德爾菲法","非量化"]],"note":"選項皆屬量化，故選以上皆非"},
+"bmcb-117":{"kind":"vs","title":"專賣店 vs 百貨公司","left":"專賣店","right":"百貨公司","rows":[["產品線窄而深","產品線廣而淺"],["提供產品專業知識","樓層分類清楚"],["以生活型態訴求","以選購品為主"]],"note":"A、B、C皆描述錯誤，選以上皆是"},
+"bmcb-118":{"kind":"check","title":"國際授權的敘述","ok":["✓ 授予技術並收取報酬","✓ 被授權者可能成競爭者","✓ 風險高於直接出口"],"ng":["✗ 只挑單一選項（應全選）"],"note":"依官方答案三者皆正確，選以上皆是"},
+"bmcb-119":{"kind":"map","title":"研究動作與時間用何法","rows":[["直接看、記錄作業過程","觀察法 ✓"],["問人的意見","問卷調查法"],["歷年數據趨勢","時間序列分析"]],"note":"動作與時間研究靠現場觀察"},
+"bmcb-120":{"kind":"check","title":"獲利能力分析（找錯）","ok":["✓ 純益率高→獲利強","✓ EPS＝每股分配盈餘","✓ 本益比高→成長期待高"],"ng":["✗ 總資產報酬率愈低愈好"],"note":"ROA 愈「高」資產運用愈有效"},
+"bmcb-121":{"kind":"map","title":"預測方法分類","rows":[["專家訪談","非量化（質化）"],["德爾菲法","非量化（質化）"],["腦力激盪","非量化（質化）"],["時間序列、迴歸","量化"]],"note":"選項皆非量化，故選以上皆非"},
+"bmcb-122":{"kind":"map","title":"風險名稱對照","rows":[["短期無法合理價變現","流動性風險 ✓"],["購買力下降","購買力風險"],["呆帳、到期無法還本","信用（違約）風險"]],"note":"流動性＝能否快速變現"},
+"bmcb-123":{"kind":"check","title":"企業常用報表","ok":["✓ 資產負債表","✓ 現金流量表","✓ 股東權益變動表"],"ng":["✗ 競爭力分析表（非財報）"],"note":"另一張常用報表是綜合損益表"},
+"bmcb-124":{"kind":"map","title":"管理功能對照","rows":[["選擇最適行動方案","決策 ✓"],["設定目標與計畫","規劃"],["人員配置","用人"],["激勵引導部屬","領導"]],"note":"從多方案中「選」＝決策"},
+"bmcb-125":{"kind":"vs","title":"集團企業的策略重點","left":"集團企業","right":"單一事業","rows":[["跨多產業多市場","單一市場競爭"],["多角化經營 ✓","專注個別事業"],["分散風險創造綜效","風險集中"]],"note":"集團＝多事業體＝多角化"},
+"bmcb-126":{"kind":"check","title":"中餐轉盤取菜","ok":["✓ 順時針轉動","✓ 轉前確認無人夾菜"],"ng":["✗ 逆時針轉動","✗ 依個人習慣轉","✗ 站起來夾菜"],"note":"大家同方向才不混亂"},
+"bmcb-127":{"kind":"vs","title":"西餐刀叉擺法","left":"用餐完畢","right":"尚未用完","rows":[["刀叉併攏斜放盤上","刀叉呈八字形"],["約與桌緣成30度","左右分開放置"],["握把朝右、叉齒向上","表示暫停用餐"],["刀口朝向自己","—"]],"note":"併攏＝可收盤；八字＝還要吃"},
+"bmcb-128":{"kind":"flow","title":"西餐餐具使用順序","steps":["餐具依上菜順序擺放","最外側先用","逐道由外往內","最靠近餐盤者最後用"],"note":"由外而內，不是依個人習慣"},
+"bmcb-129":{"kind":"vs","title":"儀容 vs 儀態","left":"儀容","right":"儀態","rows":[["外表容貌","肢體語言"],["髮型、服裝","手勢、體態"],["指甲、清潔","姿勢"]],"note":"A把儀態誤說成儀容，故錯"},
+"bmcb-130":{"kind":"check","title":"行走秩序（找錯）","ok":["✓ 前尊後卑、右大左小","✓ 三人並行中間為尊","✓ 前後行以前方為尊"],"ng":["✗ 晚輩走長輩左前方"],"note":"晚輩應居長輩「左後方」"},
+"bmcb-131":{"kind":"vs","title":"上下樓梯的順序","left":"上樓梯","right":"下樓梯","rows":[["女士在前、男士在後","男士在前、女士在後 ✓"],["長輩在前","晚輩在前"],["距賓客一至二階","距賓客一至二階"]],"note":"男士在下方，便於保護女士"},
+"bmcb-132":{"kind":"check","title":"請假與出勤表現","ok":["✓ 依規定填假單","✓ 休假前向主管當面報備"],"ng":["✗ 帶早餐進辦公室吃","✗ 假單直接放主管桌上","✗ 用通訊軟體請假"],"note":"請假要當面報備並交接"},
+"bmcb-133":{"kind":"check","title":"代轉電話注意事項","ok":["✓ 轉接前告知分機號碼"],"ng":["✗ 未確認接通就掛斷","✗ 無人接聽直接掛斷","✗ 不詢問是否留言"],"note":"無人接聽要回線上問留言"},
+"bmcb-134":{"kind":"check","title":"電子郵件應避免的錯誤","ok":["✓ 主旨簡明扼要","✓ 語氣正式","✓ 寄前檢查錯字"],"ng":["✗ 不用「回覆」功能（答案）"],"note":"回覆功能保留往來脈絡"},
+"bmcb-135":{"kind":"map","title":"啟封詞對照","rows":[["長輩","鈞啟、賜啟"],["平輩","臺啟 ✓"],["晚輩","收啟、啟"],["師長","道啟"],["居喪者","禮啟（安啟）"]],"note":"平輩用臺啟"},
+"bmcb-136":{"kind":"flow","title":"國內西式信封收件區","steps":["寄件人地址：背面或左上角","收件人地址：中央或偏右","地址下一行：姓名稱呼啟封詞"],"note":"姓名在地址「下」一行，C錯"},
+"bmcb-137":{"kind":"check","title":"介紹的時機","ok":["✓ 對方將離去時不宜介紹"],"ng":["✗ 對方談話中插入介紹","✗ 不徵詢當事人意願","✗ 貿然介紹落單客人"],"note":"介紹前先看時機、問意願"},
+"bmcb-138":{"kind":"check","title":"履歷表的主要目的","ok":["✓ 有效呈現職缺相關能力","✓ 爭取面試機會"],"ng":["✗ 記錄所有經歷故事","✗ 華麗排版吸睛","✗ 性格特質越多越好"],"note":"履歷是面試的敲門磚"},
+"bmcb-139":{"kind":"map","title":"攸關性：對應數據分析師","rows":[["Excel清理資料、樞紐分析","高度相關 ✓"],["場地布置與接待","與職缺無關"],["熱愛旅行攝影","個人興趣"],["喜歡與人互動","一般個性描述"]],"note":"寫與職缺直接相關的經歷"},
+"bmcb-140":{"kind":"check","title":"履歷誠信原則","ok":["✓ 呈現可被證明的事實","✓ 附作品集或佐證連結"],"ng":["✗ 參與寫成「主導」","✗ 學過寫成「精通」","✗ 寫不確定的數字"],"note":"誇大不實面試易被拆穿"},
+"bmcb-141":{"kind":"vs","title":"商務 vs 個人 Email","left":"商務 Email","right":"個人 Email","rows":[["代表公司形象","代表個人"],["遵守專業格式","風格隨意"],["主旨清楚必備","可較隨興"],["不用表情符號","可用表情符號"]],"note":"商務信＝公司門面"},
+"bmcb-142":{"kind":"flow","title":"商務 Email 正文順序","steps":["結論／目的","希望對方採取的行動","背景說明","補充細節"],"note":"結論先行，讓對方快速抓重點"},
+"bmcb-143":{"kind":"vs","title":"收件者 To vs 副本 CC","left":"To 收件者","right":"CC 副本","rows":[["需採取行動的人","需知情同步的人"],["負責回覆","通常不必回覆"]],"note":"To 要做事，CC 要知道"},
+"bmcb-144":{"kind":"check","title":"CC 的合理使用","ok":["✓ 專案窗口同步資訊","✓ 主管知情不需回覆","✓ 跨部門掌握進度"],"ng":["✗ 為施壓或避責大量CC"],"note":"CC 是同步資訊，不是施壓"},
+"bmcb-145":{"kind":"check","title":"商業信函必要要素","ok":["✓ 日期","✓ 收件者資訊與稱謂","✓ 主旨／事由"],"ng":["✗ 大量表情符號流行語"],"note":"商業信函講求專業正式"},
+"bmcb-146":{"kind":"vs","title":"署名名義與公司立場","left":"公司名義署名","right":"主管名義署名","rows":[["代表公司立場","同樣代表公司立場"],["須經核准","同樣須經核准"],["須走公司流程","不可跳過流程"]],"note":"兩者對外都視為公司承諾"},
+"bmcb-147":{"kind":"flow","title":"商業信函寄出前控管","steps":["核對合約／報價／紀錄","確認內容一致","完成核准流程","檢查附件後寄出"],"note":"避免對外做出錯誤承諾"},
+"bmcb-148":{"kind":"check","title":"存證信函的主要目的","ok":["✓ 證明送達與內容","✓ 作為日後爭議證據"],"ng":["✗ 增加美觀正式感","✗ 表示有禮貌","✗ 取代合約文件"],"note":"存證＝留下法律證據"},
+"bmcb-149":{"kind":"vs","title":"商業信函 vs 存證信函","left":"商業信函","right":"存證信函","rows":[["一般商務往來","權利主張"],["溝通聯繫為主","證據保全"],["無郵局證明","郵局證明送達與內容"]],"note":"差異關鍵在「證明」功能"},
+"bmcb-150":{"kind":"flow","title":"會議文件的目的","steps":["會前：準備可記錄","會中：決議可記錄","會後：行動可追蹤"],"note":"避免「講過卻沒人做」"},
+"bmcb-151":{"kind":"map","title":"會議文件各司其職","rows":[["目的、時地、議程、準備","會議通知 ✓"],["記錄內容與決議","會議紀錄"],["會後提醒應辦事項","備忘錄"]],"note":"通知＝會前告知要做什麼"},
+"bmcb-152":{"kind":"check","title":"會議通知必要要素","ok":["✓ 時間地點／線上連結","✓ 議程與預計時間","✓ 主持人與與會者名單"],"ng":["✗ 完整逐字稿（會後才有）"],"note":"通知在會前，逐字稿在會後"},
+"bmcb-153":{"kind":"check","title":"備忘錄的功能","ok":["✓ 會後精簡提醒應辦事項","✓ 列出期限與回覆方式"],"ng":["✗ 取代會議通知","✗ 取代會議紀錄","✗ 展示排版能力"],"note":"備忘錄＝促進決議落地"},
+"bmcb-154":{"kind":"vs","title":"會議紀錄 vs 備忘錄","left":"會議紀錄","right":"備忘錄","rows":[["記錄決議","提醒交辦事項"],["討論摘要","彙整期限"],["留存備查","促進執行"]],"note":"紀錄重「記」，備忘重「催」"},
+"bmcb-155":{"kind":"check","title":"會議有開沒成果的原因","ok":["✓ 會後未彙整決議待辦","✓ 沒有追蹤機制"],"ng":["✗ 通知含議程（是好做法）","✗ 待辦寫清責任期限","✗ 發備忘錄提醒期限"],"note":"沒有追蹤，決議就落空"},
+"bmcb-156":{"kind":"check","title":"公文的特性","ok":["✓ 依一定程式與格式","✓ 重程序、權責、可追溯"],"ng":["✗ 個人風格創意為主","✗ 長篇文字都算公文","✗ 用於私人社交往來"],"note":"公文處理的是公務"},
+"bmcb-157":{"kind":"map","title":"文書類型與使用場合","rows":[["簽呈","民間公司內部常用 ✓"],["咨","憲政機關間往來"],["呈","特定上行體系"],["令","上級對下發布"]],"note":"民間公司最常見的是簽呈"},
+"bmcb-158":{"kind":"flow","title":"簽呈三段式結構","steps":["主旨：點出目的","說明：背景與依據","辦法：具體作法"],"note":"主旨→說明→辦法"},
+"bmcb-159":{"kind":"flow","title":"簽呈的內部功能","steps":["彙整案情","提出方案與建議","送請主管核可／決行"],"note":"簽呈是內部決策依據"},
+"bmcb-160":{"kind":"map","title":"簽呈各段放什麼","rows":[["目的一句話","主旨"],["背景、來龍去脈","說明"],["如何辦理、期限、分工","辦法 ✓"],["個人感想、完整對話","都不應寫入"]],"note":"辦法＝具體怎麼做"},
+"bmcb-161":{"kind":"check","title":"詢價信最重要的功能","ok":["✓ 明確說清需求","✓ 規格、數量、交期寫清"],"ng":["✗ 索取供應商機密","✗ 只寫品名讓對方猜","✗ 華麗文字展氣勢"],"note":"需求清楚，報價才正確"},
+"bmcb-162":{"kind":"flow","title":"客訴初步回覆","steps":["快速回覆","確認已收到","告知處理中","提供預計回覆時間","承諾保持謹慎"],"note":"快但不亂承諾"},
+"bmcb-163":{"kind":"map","title":"商業文書共同原則","rows":[["影響範圍大、風險高","格式更嚴謹、核准層級高"],["影響小、風險低","可較簡便"],["任何文書","內容清楚可追溯"]],"note":"影響範圍 × 風險 決定嚴謹度"},
+"bmcb-164":{"kind":"check","title":"「美國優先」政策手段","ok":["✓ 提高關稅","✓ 要求外企赴美投資","✓ 高科技出口管制"],"ng":["✗ 全面取消談判協商"],"note":"美國反而常用雙邊談判施壓"},
+"bmcb-165":{"kind":"check","title":"雲端與資安產業趨勢","ok":["✓ 雲原生、混合雲、邊緣運算","✓ 資料治理與AI自動化","✓ AI攻擊使資安更重要"],"ng":["✗ 回到紙本流程"],"note":"趨勢是數位化，不是走回頭路"},
+"bmcb-166":{"kind":"check","title":"WTO 核心規範","ok":["✓ 最惠國待遇","✓ 國民待遇","✓ 透明化與爭端解決"],"ng":["✗ 以配額限制為常態"],"note":"WTO 原則禁止數量限制"},
+"bmcb-167":{"kind":"check","title":"FTA／ECA 常見內容","ok":["✓ 降低或免除關稅","✓ 訂定原產地規則","✓ 服務、投資、數位貿易規則"],"ng":["✗ 以限制服務投資為目的"],"note":"FTA 的目的是開放"},
+"bmcb-168":{"kind":"map","title":"台灣經濟發展階段","rows":[["戰後重建期","穩定民生、重建產能 ✓"],["出口導向擴張期","加工代工、中小企業外銷 ✓"],["科技騰飛期","自由化、科技園區（非配給）"],["兩岸分工期","境外生產、本地研發 ✓"]],"note":"C 誤配「配給與價格凍結」"},
+"bmcb-169":{"kind":"check","title":"最低工資上調的影響","ok":["✓ 保障基層生活底線","✓ 勞力密集業成本壓力"],"ng":["✗ 一定使所有產業利潤升","✗ 必然立即擴大雇用"],"note":"「一定」「必然」常是陷阱"},
+"bmcb-170":{"kind":"check","title":"台灣就業產業結構","ok":["✓ 服務業吸納最多就業","✓ 製造業為出口關鍵","✓ 農業占比小、面臨高齡化"],"ng":["✗ 營造業不受政策影響"],"note":"營造業受景氣影響大且缺工"},
+"bmcb-171":{"kind":"map","title":"移工類型與需求","rows":[["產業移工","製造、營造人力 ✓"],["社福移工","高齡照護、家庭看護 ✓"],["主要來源","東南亞（非歐洲）"],["移工議題","也涉合規與權益保障"]],"note":"C、D 敘述錯誤"},
+"bmcb-172":{"kind":"check","title":"公司的成立要件","ok":["✓ 以營利為目的","✓ 依公司法組織登記","✓ 為社團法人"],"ng":["✗ 登記人須符合學歷"],"note":"公司法無學歷限制"},
+"bmcb-173":{"kind":"check","title":"商業現代化人才培育目標","ok":["✓ 商業知識的傳播","✓ 商業技術的運用","✓ 商業觀念行為的改善"],"ng":["✗ 促進兩岸政經穩定"],"note":"知識、技術、觀念三面向"},
+"bmcb-174":{"kind":"map","title":"廣義薪資的範圍","rows":[["津貼","✓ 屬薪資"],["紅利獎金","✓ 屬薪資"],["休假給付","✓ 屬薪資"],["退休金","✓ 屬薪資"]],"note":"四者皆為勞動報酬，全選"},
+"bmcb-175":{"kind":"check","title":"波特五力","ok":["✓ 買方議價能力","✓ 現有競爭者威脅"],"ng":["✗ 教育程度（人口變數）","✗ 鄰國的威脅"],"note":"另有潛在進入者、替代品、供應商"},
+"bmcb-176":{"kind":"check","title":"行銷決策需平衡三者","ok":["✓ 消費者需求滿足","✓ 公司利潤目標","✓ 社會福祉"],"ng":["✗ 國際收支平衡（總體經濟）"],"note":"社會行銷觀念的三方平衡"},
+"bmcb-177":{"kind":"vs","title":"服務行銷 vs 產品行銷","left":"服務行銷（無形）","right":"產品行銷（有形）","rows":[["航空旅遊運輸 ✓","提供實體產品"],["信用卡金融優惠 ✓","—"],["快遞準時送達 ✓","—"]],"note":"推廣無形服務＝服務行銷"},
+"bmcb-178":{"kind":"check","title":"品牌忠誠度","ok":["✓ 影響企業經營績效","✓ 滿意易形成忠誠","✓ 重複購買是忠誠表現"],"ng":["✗ 開發新客成本較低"],"note":"開發新客成本遠高於留舊客"},
+"bmcb-179":{"kind":"flow","title":"STP 程序","steps":["S 市場區隔","T 目標市場選擇","P 產品定位"],"note":"抽樣架構是研究工具，非 STP"},
+"bmcb-180":{"kind":"check","title":"有效市場區隔特性","ok":["✓ 可衡量性","✓ 可接近性","✓ 可行動性"],"ng":["✗ 可抵換性"],"note":"第四項是足量性（實質性）"},
+"bmcb-181":{"kind":"map","title":"會計科目分類","rows":[["機器設備","非流動資產"],["應收帳款","流動資產"],["應付票據","流動負債 ✓"],["短期借款","流動負債 ✓"]],"note":"一年內要償還＝流動負債"},
+"bmcb-182":{"kind":"vs","title":"公司債 vs 政府債券","left":"公司債","right":"政府債券","rows":[["風險較高 ✓","風險較低"],["利率較高 ✓","利率較低"],["有到期日（C 錯）","有到期日"],["含可賣回公司債 ✓","—"]],"note":"風險高→利率高"},
+"bmcb-183":{"kind":"map","title":"衍生性商品辨識","rows":[["期貨","衍生性商品 ✓"],["認購權證","衍生性商品 ✓"],["遠期契約","衍生性商品 ✓"],["特別股","股權證券（非）"]],"note":"價值由標的資產衍生而來"},
+"bmcb-184":{"kind":"check","title":"替代品：找錯誤敘述","ok":["✓ X 漲價→多買 Y（正確）"],"ng":["✗ X 漲價→少買 Y","✗ X 漲價→多買 X","✗ Y 漲價→多買 Y"],"note":"自身漲價需求量必減"},
+"bmcb-185":{"kind":"check","title":"尊重彼此差異","ok":["✓ 對方沒義務跟你一樣","✓ 尊重各種生活習慣","✓ 不傳八卦、不施壓","✓ 自由以不妨礙他人為限"],"ng":["✗ 要求別人與你一致"],"note":"四項皆正確，全選"},
+"bmcb-186":{"kind":"check","title":"不屬於正確職場倫理","ok":["✓ 機密職權有為有守（正確倫理）"],"ng":["✗ 不是我的事不用做","✗ 主管問了才回報","✗ 上班處理私事"],"note":"題問「不包含」，選三個✗"},
+"bmcb-187":{"kind":"check","title":"保密觀念（找錯）","ok":["✓ 未公告異動切忌外洩","✓ 外洩未定案決議致不信任"],"ng":["✗ 薪資可私下討論","✗ 炫耀先知而告知同事"],"note":"薪資與未發布消息都要保密"},
+"bmcb-188":{"kind":"check","title":"敬業的表現","ok":["✓ 對工作保持熱忱","✓ 專心致力、問心無愧","✓ 遵守紀律"],"ng":["✗ 主管在才力求表現"],"note":"敬業不看有沒有人在看"},
+"bmcb-189":{"kind":"check","title":"電話留言記事","ok":["✓ 找誰、對方是誰","✓ 幾時打來","✓ 什麼事及處置方式"],"ng":["✗ 告知同事手機號碼"],"note":"未經同意勿洩漏個資"},
+"bmcb-190":{"kind":"check","title":"西餐餐具（找錯）","ok":["✓ 杯子在右前方、一杯一酒"],"ng":["✗ 奶油刀切麵包","✗ 湯匙留在湯碗內","✗ 餐巾掛在脖子上"],"note":"麵包用手撕、餐巾放膝上"},
+"bmcb-191":{"kind":"check","title":"搭機禮儀","ok":["✓ 報紙摺小頁","✓ 大家就定位後再換位","✓ 飲酒適量"],"ng":["✗ 行李橫放走道"],"note":"走道要保持暢通與安全"},
+"bmcb-192":{"kind":"map","title":"各國禮儀對照","rows":[["澳洲人打招呼","握手（非敬禮）"],["美國人稱呼","直呼名字 ✓"],["英國人初次見面","握手（非親吻）"],["送法國女性化妝品","私密禮物，易失禮"]],"note":"只有 B 正確，選 A、C、D"},
+"bmcb-193":{"kind":"vs","title":"以事證凸顯優勢","left":"事證寫法 ✓","right":"形容詞自評 ✗","rows":[["整合5人、提前一週完成","抗壓性很高"],["清理1,200份問卷","很努力"],["報名人數成長25％","學習力很強"]],"note":"具體行動＋量化成果"},
+"bmcb-194":{"kind":"check","title":"提升履歷可讀性","ok":["✓ 區塊標題與條列重點","✓ 格式一致、適度留白","✓ 輸出 PDF 不跑版"],"ng":["✗ 大量顏色與插圖"],"note":"簡潔一致才好讀"},
+"bmcb-195":{"kind":"check","title":"會議確認信要素","ok":["✓ 時間、方式、連結／地點","✓ 議程與討論重點","✓ 會前準備、回覆期限"],"ng":["✗ 長篇故事不條列"],"note":"條列清楚才可執行"},
+"bmcb-196":{"kind":"flow","title":"寄信前最後檢查","steps":["收件人 To/CC/BCC 與權限","主旨正確合宜","附件正確、版本、檔名","內文目的、待辦與期限"],"note":"四項都要檢查，全選"},
+"bmcb-197":{"kind":"check","title":"商業／存證信函用字","ok":["✓ 事實＋日期金額期限","✓ 避免情緒威脅措辭","✓ 引用合約條款為依據"],"ng":["✗ 大量彩色文字"],"note":"信函要能當證據，須客觀"},
+"bmcb-198":{"kind":"check","title":"提升「函」的正式性","ok":["✓ 字號、日期、受文者完整","✓ 主旨清楚、依據與附件","✓ 辦法寫配合事項與窗口"],"ng":["✗ 大量表情符號"],"note":"欄位完整＝可追溯"},
+"bmcb-199":{"kind":"vs","title":"公文 vs 商業文書","left":"公文","right":"Email 等商業文書","rows":[["重程序、權責、可追溯","重效率與溝通"],["需核稿、決行流程","流程較簡便"],["日期受文者為必要欄位","格式較彈性"]],"note":"兩者性質不同，B、D 錯"}};
+Object.entries({c1:BANK.c1.items, c2:BANK.c2.items, c3:BANK.c3.items, c4:BANK.c4.items, en:EN_QUIZ, gram:GRAM_QUIZ, testA:TEST_A, testB:TEST_B, mid2:MID_2, mid3:MID_3, mid4:MID_4, mid5:MID_5, mid6:MID_6, modal:MODAL_QUIZ, chi:CHI_QUIZ, notes:NOTES_QUIZ, careerPast:CAREER_PAST, careerExtra:CAREER_EXTRA, bmcb:BMCB, bonus:BONUS_QUIZ}).forEach(([k, arr]) => arr.forEach((it, i) => { const sp = DIA_SPECS[`${k}-${i}`]; if(sp && !it.dia) it.dia = abDiaHtml(sp); }));
+
 /* ===== 狀態（存 localStorage，可失敗） ===== */
 const LS_KEY = "ccs_ai_quiz_v1";
 let store = {};
@@ -2553,7 +3055,7 @@ function renderQuiz(container, key, items, opts = {}){
     card.className = "card q";
     card.innerHTML = `
       ${opts.review ? `<label class="rv"><input type="checkbox" data-rid="${id}"${(store.review||{})[id]?" checked":""}> 需再複習</label>` : ""}
-      <div class="qhead"><span class="num">${opts.numOf ? opts.numOf(it) : n+1}.</span><div>${f(it.q)}${multi?'<span class="tag">複選</span>':''}${opts.srcLabel?`<span class="tag">${esc(opts.srcLabel(it))}</span>`:''}${it.zh?`<div class="zh">${opts.zhLabel || "中譯"}：${f(it.zh)}</div>`:''}</div></div>
+      <div class="qhead"><span class="num">${opts.numOf ? opts.numOf(it) : n+1}.</span><div>${f(it.q)}${multi?'<span class="tag">複選</span>':''}${opts.srcLabel?`<span class="tag">${esc(opts.srcLabel(it))}</span>`:''}${it.zh?`<div class="zh">${it._zh || opts.zhLabel || "中譯"}：${f(it.zh)}</div>`:''}</div></div>
       <div class="opts">${perm.map((oi,k)=>`<button class="opt" data-oi="${oi}"><span class="letter">${L[k]}</span><span>${f(it.o[oi])}</span>${showOrig ? `<span class="orig">原 ${L[oi]}</span>` : ""}</button>`).join("")}</div>
       ${multi?'<button class="btn primary" data-submit disabled>送出答案</button>':''}
       <div class="explain">
@@ -2562,7 +3064,7 @@ function renderQuiz(container, key, items, opts = {}){
         ${it.dia ? `<div class="sx-card" style="margin:8px 0"><div style="font-weight:700;margin-bottom:6px">圖式解析</div>${it.dia}</div>` : ""}
         <div><b>${it.dia ? "說明" : "解析"}：</b>${f(it.e)}</div>
         ${showOrig ? `<div class="zh">※ 選項已隨機排列；解析中的 A～D 指原題順序，可對照選項右側的「原」標示。</div>` : ""}
-        <div class="tip"><b>${opts.tipLabel || "記憶技巧"}：</b>${f(it.t)}</div>
+        <div class="tip"><b>${it._tip || opts.tipLabel || "記憶技巧"}：</b>${f(it.t)}</div>
       </div>`;
     const btns = [...card.querySelectorAll(".opt")];
     const sub = card.querySelector("[data-submit]");
@@ -2615,24 +3117,53 @@ function setReview(id, on){
   if(typeof refreshAbReview === "function") refreshAbReview();
 }
 
-/* ===== 錯題本 ===== */
-function wrongItems(){
-  const w = (store.wrong)||{}; const out = [];
-  const ALL_SETS = {...BANK, ...CAREER_SETS, bmcb:{short:"商管認證", items:BMCB}, ab:{short:"電腦認證", items:AB}};
-  Object.keys(ALL_SETS).forEach(k => ALL_SETS[k].items.forEach((it,i) => { if(w[`${k}-${i}`]) out.push({...it, _k:k, _i:i}); }));
+/* ===== 錯題本（依分頁） ===== */
+const SETS = {
+  c1:{items:BANK.c1.items, label:BANK.c1.short}, c2:{items:BANK.c2.items, label:BANK.c2.short},
+  c3:{items:BANK.c3.items, label:BANK.c3.short}, c4:{items:BANK.c4.items, label:BANK.c4.short},
+  en:{items:EN_QUIZ, label:"英文考題"}, gram:{items:GRAM_QUIZ, label:"文法模擬題"},
+  testA:{items:TEST_A, label:"英文小考 配合題"}, testB:{items:TEST_B, label:"英文小考 填空"},
+  mid2:{items:MID_2, label:"期中考 句型改寫", tip:"解題技巧"}, mid3:{items:MID_3, label:"期中考 文法", tip:"解題技巧"},
+  mid4:{items:MID_4, label:"期中考 填單詞", tip:"解題技巧"}, mid5:{items:MID_5, label:"期中考 單字", tip:"解題技巧"},
+  mid6:{items:MID_6, label:"期中考 中翻英", tip:"解題技巧"},
+  modal:{items:MODAL_QUIZ, label:"助動詞模擬題", tip:"解題技巧"}, modalRw:{items:MODAL_RW, label:"助動詞改寫題", tip:"解題技巧"},
+  chi:{items:CHI_QUIZ, label:"國文", tip:"解題技巧", zh:"白話翻譯"},
+  notes:{items:NOTES_QUIZ, label:"單字自我測驗"},
+  careerPast:{items:CAREER_PAST, label:"生涯考古題"}, careerExtra:{items:CAREER_EXTRA, label:"生涯延伸題"},
+  bmcb:{items:BMCB, label:"商管認證"}, bonus:{items:BONUS_QUIZ, label:"加分題"}, ab:{items:AB, label:"電腦認證", tip:"解題技巧"}
+};
+Object.values(SETS).forEach(st => st.items.forEach(it => { if(st.tip) it._tip = st.tip; if(st.zh) it._zh = st.zh; }));
+const SECTION_SETS = {
+  ccs:["c1","c2","c3","c4"],
+  en:["en","gram","testA","testB","mid2","mid3","mid4","mid5","mid6","modal","modalRw"],
+  notes:["notes"], career:["careerPast","careerExtra"], bmcb:["bmcb"], chi:["chi"], bonus:["bonus"]
+};
+function sectionWrongItems(sec){
+  const w = store.wrong || {}; const out = [];
+  SECTION_SETS[sec].forEach(k => SETS[k].items.forEach((it,i) => { if(w[`${k}-${i}`]) out.push({...it, _k:k, _i:i}); }));
   return out;
 }
-function renderWrong(){
-  const el = document.getElementById("p-wrong");
-  const items = wrongItems();
-  if(!items.length){ el.innerHTML = `<h2>錯題本</h2><div class="card">目前沒有錯題。在各考綱分頁作答答錯的題目會自動收錄在這裡，答對後即移除。</div>`; return; }
-  renderQuiz(el, "wrong", items, {heading:`錯題本（${items.length} 題）`, idOf:(it)=>`${it._k}-${it._i}`, srcLabel:(it)=>it._k === "bmcb" ? "商管認證" : it._k === "ab" ? "電腦認證" : (BANK[it._k] || CAREER_SETS[it._k]).short});
+function renderSectionWrong(sec){
+  const el = sec === "ccs" ? document.getElementById("p-wrong") : document.getElementById(`${sec}-wrong`);
+  const items = sectionWrongItems(sec);
+  if(!items.length){ el.innerHTML = `<h2>錯題本</h2><div class="card">目前沒有錯題。這個分頁的題目答錯時，會自動收錄在這裡；之後在這裡答對就會移除。</div>`; return; }
+  renderQuiz(el, `wrong-${sec}`, items, {heading:`錯題本（${items.length} 題）`, idOf:it => `${it._k}-${it._i}`, srcLabel:it => SETS[it._k].label});
 }
+function renderWrong(){ renderSectionWrong("ccs"); }
+function wrongItems(){ return sectionWrongItems("ccs"); }
 function refreshWrongCount(){
   const b = document.querySelector('#ccs-sub button[data-p="wrong"]');
-  if(b) b.textContent = `錯題本 (${wrongItems().length})`;
+  if(b) b.textContent = `錯題本 (${sectionWrongItems("ccs").length})`;
+  ["en","notes","career","bmcb","chi","bonus"].forEach(sec => {
+    const x = document.getElementById(`${sec}-wrong-btn`);
+    if(x) x.textContent = `錯題本 (${sectionWrongItems(sec).length})`;
+  });
   if(typeof refreshAbWrong === "function") refreshAbWrong();
 }
+["en","notes","career","bmcb","chi","bonus"].forEach(sec => {
+  const x = document.getElementById(`${sec}-wrong-btn`);
+  if(x) x.addEventListener("click", () => renderSectionWrong(sec));
+});
 
 /* ===== 分頁 ===== */
 /* 上排主分頁；「ccs」底下再分子分頁 */
@@ -2666,7 +3197,7 @@ function show(id, fromSearch){
   window.scrollTo(0,0);
 }
 ["c1","c2","c3","c4"].forEach(k => renderQuiz(document.getElementById(`p-${k}`), k, BANK[k].items, {heading:`${BANK[k].title}（${BANK[k].items.length} 題）`}));
-renderQuiz(document.getElementById("en-quiz"), "en", EN_QUIZ, {heading:`英文考題（${EN_QUIZ.length} 題）`, track:false});
+renderQuiz(document.getElementById("en-quiz"), "en", EN_QUIZ, {heading:`英文考題（${EN_QUIZ.length} 題）`});
 document.getElementById("sent-list").innerHTML = SENTENCES.map(([en,zh,note]) =>
   `<div class="card"><div class="en">${esc(en)}</div><div class="zh">${esc(zh)}</div><div style="margin-top:6px"><span class="key">${esc(note)}</span></div></div>`).join("");
 document.getElementById("bonus-table").innerHTML = DEPTS.map(([group, rows]) => `
@@ -2674,11 +3205,11 @@ document.getElementById("bonus-table").innerHTML = DEPTS.map(([group, rows]) => 
     <tr><th>縮寫</th><th>英文全名</th><th>中文</th><th>主要職責</th></tr>
     ${rows.map(r => `<tr><td><span class="key">${esc(r[0])}</span></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("")}
   </table></div></div>`).join("");
-renderQuiz(document.getElementById("bonus-quiz"), "bonus", BONUS_QUIZ, {heading:`加分考題（${BONUS_QUIZ.length} 題）`, track:false});
+renderQuiz(document.getElementById("bonus-quiz"), "bonus", BONUS_QUIZ, {heading:`加分考題（${BONUS_QUIZ.length} 題）`});
 renderQuiz(document.getElementById("career-past"), "careerPast", CAREER_PAST, {heading:`測驗 14 題考古題`});
 renderQuiz(document.getElementById("career-extra"), "careerExtra", CAREER_EXTRA, {heading:`延伸練習 20 題`});
-renderQuiz(document.getElementById("gram-test-a"), "testA", TEST_A, {heading:`一、配合題（${TEST_A.length} 題）`, track:false});
-renderQuiz(document.getElementById("gram-test-b"), "testB", TEST_B, {heading:`二、動詞填空（${TEST_B.length} 題）`, track:false});
+renderQuiz(document.getElementById("gram-test-a"), "testA", TEST_A, {heading:`一、配合題（${TEST_A.length} 題）`});
+renderQuiz(document.getElementById("gram-test-b"), "testB", TEST_B, {heading:`二、動詞填空（${TEST_B.length} 題）`});
 /* 句型改寫圖解：[文字, 角色(s主詞/a助動詞/v動詞/n否定/o其他), 是否改變] */
 const SX = [
  {title:"I study English every day.", type:"換主詞 → She",
@@ -2725,9 +3256,9 @@ document.getElementById("sx-grid").innerHTML = SX.map((x,i) => `
 [["mid-2","mid2",MID_2,"二、句型改寫（6 題）"],["mid-3","mid3",MID_3,"三、文法（11 題）"],["mid-4","mid4",MID_4,"四、填入正確單詞（10 題）"],["mid-5","mid5",MID_5,"五、單字配對（16 題）"],["mid-6","mid6",MID_6,"六、中翻英單字片語（5 題）"]]
   .forEach(([el, key, items, heading]) => {
     items.forEach(it => it.fix = true);
-    renderQuiz(document.getElementById(el), key, items, {heading, track:false, tipLabel:"解題技巧"});
+    renderQuiz(document.getElementById(el), key, items, {heading, tipLabel:"解題技巧"});
   });
-renderQuiz(document.getElementById("gram-mock"), "gram", GRAM_QUIZ, {heading:`主動詞、疑問句、文法 模擬試題（${GRAM_QUIZ.length} 題）`, track:false});
+renderQuiz(document.getElementById("gram-mock"), "gram", GRAM_QUIZ, {heading:`主動詞、疑問句、文法 模擬試題（${GRAM_QUIZ.length} 題）`});
 
 /* ===== 商業管理概論暨認證：渲染 ===== */
 const bmcbOpts = extra => ({idOf: it => `bmcb-${it.n-1}`, numOf: it => it.n, review: true,
@@ -2770,7 +3301,7 @@ function refreshBmcbReview(){
 }
 document.getElementById("bmcb-review-btn").addEventListener("click", renderBmcbReview);
 refreshBmcbReview();
-renderQuiz(document.getElementById("modal-quiz"), "modal", MODAL_QUIZ, {heading:`助動詞模擬考題（${MODAL_QUIZ.length} 題）`, track:false, tipLabel:"解題技巧"});
+renderQuiz(document.getElementById("modal-quiz"), "modal", MODAL_QUIZ, {heading:`助動詞模擬考題（${MODAL_QUIZ.length} 題）`, tipLabel:"解題技巧"});
 MODAL_RW.forEach(it => {
   it.dia = `${sxChips(it.from)}
     <div class="sx-arrow"><span class="ar">▼</span><ol>${it.rules.map(r => `<li>${esc(r)}</li>`).join("")}</ol></div>
@@ -2849,15 +3380,15 @@ document.getElementById("ab-wrong-btn").addEventListener("click", renderAbWrong)
 refreshAbWrong();
 document.getElementById("ab-review-btn").addEventListener("click", renderAbReview);
 refreshAbReview();
-renderQuiz(document.getElementById("chi-quiz"), "chi", CHI_QUIZ, {heading:`〈散步去吃豬眼睛〉模擬考題（${CHI_QUIZ.length} 題）`, track:false, tipLabel:"解題技巧", zhLabel:"白話翻譯"});
-renderQuiz(document.getElementById("modal-rw-quiz"), "modalRw", MODAL_RW, {heading:`改寫題練習（${MODAL_RW.length} 題）`, track:false, tipLabel:"解題技巧"});
+renderQuiz(document.getElementById("chi-quiz"), "chi", CHI_QUIZ, {heading:`〈散步去吃豬眼睛〉模擬考題（${CHI_QUIZ.length} 題）`, tipLabel:"解題技巧", zhLabel:"白話翻譯"});
+renderQuiz(document.getElementById("modal-rw-quiz"), "modalRw", MODAL_RW, {heading:`改寫題練習（${MODAL_RW.length} 題）`, tipLabel:"解題技巧"});
 [["en-sub","en"],["notes-sub","notes"],["bonus-sub","bonus"],["career-sub","career"],["gram-sub","gram"],["bmcb-sub","bmcb"],["modal-sub","modal"],["chi-sub","chi"],["ab-sub","ab"]].forEach(([subId, prefix]) => {
   document.querySelectorAll(`#${subId} button`).forEach(b => b.onclick = () => {
     document.querySelectorAll(`#${subId} button`).forEach(x => x.classList.toggle("active", x===b));
     document.querySelectorAll(`.${prefix}-part`).forEach(p => p.hidden = p.id !== `${prefix}-${b.dataset.s}`);
   });
 });
-renderQuiz(document.getElementById("notes-quiz"), "notes", NOTES_QUIZ, {heading:`七、英文單字自我測驗（${NOTES_QUIZ.length} 題）`, track:false});
+renderQuiz(document.getElementById("notes-quiz"), "notes", NOTES_QUIZ, {heading:`七、英文單字自我測驗（${NOTES_QUIZ.length} 題）`});
 document.getElementById("copy-prompt").onclick = async (e) => {
   const txt = document.getElementById("notes-prompt").textContent;
   try { await navigator.clipboard.writeText(txt); e.target.textContent = "已複製 ✔"; }
