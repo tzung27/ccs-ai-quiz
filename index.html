@@ -90,6 +90,30 @@ mark{background:#ffe066;color:#1d2433;border-radius:3px;padding:0 1px}
 .hitsrc{font-size:.8rem;color:var(--muted);margin-bottom:4px}
 .hitgroup{margin:18px 0 6px;font-weight:700;color:var(--brand)}
 [hidden]{display:none !important}
+/* 句型改寫圖解 */
+td.sx-cell{background:var(--bg);padding:10px}
+.sx-legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;color:var(--muted);margin-bottom:12px}
+.sx-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:14px}
+.sx-flow .box{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;font-size:.9rem}
+.sx-flow .box h4{margin:0 0 6px;font-size:.95rem}
+.sx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.sx-card{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px}
+.sx-card h4{margin:0 0 8px;font-size:1rem}
+.sx-card h4 .tag{font-size:.75rem;background:var(--brand-soft);color:var(--brand);border-radius:5px;padding:1px 7px;margin-left:6px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-block;padding:3px 9px;border-radius:7px;font-weight:600;font-size:.95rem;border:1.5px solid;line-height:1.5}
+.chip.s{color:var(--brand);border-color:var(--brand);background:var(--brand-soft)}
+.chip.a{color:var(--tip);border-color:var(--tip);background:var(--tip-soft)}
+.chip.v{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.chip.n{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+.chip.o{color:var(--muted);border-color:var(--line);background:var(--bg)}
+.chip.chg{box-shadow:0 0 0 3px var(--card),0 0 0 5px currentColor}
+.sx-arrow{display:flex;gap:8px;align-items:flex-start;margin:10px 0;color:var(--muted);font-size:.88rem}
+.sx-arrow .ar{font-size:1.2rem;line-height:1;color:var(--brand)}
+.sx-arrow ol{margin:0;padding-left:1.2em}
+.sx-zh{color:var(--muted);font-size:.88rem;margin-top:6px}
+.sx-bad{margin-top:8px;font-size:.88rem;color:var(--bad)}
+.sx-bad s{opacity:.85}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 80px}
 #to-top{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;align-items:center;gap:4px;border:1px solid var(--brand);background:var(--brand);color:#fff;font:inherit;font-size:.9rem;font-weight:600;padding:9px 14px;border-radius:999px;cursor:pointer;box-shadow:0 2px 8px rgba(20,30,60,.25);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
 #to-top.show{opacity:1;visibility:visible;transform:none}
@@ -331,6 +355,17 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
         <tr><th>大題</th><th>題數 / 配分</th><th>考點</th></tr>
         <tr><td>一、聽力</td><td>2 題 / 4 分</td><td>看圖選出符合的英文敘述</td></tr>
         <tr><td>二、句型改寫</td><td>6 題 / 12 分</td><td>換主詞、改疑問句、改否定句</td></tr>
+        <tr class="sx-row"><td colspan="3" class="sx-cell">
+          <div class="sx-legend"><b style="color:var(--ink)">句型改寫圖解</b>
+            <span class="chip s">主詞</span><span class="chip a">助動詞 Do / Does</span><span class="chip v">動詞</span><span class="chip n">否定</span><span class="chip o">其他</span>
+            <span class="chip o chg">外框加粗 = 有改變</span></div>
+          <div class="sx-flow">
+            <div class="box"><h4>① 先看句子裡的動詞</h4>有 <b>am / is / are</b> → <b>be 動詞句</b><br>其他（study、like、play、live、drink、speak…）→ <b>一般動詞句</b>　<span class="zh">※ 這 6 題全部都是一般動詞句！</span></div>
+            <div class="box"><h4>② 換主詞</h4>新主詞是 <b>he / she / it</b> → 動詞加 <b>s / es / ies</b><br>新主詞是 I / you / we / they → 動詞用原形</div>
+            <div class="box"><h4>③ 改疑問句、否定句（一般動詞）</h4>疑問：句首加 <b>Do / Does</b>，動詞回原形，句尾改「?」<br>否定：主詞後加 <b>don't / doesn't</b>，動詞回原形<br><span style="color:var(--bad)">✗ 不能用 Is / Are / Aren't</span></div>
+          </div>
+          <div class="sx-grid" id="sx-grid"></div>
+        </td></tr>
         <tr><td>三、文法</td><td>11 題 / 22 分</td><td>am / is / are、It's / Its、動詞加 s、所有格、Do / Does</td></tr>
         <tr><td>四、填入正確單詞</td><td>10 題 / 20 分</td><td>動詞第三人稱單數變化、do / does</td></tr>
         <tr><td>五、單字配對</td><td>16 題 / 32 分</td><td>辦公室與職場單字</td></tr>
@@ -1829,6 +1864,49 @@ renderQuiz(document.getElementById("career-past"), "careerPast", CAREER_PAST, {h
 renderQuiz(document.getElementById("career-extra"), "careerExtra", CAREER_EXTRA, {heading:`延伸練習 20 題`});
 renderQuiz(document.getElementById("gram-test-a"), "testA", TEST_A, {heading:`一、配合題（${TEST_A.length} 題）`, track:false});
 renderQuiz(document.getElementById("gram-test-b"), "testB", TEST_B, {heading:`二、動詞填空（${TEST_B.length} 題）`, track:false});
+/* 句型改寫圖解：[文字, 角色(s主詞/a助動詞/v動詞/n否定/o其他), 是否改變] */
+const SX = [
+ {title:"I study English every day.", type:"換主詞 → She",
+  from:[["I","s"],["study","v"],["English every day.","o"]],
+  to:[["She","s",1],["studies","v",1],["English every day.","o"]],
+  rules:["主詞 I 換成 She（第三人稱單數）","study 是「子音 d＋y」→ 去 y 加 ies → studies"],
+  zh:"我每天讀英文。→ 她每天讀英文。", bad:"She studys English every day."},
+ {title:"He likes milk.", type:"改疑問句",
+  from:[["He","s"],["likes","v"],["milk.","o"]],
+  to:[["Does","a",1],["he","s"],["like","v",1],["milk?","o",1]],
+  rules:["likes 是一般動詞，主詞 he → 句首加 Does","Does 把 s 拿走：likes → like","句點改成問號"],
+  zh:"他喜歡牛奶。→ 他喜歡牛奶嗎？", bad:"Is he like milk? ／ Does he likes milk?"},
+ {title:"I play basketball.", type:"改疑問句",
+  from:[["I","s"],["play","v"],["basketball.","o"]],
+  to:[["Do","a",1],["you","s",1],["play","v"],["basketball?","o",1]],
+  rules:["play 是一般動詞，主詞 I / you → 句首加 Do","問對方：I 換成 you","play 本來就是原形，不用變"],
+  zh:"我打籃球。→ 你打籃球嗎？", bad:"Are you play basketball?"},
+ {title:"I live in Taipei.", type:"換主詞 → He",
+  from:[["I","s"],["live","v"],["in Taipei.","o"]],
+  to:[["He","s",1],["lives","v",1],["in Taipei.","o"]],
+  rules:["主詞 I 換成 He（第三人稱單數）","live 直接加 s → lives"],
+  zh:"我住在台北。→ 他住在台北。", bad:"He is live in Taipei."},
+ {title:"He drinks tea.", type:"改疑問句",
+  from:[["He","s"],["drinks","v"],["tea.","o"]],
+  to:[["Does","a",1],["he","s"],["drink","v",1],["tea?","o",1]],
+  rules:["drinks 是一般動詞 → 用 Does 問，不能用 Is","Does 把 s 拿走：drinks → drink","句點改成問號"],
+  zh:"他喝茶。→ 他喝茶嗎？", bad:"Is he drinks tea?"},
+ {title:"They speak Japanese.", type:"改否定句",
+  from:[["They","s"],["speak","v"],["Japanese.","o"]],
+  to:[["They","s"],["don't","n",1],["speak","v"],["Japanese.","o"]],
+  rules:["speak 是一般動詞，主詞 they → 主詞後面加 don't","speak 維持原形","否定句不用把 don't 搬到句首"],
+  zh:"他們說日文。→ 他們不說日文。", bad:"Aren't they speak Japanese."}
+];
+const sxChips = arr => `<div class="chips">${arr.map(([t,r,c]) => `<span class="chip ${r}${c ? " chg" : ""}">${esc(t)}</span>`).join("")}</div>`;
+document.getElementById("sx-grid").innerHTML = SX.map((x,i) => `
+  <div class="sx-card">
+    <h4>${i+1}. ${esc(x.title)}<span class="tag">${esc(x.type)}</span></h4>
+    ${sxChips(x.from)}
+    <div class="sx-arrow"><span class="ar">▼</span><ol>${x.rules.map(r => `<li>${esc(r)}</li>`).join("")}</ol></div>
+    ${sxChips(x.to)}
+    <div class="sx-zh">${esc(x.zh)}</div>
+    <div class="sx-bad">✗ 常見錯誤：<s>${esc(x.bad)}</s></div>
+  </div>`).join("");
 [["mid-2","mid2",MID_2,"二、句型改寫（6 題）"],["mid-3","mid3",MID_3,"三、文法（11 題）"],["mid-4","mid4",MID_4,"四、填入正確單詞（10 題）"],["mid-5","mid5",MID_5,"五、單字配對（16 題）"],["mid-6","mid6",MID_6,"六、中翻英單字片語（5 題）"]]
   .forEach(([el, key, items, heading]) => {
     items.forEach(it => it.fix = true);
@@ -1893,7 +1971,7 @@ document.getElementById("copy-prompt").onclick = async (e) => {
 refreshWrongCount();
 
 /* ===== 關鍵字搜尋 ===== */
-const SUMMARY_SNIPPETS = [...document.querySelectorAll("#p-summary li, #p-summary tr, #p-summary .tip, #en-pron .tip, #en-verb tr, #en-verb .tip, #p-notes tr, #p-notes li, #p-notes .tip, #notes-prompt, #p-bonus tr, #p-bonus li, #career-summary li, #career-summary tr, #career-summary .tip, #gram-subj tr, #gram-subj li, #gram-subj .tip, #gram-ques tr, #gram-ques .tip, #gram-rule tr, #gram-rule li, #gram-rule .tip, #gram-test tr, #gram-test .tip, #en-mid > .card tr, #en-mid > .card .tip,#bmcb-summary li, #bmcb-summary tr, #bmcb-summary .tip")]
+const SUMMARY_SNIPPETS = [...document.querySelectorAll("#p-summary li, #p-summary tr, #p-summary .tip, #en-pron .tip, #en-verb tr, #en-verb .tip, #p-notes tr, #p-notes li, #p-notes .tip, #notes-prompt, #p-bonus tr, #p-bonus li, #career-summary li, #career-summary tr, #career-summary .tip, #gram-subj tr, #gram-subj li, #gram-subj .tip, #gram-ques tr, #gram-ques .tip, #gram-rule tr, #gram-rule li, #gram-rule .tip, #gram-test tr, #gram-test .tip, #en-mid > .card tr:not(.sx-row), #en-mid > .card .tip,#bmcb-summary li, #bmcb-summary tr, #bmcb-summary .tip")]
   .filter(el => !el.querySelector("th"))
   .map(el => {
     const sec = el.closest("section");
