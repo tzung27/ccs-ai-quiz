@@ -61,6 +61,10 @@ th{background:var(--brand-soft);color:var(--brand)}
 .q .num{flex:0 0 auto;font-weight:700;color:var(--brand)}
 .rv{float:right;display:inline-flex;align-items:center;gap:5px;margin:0 0 6px 10px;font-size:.85rem;color:var(--tip);background:var(--tip-soft);border:1px solid var(--tip);border-radius:8px;padding:3px 9px;cursor:pointer;user-select:none}
 .rv input{width:16px;height:16px;accent-color:var(--tip);cursor:pointer;margin:0}
+.orig{display:none;margin-left:auto;padding-left:8px;font-size:.75rem;color:var(--muted);white-space:nowrap}
+.q.done .orig{display:inline}
+.shuf{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.shuf input{width:16px;height:16px;margin:0;accent-color:var(--brand);cursor:pointer}
 .q .tag{font-size:.75rem;background:var(--tip-soft);color:var(--tip);border-radius:5px;padding:0 6px;margin-left:6px;white-space:nowrap}
 .opts{display:grid;gap:7px;margin:10px 0}
 .opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 12px;border-radius:9px;cursor:pointer;font:inherit}
@@ -823,6 +827,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
     <button data-s="summary" class="active">重點整理</button>
     <button data-s="cat">分類題庫</button>
     <button data-s="all">完整題庫（200 題）</button>
+    <button data-s="multi">複選題（36 題）</button>
     <button data-s="review" id="bmcb-review-btn">需再複習 (0)</button>
   </div>
 
@@ -976,6 +981,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
     <div id="bmcb-cat-quiz"></div>
   </div>
   <div id="bmcb-all" class="bmcb-part" hidden></div>
+  <div id="bmcb-multi" class="bmcb-part" hidden></div>
   <div id="bmcb-review" class="bmcb-part" hidden></div>
 </section>
 
@@ -1540,6 +1546,12 @@ function hl(s, ts){
 }
 
 /* 產生一組題目 */
+/* 打亂選項，但「以上皆是／以上皆非」等選項固定留在最後 */
+function shuffleKeepTail(options){
+  const idx = options.map((_,i) => i);
+  const tail = idx.filter(i => /^以上/.test(options[i]));
+  return shuffle(idx.filter(i => !tail.includes(i))).concat(tail);
+}
 function renderQuiz(container, key, items, opts = {}){
   const order = opts.keepOrder ? items.map((_,i)=>i) : items.map((_,i)=>i);
   const state = {answered:0, correct:0, total:items.length};
@@ -1547,8 +1559,9 @@ function renderQuiz(container, key, items, opts = {}){
   container.innerHTML = `
     ${opts.heading ? `<h2>${esc(opts.heading)}</h2>` : ""}
     <div class="toolbar">
-      <button class="btn" data-act="reset">${items.every(i => i.fix) ? "重新作答" : "重新作答（打亂選項）"}</button>
+      <button class="btn" data-act="reset">${(opts.shuffle || !items.every(i => i.fix)) ? "重新作答（重新打亂選項）" : "重新作答"}</button>
       <button class="btn" data-act="reveal">顯示全部答案</button>
+      ${opts.onShuffleToggle ? `<label class="btn shuf"><input type="checkbox" data-act="shuffle"${opts.shuffle ? " checked" : ""}> 隨機排列選項</label>` : ""}
       <span class="score" data-score></span>
     </div>
     <div data-list></div>`;
@@ -1560,18 +1573,20 @@ function renderQuiz(container, key, items, opts = {}){
     const it = items[idx];
     const id = opts.idOf ? opts.idOf(it, idx) : `${key}-${idx}`;
     const multi = it.a.length > 1;
-    const perm = it.fix ? it.o.map((_,i)=>i) : shuffle(it.o.map((_,i)=>i));
+    const perm = (opts.shuffle || !it.fix) ? shuffleKeepTail(it.o) : it.o.map((_,i)=>i);
+    const showOrig = opts.shuffle && it.fix && perm.some((oi,k) => oi !== k);
     const card = document.createElement("div");
     card.className = "card q";
     card.innerHTML = `
       ${opts.review ? `<label class="rv"><input type="checkbox" data-rid="${id}"${(store.review||{})[id]?" checked":""}> 需再複習</label>` : ""}
       <div class="qhead"><span class="num">${opts.numOf ? opts.numOf(it) : n+1}.</span><div>${f(it.q)}${multi?'<span class="tag">複選</span>':''}${opts.srcLabel?`<span class="tag">${esc(opts.srcLabel(it))}</span>`:''}${it.zh?`<div class="zh">中譯：${f(it.zh)}</div>`:''}</div></div>
-      <div class="opts">${perm.map((oi,k)=>`<button class="opt" data-oi="${oi}"><span class="letter">${L[k]}</span><span>${f(it.o[oi])}</span></button>`).join("")}</div>
+      <div class="opts">${perm.map((oi,k)=>`<button class="opt" data-oi="${oi}"><span class="letter">${L[k]}</span><span>${f(it.o[oi])}</span>${showOrig ? `<span class="orig">原 ${L[oi]}</span>` : ""}</button>`).join("")}</div>
       ${multi?'<button class="btn primary" data-submit disabled>送出答案</button>':''}
       <div class="explain">
         <div class="verdict" data-verdict></div>
-        <div><b>正確答案：</b>${perm.map((oi,k)=>it.a.includes(oi)?L[k]:null).filter(Boolean).join("、")}</div>
+        <div><b>正確答案：</b>${perm.map((oi,k)=>it.a.includes(oi)?L[k]:null).filter(Boolean).join("、")}${showOrig ? `（原題 ${it.a.map(i => L[i]).join("、")}）` : ""}</div>
         <div><b>解析：</b>${f(it.e)}</div>
+        ${showOrig ? `<div class="zh">※ 選項已隨機排列；解析中的 A～D 指原題順序，可對照選項右側的「原」標示。</div>` : ""}
         <div class="tip"><b>記憶技巧：</b>${f(it.t)}</div>
       </div>`;
     const btns = [...card.querySelectorAll(".opt")];
@@ -1610,6 +1625,8 @@ function renderQuiz(container, key, items, opts = {}){
   });
   upd();
   container.querySelector('[data-act="reset"]').onclick = () => renderQuiz(container, key, items, opts);
+  const shufEl = container.querySelector('[data-act="shuffle"]');
+  if(shufEl) shufEl.onchange = () => opts.onShuffleToggle(shufEl.checked);
   container.querySelector('[data-act="reveal"]').onclick = () => list.querySelectorAll(".q").forEach(c => c._reveal());
 }
 
@@ -1676,9 +1693,22 @@ renderQuiz(document.getElementById("gram-test-b"), "testB", TEST_B, {heading:`�
 renderQuiz(document.getElementById("gram-mock"), "gram", GRAM_QUIZ, {heading:`主動詞、疑問句、文法 模擬試題（${GRAM_QUIZ.length} 題）`, track:false});
 
 /* ===== 商業管理概論暨認證：渲染 ===== */
-const bmcbOpts = extra => ({idOf: it => `bmcb-${it.n-1}`, numOf: it => it.n, review: true, ...extra});
+const bmcbOpts = extra => ({idOf: it => `bmcb-${it.n-1}`, numOf: it => it.n, review: true,
+  shuffle: !!store.bmcbShuffle,
+  onShuffleToggle: on => { store.bmcbShuffle = on ? 1 : 0; save(); rerenderBmcb(); },
+  ...extra});
 const bmcbCatName = k => (BMCB_CATS.find(c => c[0] === k) || ["",""])[1];
+let bmcbCurCat = "trade";
+function renderBmcbAll(){
+  renderQuiz(document.getElementById("bmcb-all"), "bmcb", BMCB, bmcbOpts({heading:"完整題庫（200 題，依原題號）", srcLabel: it => bmcbCatName(it.cat)}));
+}
+function renderBmcbMulti(){
+  const items = BMCB.filter(q => q.a.length > 1);
+  renderQuiz(document.getElementById("bmcb-multi"), "bmcb", items, bmcbOpts({heading:`複選題（${items.length} 題）`, srcLabel: it => bmcbCatName(it.cat)}));
+}
+function rerenderBmcb(){ renderBmcbCat(bmcbCurCat); renderBmcbAll(); renderBmcbMulti(); renderBmcbReview(); }
 function renderBmcbCat(k){
+  bmcbCurCat = k;
   document.querySelectorAll("#bmcb-cats button").forEach(b => b.classList.toggle("active", b.dataset.c === k));
   const items = BMCB.filter(q => q.cat === k);
   renderQuiz(document.getElementById("bmcb-cat-quiz"), "bmcb", items, bmcbOpts({heading:`${bmcbCatName(k)}（${items.length} 題）`}));
@@ -1687,7 +1717,8 @@ document.getElementById("bmcb-cats").innerHTML = BMCB_CATS.map(([k,name]) =>
   `<button data-c="${k}">${esc(name)} (${BMCB.filter(q => q.cat === k).length})</button>`).join("");
 document.querySelectorAll("#bmcb-cats button").forEach(b => b.onclick = () => renderBmcbCat(b.dataset.c));
 renderBmcbCat("trade");
-renderQuiz(document.getElementById("bmcb-all"), "bmcb", BMCB, bmcbOpts({heading:"完整題庫（200 題，依原題號）", srcLabel: it => bmcbCatName(it.cat)}));
+renderBmcbAll();
+renderBmcbMulti();
 function renderBmcbReview(){
   const r = store.review || {};
   const items = BMCB.filter(q => r[`bmcb-${q.n-1}`]);
