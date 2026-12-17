@@ -147,7 +147,7 @@ td.sx-cell{background:var(--bg);padding:10px}
 /* 國文圖解 */
 
 /* 商管圖解 */
-.fe-q{font-weight:700;margin-bottom:10px}.fe-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.fe-ans{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}.fe-key{font-size:1.05em;margin:6px 0}
+.fe-pw{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:10em}.fe-err{color:var(--bad);margin-top:8px}.fe-q{font-weight:700;margin-bottom:10px}.fe-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.fe-ans{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}.fe-key{font-size:1.05em;margin:6px 0}
 .dia-h{margin:22px 0 10px;padding-left:10px;border-left:4px solid var(--brand)}
 .bcg{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;font-size:.9rem;text-align:center;align-items:stretch}
 .bcg .ax{color:var(--muted);font-size:.8rem;display:flex;align-items:center;justify-content:center}
@@ -3661,6 +3661,37 @@ FE.forEach(l => {
 });
 refreshFeWrong();
 
+/* 期末分頁密碼：只擋一般瀏覽，不是真正的加密；輸入一次，三課同時解鎖，關閉分頁後失效 */
+const FE_KEY = LS_KEY + "_fe";
+const feHash = t => [...("fe:" + t)].reduce((h,c) => (Math.imul(h,33) + c.charCodeAt(0)) >>> 0, 5381);
+let feOpen = false;
+try { feOpen = sessionStorage.getItem(FE_KEY) === "1"; } catch(e) {}
+function applyFeLock(){
+  document.querySelectorAll(".fe-gate").forEach(g => g.hidden = feOpen);
+  document.querySelectorAll(".fe-body").forEach(b => b.hidden = !feOpen);
+}
+FE.forEach(l => {
+  const panel = document.getElementById(`chitop-${l.id}`);
+  const body = document.createElement("div"); body.className = "fe-body"; body.hidden = true;
+  body.append(...panel.childNodes);
+  const gate = document.createElement("form"); gate.className = "card fe-gate";
+  gate.innerHTML = `<h3>🔒 期末考：${esc(l.title)}</h3><label for="${l.id}-pw">請輸入密碼</label>
+    <div class="fe-acts"><input id="${l.id}-pw" type="password" inputmode="numeric" autocomplete="off" class="fe-pw"><button class="btn primary">確定</button></div>
+    <div class="fe-err" role="alert"></div>`;
+  gate.onsubmit = e => {
+    e.preventDefault();
+    const inp = gate.querySelector("input"), err = gate.querySelector(".fe-err");
+    if(feHash(inp.value.trim()) === 2671911125){
+      feOpen = true; err.textContent = "";
+      try { sessionStorage.setItem(FE_KEY, "1"); } catch(e) {}
+      applyFeLock();
+    } else { err.textContent = "密碼不正確，請再試一次。"; inp.value = ""; inp.focus(); }
+  };
+  panel.append(gate, body);
+  document.querySelector(`#chitop-sub [data-s="${l.id}"]`).addEventListener("click", () => { if(!feOpen) setTimeout(() => gate.querySelector("input").focus()); });
+});
+applyFeLock();
+
 [["en-sub","en"],["notes-sub","notes"],["bonus-sub","bonus"],["career-sub","career"],["gram-sub","gram"],["bmcb-sub","bmcb"],["mg-sub","mg"],["modal-sub","modal"],["chitop-sub","chitop"],["fe1-sub","fe1"],["fe2-sub","fe2"],["fe3-sub","fe3"],["chi-sub","chi"],["ab-sub","ab"]].forEach(([subId, prefix]) => {
   document.querySelectorAll(`#${subId} button`).forEach(b => b.onclick = () => {
     document.querySelectorAll(`#${subId} button`).forEach(x => x.classList.toggle("active", x===b));
@@ -3685,11 +3716,11 @@ const SUMMARY_SNIPPETS = [...document.querySelectorAll("#p-summary li, #p-summar
     const h = card && card.querySelector("h3");
     const page = sec.id === "p-summary" ? "重點整理" : sec.id === "p-notes" ? "手寫筆記" : sec.id === "p-bonus" ? "加分題" : sec.id === "p-career" ? "生涯規劃" : sec.id === "p-bmcb" ? "商管認證" : sec.id === "p-mg" ? "管理學50題" : sec.id === "p-chi" ? "國文" : "英文";
     const text = el.tagName === "TR" ? [...el.cells].map(c => c.textContent.trim()).join(" ｜ ") : el.textContent;
-    return {text: text.replace(/\s+/g, " ").trim(), src: page + (h ? "｜" + h.textContent : "")};
+    return {text: text.replace(/\s+/g, " ").trim(), src: page + (h ? "｜" + h.textContent : ""), lock: !!el.closest(".fe-sum")};
   });
 FE.forEach(l => {
-  SUMMARY_SNIPPETS.push({text: l.reflShort, src: `國文｜${l.title} 讀後心得`});
-  l.qa.concat([l.exam]).forEach((it,i) => SUMMARY_SNIPPETS.push({text: `問：${it.q}　答：${it.a}　記憶技巧：${it.t}`, src: `國文｜${l.title} ${i < l.qa.length ? "模擬問答題" : "讀後心得考題"}`}));
+  SUMMARY_SNIPPETS.push({text: l.reflShort, src: `國文｜${l.title} 讀後心得`, lock: true});
+  l.qa.concat([l.exam]).forEach((it,i) => SUMMARY_SNIPPETS.push({text: `問：${it.q}　答：${it.a}　記憶技巧：${it.t}`, src: `國文｜${l.title} ${i < l.qa.length ? "模擬問答題" : "讀後心得考題"}`, lock: true}));
 });
 const ALL_Q = [];
 Object.keys(BANK).forEach(k => BANK[k].items.forEach((it,i) => ALL_Q.push({...it, _k:k, _i:i, _src:BANK[k].short})));
@@ -3717,7 +3748,7 @@ function runSearch(){
   clearEl.hidden = !raw;
   if(!ts.length){ if(document.getElementById("p-search").classList.contains("active")) show(lastTab); return; }
   const qs = ALL_Q.filter(it => matchAll([it.q, it.zh || "", ...it.o, it.e, it.t].join(" "), ts));
-  const sn = SUMMARY_SNIPPETS.filter(s => matchAll(s.text, ts));
+  const sn = SUMMARY_SNIPPETS.filter(s => (!s.lock || feOpen) && matchAll(s.text, ts));
   const sents = SENTENCES.filter(s => matchAll(s.join(" "), ts));
   document.getElementById("search-title").textContent = `搜尋「${raw.trim()}」：題目 ${qs.length} 題、重點 ${sn.length + sents.length} 則`;
   let html = "";
