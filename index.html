@@ -147,6 +147,7 @@ td.sx-cell{background:var(--bg);padding:10px}
 /* 國文圖解 */
 
 /* 商管圖解 */
+.fe-q{font-weight:700;margin-bottom:10px}.fe-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.fe-ans{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}.fe-key{font-size:1.05em;margin:6px 0}
 .dia-h{margin:22px 0 10px;padding-left:10px;border-left:4px solid var(--brand)}
 .bcg{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;font-size:.9rem;text-align:center;align-items:stretch}
 .bcg .ax{color:var(--muted);font-size:.8rem;display:flex;align-items:center;justify-content:center}
@@ -1385,8 +1386,16 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
 
 <!-- ========== 國文 ========== -->
 <section class="page" id="p-chi">
-  <h2>國文：〈散步去吃豬眼睛〉</h2>
-  <p class="zh">依國文課堂投影片整理（課文賞析＋暖身題：蘇東坡的美食詩文）。資料夾中另有 3 張英文情態助動詞投影片，內容已收在「英文 → 助動詞文法」。</p>
+  <h2>國文</h2>
+  <div class="sub" id="chitop-sub">
+    <button data-s="class" class="active">國文：〈散步去吃豬眼睛〉</button>
+    <button data-s="fe1">期末｜散步去吃豬眼睛</button>
+    <button data-s="fe2">期末｜朋友四型</button>
+    <button data-s="fe3">期末｜童孽</button>
+  </div>
+  <div id="chitop-class" class="chitop-part">
+  <h3 class="dia-h">國文：〈散步去吃豬眼睛〉</h3>
+  <p class="zh">依國文課堂投影片整理（課文賞析＋暖身題：蘇東坡的美食詩文）。</p>
   <div class="sub" id="chi-sub">
     <button data-s="sum" class="active">重點整理</button>
     <button data-s="dia">圖式解釋說明</button>
@@ -1529,6 +1538,58 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
 
   <div id="chi-quiz" class="chi-part" hidden></div>
   <div id="chi-wrong" class="chi-part" hidden></div>
+  </div>
+
+  <div id="chitop-fe1" class="chitop-part" hidden>
+    <h3 class="dia-h">期末考：〈散步去吃豬眼睛〉</h3>
+    <p class="zh">作者：林清玄（1953－2019）。依「散步去吃豬眼睛_學生版.pdf」整理。</p>
+    <div class="sub" id="fe1-sub">
+      <button data-s="sum" class="active">重點整理</button>
+      <button data-s="refl">讀後心得</button>
+      <button data-s="qa">模擬問答題（8 題）</button>
+      <button data-s="exam">讀後心得考題（1 題）</button>
+      <button data-s="wrong" id="fe1-wrong-btn">錯題本 (0)</button>
+    </div>
+    <div id="fe1-sum" class="fe1-part fe-sum"><div class="tip"><b>一句話記全文：</b>吃的不是豬眼睛，而是自己的<b>童年</b>。</div><div class="card"><h3>一、作者與寫法</h3><ul><li><b>林清玄</b>：臺灣散文作家，擅長從平凡生活寫出人生道理。</li><li>常寫：日常生活、親情、童年記憶、佛教思想、生命體悟。</li><li>散文特色：<b>小事 → 回憶 → 感悟</b>。</li></ul><div class="tip"><b>記憶技巧：</b>「<b>小事、回憶、感悟</b>」三步驟。</div></div><div class="card"><h3>二、故事順序</h3><div class="tablewrap"><table><tr><th>時間</th><th>發生什麼事</th></tr><tr><td>現在</td><td>發現住家附近的小吃攤</td></tr><tr><td>回憶一</td><td>童年貧窮，兄弟一起打工存錢</td></tr><tr><td>回憶二</td><td>第一次吃夜宵：豬眼睛</td></tr><tr><td>回憶三</td><td>和哥哥散步去吃夜宵</td></tr><tr><td>回憶四</td><td>第一次看電影，錢只夠一個人進場</td></tr><tr><td>核心畫面</td><td>哥哥在雨中等待的背影</td></tr><tr><td>回到現在</td><td>帶妻子去吃豬眼睛</td></tr></table></div><div class="tip"><b>記憶技巧：</b>「<b>現在 → 童年 → 現在</b>」，像繞一圈再回來。</div></div><div class="card"><h3>三、三個重要意象</h3><div class="tablewrap"><table><tr><th>意象</th><th>代表什麼</th></tr><tr><td><b>豬眼睛</b></td><td>食物 → 記憶 → 童年 → 生命力量</td></tr><tr><td><b>竹筒</b></td><td>存錢 → 努力、期待、兄弟的共同夢想</td></tr><tr><td><b>雨中的哥哥</b></td><td>失落 → 親情 → 一輩子的記憶</td></tr></table></div><div class="tip"><b>記憶技巧：</b>「<b>眼睛、竹筒、雨中哥</b>」。</div></div><div class="card"><h3>四、表面與深層</h3><div class="tablewrap"><table><tr><th>表面</th><th>深層</th></tr><tr><td>貧窮</td><td>豐富（大自然、勞動、兄弟情）</td></tr><tr><td>豬眼睛</td><td>童年</td></tr><tr><td>電影</td><td>兄弟情</td></tr><tr><td>雨</td><td>記憶</td></tr><tr><td>食物</td><td>生命</td></tr></table></div><div class="tip"><b>記憶技巧：</b>題目問「象徵什麼」，就往<b>童年、親情、力量</b>想。</div></div><div class="card"><h3>五、寫作技巧</h3><ul><li><b>以小見大</b>：一個小吃攤寫出整段童年。</li><li><b>物件寄託情感</b>：用豬眼睛寄託童年和哥哥。</li><li><b>感官描寫</b>：月亮、蛙鳴、雨絲、銅板聲。</li><li><b>動態敘事</b>：用「散步」串起回憶。</li><li><b>對比</b>：電影忘了，哥哥的背影沒忘。</li></ul><div class="tip"><b>記憶技巧：</b>「<b>小、物、感、動、比</b>」。</div></div><div class="card"><h3>六、重要字詞</h3><div class="tablewrap"><table><tr><th>字詞</th><th>意思</th></tr><tr><td>揣</td><td>放入、藏入</td></tr><tr><td>累累</td><td>接連成串、數量很多</td></tr><tr><td>喧譁</td><td>聲音吵鬧</td></tr><tr><td>排遣</td><td>消解心中的情緒</td></tr><tr><td>奢侈</td><td>超出生活需要的享受</td></tr><tr><td>色澤豐富</td><td>形容人生經驗豐富而有光彩</td></tr></table></div></div></div>
+    <div id="fe1-refl" class="fe1-part" hidden></div>
+    <div id="fe1-qa" class="fe1-part" hidden></div>
+    <div id="fe1-exam" class="fe1-part" hidden></div>
+    <div id="fe1-wrong" class="fe1-part" hidden></div>
+  </div>
+
+  <div id="chitop-fe2" class="chitop-part" hidden>
+    <h3 class="dia-h">期末考：〈朋友四型〉</h3>
+    <p class="zh">作者：余光中。依「朋友四型_教學投影片.pdf」整理。</p>
+    <div class="sub" id="fe2-sub">
+      <button data-s="sum" class="active">重點整理</button>
+      <button data-s="refl">讀後心得</button>
+      <button data-s="qa">模擬問答題（8 題）</button>
+      <button data-s="exam">讀後心得考題（1 題）</button>
+      <button data-s="wrong" id="fe2-wrong-btn">錯題本 (0)</button>
+    </div>
+    <div id="fe2-sum" class="fe2-part fe-sum"><div class="tip"><b>一句話記全文：</b>表面在分朋友，其實在<b>認識自己</b>——朋友是自己的鏡子。</div><div class="card"><h3>一、先懂兩個標準</h3><ul><li><b>高級</b>：有知識、有人格，<b>不是</b>指地位高或有錢 → 讓人<b>尊敬</b>。</li><li><b>有趣</b>：幽默、活潑、聊得來 → 讓人<b>歡喜</b>。</li></ul><div class="tip"><b>記憶技巧：</b>「<b>高級讓人敬，有趣讓人喜</b>」。</div></div><div class="card"><h3>二、四種朋友</h3><div class="tablewrap"><table><tr><th>類型</th><th>特色</th><th>比喻或重點</th></tr><tr><td><b>第一型</b><br>高級＋有趣</td><td>有學問又幽默，令人尊敬又親近</td><td><b>新鮮水果</b>：好吃又營養；可遇不可求</td></tr><tr><td><b>第二型</b><br>高級＋無趣</td><td>有學問、人格好，但聊天沉悶</td><td><b>打球撿球</b>、<b>吃藥</b>：有益但不輕鬆；諍友、畏友</td></tr><tr><td><b>第三型</b><br>低級＋有趣</td><td>會說笑、消息靈通，有常識沒學問</td><td>提醒自己：誰都可能有這種缺點</td></tr><tr><td><b>第四型</b><br>低級＋無趣</td><td>沒學問又不好玩</td><td>和第一型一樣少見；自己通常不承認</td></tr></table></div><div class="tip"><b>記憶技巧：</b>「<b>一全、二悶、三鬧、四空</b>」：第一型全都有，第二型悶，第三型愛鬧，第四型都沒有。</div></div><div class="card"><h3>三、荒島選擇（魯濱孫）</h3><div class="tablewrap"><table><tr><th>選誰</th><th>好處</th><th>缺點</th></tr><tr><td>第二型</td><td>知識、人格</td><td>趣味少，相處會累</td></tr><tr><td>第三型</td><td>常識、幽默、生活能力</td><td>學問不足，可能有低級趣味</td></tr></table></div><div class="tip"><b>記憶技巧：</b>「<b>二有腦、三有趣</b>」。</div></div><div class="card"><h3>四、朋友是一面鏡子</h3><ul><li><b>反映品味</b>：你喜歡和什麼人相處？</li><li><b>影響自己</b>：相處久了，想法和說話會改變。</li><li><b>看見自己</b>：你怎麼評價朋友，就看出你重視什麼。</li></ul><div class="tip"><b>記憶技巧：</b>「<b>反映、影響、看見</b>」。</div></div><div class="card"><h3>五、寫作特色</h3><div class="tablewrap"><table><tr><th>手法</th><th>例子</th><th>作用</th></tr><tr><td>譬喻</td><td>水果、打球、吃藥</td><td>把抽象的人格變具體</td></tr><tr><td>反問</td><td>問讀者會選哪一型</td><td>引發思考</td></tr><tr><td>反諷</td><td>笑別人，也笑自己</td><td>不說教，引人反省</td></tr><tr><td>莊諧並用</td><td>嚴肅的道理配上幽默的例子</td><td>好讀又有深度</td></tr></table></div><div class="tip"><b>記憶技巧：</b>「<b>譬、反、諷、幽默</b>」。</div></div><div class="card"><h3>六、重要字詞</h3><div class="tablewrap"><table><tr><th>字詞</th><th>意思</th></tr><tr><td>諍友（ㄓㄥˋ）</td><td>會直言規勸的朋友</td></tr><tr><td>畏友（ㄨㄟˋ）</td><td>令人敬畏的朋友</td></tr><tr><td>狎（ㄒㄧㄚˊ）</td><td>太親近而不莊重</td></tr><tr><td>竅（ㄑㄧㄠˋ）</td><td>文中指關鍵之處</td></tr><tr><td>沁人心脾</td><td>使人感到舒暢愉快</td></tr><tr><td>馬腳</td><td>暴露出來的破綻</td></tr></table></div></div></div>
+    <div id="fe2-refl" class="fe2-part" hidden></div>
+    <div id="fe2-qa" class="fe2-part" hidden></div>
+    <div id="fe2-exam" class="fe2-part" hidden></div>
+    <div id="fe2-wrong" class="fe2-part" hidden></div>
+  </div>
+
+  <div id="chitop-fe3" class="chitop-part" hidden>
+    <h3 class="dia-h">期末考：〈童孽〉</h3>
+    <p class="zh">作者：王璇（本名王孝廉，1942－2022）。依「童孽_教學簡報.pdf」整理。</p>
+    <div class="sub" id="fe3-sub">
+      <button data-s="sum" class="active">重點整理</button>
+      <button data-s="refl">讀後心得</button>
+      <button data-s="qa">模擬問答題（8 題）</button>
+      <button data-s="exam">讀後心得考題（1 題）</button>
+      <button data-s="wrong" id="fe3-wrong-btn">錯題本 (0)</button>
+    </div>
+    <div id="fe3-sum" class="fe3-part fe-sum"><div class="tip"><b>一句話記全文：</b>長大後回頭看，才發現小時候的自己<b>傷害過朋友</b>。</div><div class="card"><h3>一、作者與題目</h3><ul><li><b>王璇</b>是筆名，本名<b>王孝廉</b>。山東昌邑人，童年來臺，是小說家、散文家和神話研究者。</li><li><b>童</b>＝童年；<b>孽</b>＝過錯造成的後果。</li><li><b>童孽</b>＝童年的過錯、傷害和愧疚，長大後仍難以忘記。</li></ul><div class="tip"><b>記憶技巧：</b>「<b>童年的錯，一生的愧</b>」。</div></div><div class="card"><h3>二、故事順序</h3><div class="tablewrap"><table><tr><th>順序</th><th>發生什麼事</th></tr><tr><td>1 開頭</td><td>車子拋錨，司機認出「我」住過大肚，喚起回憶</td></tr><tr><td>2 欺負</td><td>轉學生「客人仔」被同學嘲笑，「我」也參與</td></tr><tr><td>3 友誼</td><td>客人仔教我捕蜻蜓、釣青蛙；我教他功課</td></tr><tr><td>4 偷楊桃</td><td>客人仔掉了一隻新鞋，「我」去拿回來，成為英雄</td></tr><tr><td>5 比賽</td><td>客人仔的陶土南瓜得第一名，「我」的香蕉落選</td></tr><tr><td>6 摔南瓜</td><td>客人仔把南瓜送給「我」，「我」卻摔碎它</td></tr><tr><td>7 分開</td><td>升上四年級分班，客人仔轉學，再也沒見面</td></tr></table></div><div class="tip"><b>記憶技巧：</b>「<b>拋錨、欺負、交朋友；楊桃、比賽、摔南瓜</b>」。</div></div><div class="card"><h3>三、人物</h3><div class="tablewrap"><table><tr><th>人物</th><th>特色</th></tr><tr><td><b>我</b></td><td>調皮、好勝、會說謊，重視面子；長大後懂得反省</td></tr><tr><td><b>客人仔</b></td><td>忠厚老實；被傷害也不報復</td></tr><tr><td><b>河金伯</b></td><td>沒有打罵孩子，反而送楊桃、還鞋子，用寬容教育人</td></tr><tr><td><b>牛車、周進財</b></td><td>「我」的同學；牛車推「我」去拿鞋子</td></tr></table></div><div class="tip"><b>記憶技巧：</b>「<b>我好勝、客人仔善良、河金伯寬容</b>」。</div></div><div class="card"><h3>四、南瓜代表什麼？</h3><ul><li><b>友誼</b>：客人仔真心送的禮物。</li><li><b>嫉妒</b>：「我」不能接受他比我好。</li><li><b>傷害與愧疚</b>：摔碎的是南瓜，也是朋友的心。</li></ul><div class="tip"><b>記憶技巧：</b>「<b>送的是友情，摔的是嫉妒，留下的是愧疚</b>」。</div></div><div class="card"><h3>五、文學手法</h3><div class="tablewrap"><table><tr><th>手法</th><th>文章中的表現</th></tr><tr><td>回憶式敘事</td><td>現在的車上事件引發童年回憶</td></tr><tr><td>第一人稱</td><td>「我」是故事人物，也是回憶的人</td></tr><tr><td>首尾呼應</td><td>開頭寫回憶，結尾寫南瓜</td></tr><tr><td>象徵</td><td>兩片葉子的南瓜＝童年記憶與愧疚</td></tr></table></div><div class="tip"><b>記憶技巧：</b>「<b>回憶、我、首尾、南瓜</b>」。</div></div><div class="card"><h3>六、重要字詞</h3><div class="tablewrap"><table><tr><th>字詞</th><th>意思</th></tr><tr><td>拋錨</td><td>車、船故障，無法前進</td></tr><tr><td>斑白</td><td>頭髮黑白相間</td></tr><tr><td>客人仔</td><td>當地方言稱客家人，文中帶有孩童的排斥意味</td></tr><tr><td>口吃</td><td>說話不流利</td></tr><tr><td>白賊</td><td>臺語，說謊</td></tr><tr><td>回失禮</td><td>道歉</td></tr></table></div></div></div>
+    <div id="fe3-refl" class="fe3-part" hidden></div>
+    <div id="fe3-qa" class="fe3-part" hidden></div>
+    <div id="fe3-exam" class="fe3-part" hidden></div>
+    <div id="fe3-wrong" class="fe3-part" hidden></div>
+  </div>
 </section>
 
 <!-- ========== 管理學50題 ========== -->
@@ -2646,6 +2707,7 @@ const MG = [
 {"n":50,"cat":"mg","q":"國際品保制度即為？","o":["ISO 6000","ISO 7000","ISO 8000","ISO 9000"],"a":[3],"e":"ISO 9000 系列是國際標準組織（ISO）制定的品質管理與品質保證標準。常見的 ISO 14000 則是環境管理標準。","t":"9000＝品質，14000＝環境","fix":true,"ref":false,"sp":{"kind":"map","title":"ISO 編號 → 主題","rows":[["ISO 9000","品質管理 ✓"],["ISO 14000","環境管理"],["ISO 45001","職業安全衛生"],["ISO 27001","資訊安全"]],"note":"看到「品保」就選 9000"}}
 ];
 MG.forEach(it => { it.dia = abDiaHtml(it.sp); });
+const FE = [{"id":"fe1","title":"〈散步去吃豬眼睛〉","reflShort":"這篇文章讓我知道，幸福不一定要花很多錢。作者小時候很窮，卻和哥哥一起努力存錢，吃到便宜的豬眼睛就很滿足。電影演什麼他忘了，卻一直記得哥哥在雨中的背影。真正值得記住的，是陪在我們身邊的人。","reflLong":["讀完〈散步去吃豬眼睛〉，我最感動的是作者和哥哥的感情。他們小時候家裡窮，要摸蛤仔、撿蟬殼，慢慢把零錢存進竹筒。存了很久，才吃到最便宜的豬眼睛，他們卻覺得非常美味，因為那是靠自己努力換來的。","讓我印象最深的是看電影那一段。錢只夠買一張票，哥哥把機會讓給弟弟，自己在外面淋雨。弟弟在裡面根本看不下去，跑出來和哥哥抱在一起哭。長大後，作者忘了電影內容，卻忘不了哥哥的背影。","這讓我想到，我們常常想要更好的東西，卻忽略身邊的人。生活辛苦的時候，家人的陪伴就是最大的力量。以後我要更珍惜和家人一起吃飯、聊天的時間，因為這些平凡的小事，將來都會變成珍貴的回憶。"],"reflDia":{"kind":"flow","title":"心得三段寫法","steps":["第一段：寫內容（窮苦卻努力存錢）","第二段：寫最感動的地方（雨中的哥哥）","第三段：寫自己（珍惜家人）"],"note":"內容 → 感動 → 自己"},"qa":[{"q":"「豬眼睛」在文章中代表什麼？","a":"代表作者的童年，也代表勞動的成果、兄弟的感情，以及支持他走下去的力量。","dia":{"kind":"flow","title":"豬眼睛的意義","steps":["便宜的食物","兄弟的回憶","自己的童年","生命的力量"],"note":""},"t":"食物 → 童年 → 力量"},{"q":"豬眼睛是便宜、一般人不吃的東西，為什麼作者覺得很美味？","a":"因為那是兄弟倆辛苦一個月換來的，裡面有努力、期待和成就感，又有哥哥陪在身邊。","dia":{"kind":"map","title":"美味＝食物＋四種心情","rows":[["勞動","自己賺來的"],["期待","等了一個月"],["成就感","終於吃到了"],["兄弟情","一起吃才好吃"]],"note":""},"t":"自己賺的，最好吃"},{"q":"「竹筒」裡裝的，除了錢還有什麼？","a":"還裝著兄弟的努力、期待和共同的夢想。","dia":{"kind":"flow","title":"竹筒的意義","steps":["零錢","一點一點累積","兄弟的夢想"],"note":""},"t":"竹筒裝錢，也裝夢想"},{"q":"作者為什麼看不下電影？","a":"因為錢只夠一張票，哥哥在外面淋雨。他心裡掛念哥哥，所以看不下去，跑出戲院和哥哥相擁而哭。","dia":{"kind":"flow","title":"電影事件","steps":["兩塊錢，一張票一塊五","哥哥讓弟弟進場","弟弟掛念哥哥","跑出去，相擁而哭"],"note":""},"t":"人在戲院，心在哥哥"},{"q":"多年後，作者忘了什麼？記得什麼？這代表什麼意思？","a":"他忘了電影內容，卻記得哥哥淋雨的背影。這表示我們記得最久的，是最有感情的時刻。","dia":{"kind":"vs","title":"忘記 vs 記得","left":"忘記","right":"記得","rows":[["電影內容","哥哥的背影"],["精彩的事","有感情的事"]],"note":""},"t":"電影會忘，親情不忘"},{"q":"題目為什麼要寫「散步」？","a":"散步是去吃夜宵的過程，兄弟牽著手、看月亮、聽蛙鳴。幸福不只在終點，也在一起走的路上。","dia":{"kind":"flow","title":"散步的路上","steps":["牽著手走出巷子","看月亮、找北極星","聽蛙鳴","到市場吃夜宵"],"note":"散步串起了所有回憶"},"t":"幸福在路上"},{"q":"作者的童年很窮，為什麼又說它很豐富？","a":"雖然沒有錢，卻有大自然、勞動的經驗和哥哥的愛，所以內心很豐富。","dia":{"kind":"vs","title":"貧窮 vs 豐富","left":"沒有的","right":"擁有的","rows":[["錢","溪流、稻田、月亮"],["零食、電影","勞動的成就感"],["好的物質生活","哥哥的陪伴"]],"note":""},"t":"口袋窮，心裡富"},{"q":"這篇文章最後想告訴我們什麼？","a":"過去雖然辛苦，但回憶能給我們力量，讓我們更有勇氣面對現在，也覺得人生還是美好的。","dia":{"kind":"flow","title":"回憶的力量","steps":["辛苦的童年","溫暖的回憶","面對現在的力量"],"note":"不是說人生一直都美好"},"t":"回憶不是逃避，是充電"}],"exam":{"q":"讀完〈散步去吃豬眼睛〉，你最深的感受是什麼？請結合自己的生活經驗，寫出你的「豬眼睛」（一種會讓你想起某個人或某段時光的東西）。","a":"作者吃豬眼睛，其實是在想念童年和哥哥。我的「豬眼睛」是家人煮的一碗熱湯麵。每當我吃到湯麵，就會想起小時候，家人忙了一天，還是煮麵給我吃。那碗麵很便宜，裡面卻有滿滿的愛。這篇文章讓我明白，食物會吃完，家人的愛會一直留在心裡，所以我要好好珍惜身邊的人。","dia":{"kind":"flow","title":"答題四步驟","steps":["作者的豬眼睛＝童年和哥哥","我的豬眼睛＝一碗湯麵","想起的人＝家人的愛","學到的事＝珍惜身邊的人"],"note":"湯麵可以換成你自己的食物、歌曲或物品"},"t":"背四個詞：「作者 → 食物 → 家人 → 珍惜」"}},{"id":"fe2","title":"〈朋友四型〉","reflShort":"這篇文章把朋友分成四型，讓我知道好朋友不只要有趣，也要有好的品格。不過每個人都有優點和缺點，很難只放進一個格子。朋友是自己的鏡子，想交到好朋友，就要先讓自己成為更好的人。","reflLong":["讀完〈朋友四型〉，我覺得作者寫得很有趣。他用「高級」和「有趣」兩個標準，把朋友分成四種。高級不是指有錢或地位高，而是有知識、有人格；有趣則是幽默、聊得來。","我印象最深的是用打球來比喻聊天。如果一個人一直發球，另一個人只能撿球，這場球就打不下去。這讓我反省，和朋友聊天時，不能只顧著說自己的事，也要聽別人說話，並給對方回應。","我覺得人很難只分成四種。同一個人，有時幽默，有時沉悶。作者說朋友是自己的鏡子，所以在評價別人以前，應該先看看自己。我希望自己能多學習、多傾聽，成為讓人尊敬，也讓人覺得輕鬆的朋友。"],"reflDia":{"kind":"flow","title":"心得三段寫法","steps":["第一段：寫內容（高級、有趣分四型）","第二段：寫最有感的比喻（打球）","第三段：寫自己（朋友是鏡子）"],"note":"內容 → 比喻 → 反省自己"},"qa":[{"q":"作者用哪兩個標準，把朋友分成哪四型？","a":"用「高級／低級」和「有趣／無趣」，分成高級有趣、高級無趣、低級有趣、低級無趣四型。","dia":{"kind":"map","title":"四型一覽","rows":[["第一型","高級＋有趣"],["第二型","高級＋無趣"],["第三型","低級＋有趣"],["第四型","低級＋無趣"]],"note":""},"t":"一全、二悶、三鬧、四空"},{"q":"文中的「高級」是指有錢或地位高嗎？","a":"不是。高級是指有知識、有品格，值得人尊敬。","dia":{"kind":"check","title":"什麼叫高級","ok":["✓ 知識豐富","✓ 人格高尚","✓ 值得尊敬"],"ng":["✗ 有錢","✗ 地位高"],"note":""},"t":"高級看品格，不看口袋"},{"q":"作者為什麼用「新鮮水果」比喻第一型朋友？","a":"水果好吃，就像朋友有趣；水果又營養，就像朋友高級。兩種優點都有，所以最理想。","dia":{"kind":"map","title":"水果比喻","rows":[["甘美可口","有趣"],["富於營養","高級"]],"note":"第一型很難遇到"},"t":"好吃＝有趣，營養＝高級"},{"q":"作者用「打球」比喻什麼？","a":"比喻聊天要有來有往。和第二型朋友聊天，常常一個人發球、另一個人撿球，所以覺得無趣。","dia":{"kind":"flow","title":"好的對話像打球","steps":["你說話（發球）","我傾聽（接球）","我回應（回球）","你再接下去"],"note":"有人不接球，就打不下去"},"t":"聊天像打球，有來才有往"},{"q":"第三型朋友有什麼優點和缺點？","a":"優點是幽默、消息靈通、懂得生活；缺點是只有常識、沒有學問，還可能帶著低級趣味。","dia":{"kind":"vs","title":"第三型朋友","left":"優點","right":"缺點","rows":[["幽默、會聊天","沒有學問"],["消息靈通","可能低級趣味"]],"note":""},"t":"有常識，沒學問"},{"q":"「朋友是自己的鏡子」是什麼意思？","a":"從我們選的朋友，可以看出自己的品味和價值觀；朋友也會慢慢影響我們。","dia":{"kind":"flow","title":"朋友這面鏡子","steps":["反映我的品味","影響我的想法","讓我看見自己"],"note":""},"t":"看朋友，就看到自己"},{"q":"在社群媒體時代，朋友有權利知道彼此生活中的所有事情嗎？友情需要保留個人空間嗎？","a":"朋友不需要知道所有事情。每個人都有隱私，想說的時候再說就好。互相關心，也互相尊重，友情才會長久。","dia":{"kind":"check","title":"友情的界線","ok":["✓ 關心對方","✓ 尊重隱私","✓ 等對方願意再說"],"ng":["✗ 追問所有事情","✗ 沒同意就公開對方的事"],"note":""},"t":"關心不查勤，親近有界線"},{"q":"友情需要經營，還是有緣就能維持？社群媒體讓維繫友情變容易了嗎？","a":"友情需要經營。社群媒體讓聯絡變方便，但按讚不等於關心。主動問候、見面聊天、真心傾聽，友情才會長久。","dia":{"kind":"vs","title":"按讚 vs 經營","left":"只有按讚","right":"真心經營","rows":[["很方便","要花時間"],["知道近況","了解心情"],["容易變淡","長久穩固"]],"note":""},"t":"緣分讓我們認識，用心才能長久"}],"exam":{"q":"讀完〈朋友四型〉，你認為什麼樣的人才是真正的好朋友？請結合作者「朋友是自己的鏡子」的想法，寫出你的心得。","a":"作者把朋友分成四型，最理想的是高級又有趣的人。我認為真正的好朋友，不一定很會說笑，但一定要有好品格，願意傾聽，也願意在我做錯時提醒我。朋友是自己的鏡子，我喜歡和什麼人在一起，就會慢慢變成什麼樣的人。所以想要有好朋友，我要先學會傾聽、真誠待人，讓自己成為別人的好朋友。","dia":{"kind":"flow","title":"答題四步驟","steps":["作者的四型：高級＋有趣最理想","我的標準：品格好、肯傾聽、會提醒","鏡子：朋友會影響我","行動：先做別人的好朋友"],"note":"先寫作者，再寫自己"},"t":"背四個詞：「四型 → 品格 → 鏡子 → 先做好自己」"}},{"id":"fe3","title":"〈童孽〉","reflShort":"這篇文章讓我知道，小時候不懂事，也可能深深傷害別人。「我」因為嫉妒，摔碎朋友送的南瓜，長大後一直很愧疚。做錯事要及時道歉，別人比我好時，也要學會真心祝福。","reflLong":["讀完〈童孽〉，我心裡有點難過。「我」小時候和客人仔是好朋友，一個教捕蜻蜓，一個教功課。可是客人仔的陶土南瓜得了第一名，「我」就不能接受，因為他一直以為自己比較厲害。","最讓我難忘的是摔南瓜的那一幕。客人仔真心把得獎的作品送給「我」，「我」卻當著他的面把南瓜摔碎。客人仔沒有罵人，也沒有報復，只是流下眼淚，後來不再說話。這種安靜的傷心，比生氣更讓人心痛。","每個人都可能嫉妒別人，但不能因為嫉妒而傷害人。如果做錯了，要早一點說對不起，不要等到見不到面才後悔。這篇文章提醒我，成長不只是年紀變大，也要敢承認自己的錯，並且學會善待別人。"],"reflDia":{"kind":"flow","title":"心得三段寫法","steps":["第一段：寫內容（好友與比賽）","第二段：寫最難忘的地方（摔南瓜）","第三段：寫自己（不嫉妒、早道歉）"],"note":"內容 → 難忘 → 自己"},"qa":[{"q":"題目「童孽」是什麼意思？","a":"指童年犯下的過錯，以及留在心裡的愧疚。","dia":{"kind":"map","title":"拆字記題目","rows":[["童","童年"],["孽","過錯造成的後果"],["童孽","童年的錯，一生的愧"]],"note":""},"t":"童年的錯，一生的愧"},{"q":"「我」的童年回憶是怎麼被喚起的？","a":"長大後坐夜車到臺中，車子拋錨，司機認出「我」住過大肚，童年的回憶就被打開了。","dia":{"kind":"flow","title":"回憶的開關","steps":["車子拋錨","司機認出「我」","提到「大肚」","想起童年與客人仔"],"note":""},"t":"車停了，回憶動了"},{"q":"「我」和客人仔是怎麼變成朋友的？","a":"客人仔教「我」捕蜻蜓、釣青蛙、烤番薯，「我」教他功課，兩人互相幫忙，就成了朋友。","dia":{"kind":"vs","title":"互相教對方","left":"客人仔教我","right":"我教客人仔","rows":[["捕蜻蜓、釣青蛙","學校功課"],["烤番薯、鄉村遊戲","讀書寫字"]],"note":""},"t":"他教我玩，我教他讀"},{"q":"河金伯怎麼對待偷楊桃的孩子？為什麼說他是「真正的大人」？","a":"他沒有打罵孩子，只問「我」是否真的知道錯了，還送楊桃、歸還鞋子。他用寬容教孩子認錯。","dia":{"kind":"check","title":"河金伯的做法","ok":["✓ 問孩子知不知道錯","✓ 送楊桃","✓ 歸還鞋子"],"ng":["✗ 揮鐮刀","✗ 打孩子","✗ 報警"],"note":""},"t":"不打不罵，用寬容教人"},{"q":"「我」為什麼要摔碎南瓜？","a":"因為嫉妒。「我」一直覺得自己比客人仔好，不能接受他得第一名，自尊心受傷，所以摔碎南瓜。","dia":{"kind":"flow","title":"從嫉妒到傷害","steps":["客人仔得第一名","「怎麼會是他？」","自尊心受傷","摔碎南瓜"],"note":""},"t":"輸的不是比賽，是面子"},{"q":"南瓜被摔碎後，客人仔有什麼反應？這讓你有什麼感覺？","a":"他流下眼淚，但沒有罵人、也沒有報復，下午還是來寫功課，只是不再說話。他的沉默讓人更心疼。","dia":{"kind":"flow","title":"客人仔的反應","steps":["流眼淚","沒有罵人、沒有報復","照樣來寫功課","不再說話"],"note":"友情已經受傷了"},"t":"不吵不鬧，最讓人心痛"},{"q":"「兩片葉子的南瓜」象徵什麼？","a":"象徵友誼，也象徵「我」的嫉妒和一生的愧疚。","dia":{"kind":"map","title":"南瓜的三層意思","rows":[["送南瓜","友誼"],["摔南瓜","嫉妒、傷害"],["忘不了南瓜","愧疚、反省"]],"note":""},"t":"送是友情，摔是嫉妒，記得是愧疚"},{"q":"文章中誰才是真正的「英雄」？","a":"我認為是客人仔和河金伯。「我」敢去拿鞋子很勇敢，但河金伯懂得寬容，客人仔受傷後仍保持善良，這更不容易。","dia":{"kind":"map","title":"三種英雄","rows":[["我","敢去拿鞋子：勇敢"],["河金伯","教育孩子：寬容"],["客人仔","受傷不報復：善良"]],"note":"這題沒有標準答案，理由說清楚就好"},"t":"勇敢不難，善良更難"}],"exam":{"q":"讀完〈童孽〉，你對「我」摔碎南瓜這件事有什麼感想？請結合自己的經驗，說明你學到了什麼。","a":"「我」因為嫉妒客人仔得第一名，摔碎了他真心送的南瓜，也摔碎了兩人的友情。我小時候也曾經因為比輸朋友而生氣，說了不好聽的話，後來很後悔。這篇文章讓我學到，別人比我好時，要真心祝福；做錯事時，要馬上道歉。真正的長大，是敢承認自己的錯，並且不再傷害別人。","dia":{"kind":"flow","title":"答題四步驟","steps":["事情：因為嫉妒，摔碎南瓜","經驗：我也曾經因為比輸而生氣","學到：祝福別人、馬上道歉","結論：認錯才是真正長大"],"note":"經驗可以換成你自己的故事"},"t":"背四個詞：「嫉妒 → 後悔 → 道歉 → 長大」"}}];
 const BONUS_QUIZ = [
  {q:"HR 的完整英文名稱是？",o:["Human Resources","Human Relations","Hiring Room","Help Request"],a:[0],e:"HR = Human Resources Department 人力資源部，負責招募、薪酬、訓練。",t:"H 人（Human）+ R 資源（Resources）。"},
  {q:"R&D 指的是哪個部門？",o:["研發部","人資部","法務部","物流部"],a:[0],e:"R&D = Research and Development 研究與開發。",t:"Research 研究 & Development 開發。"},
@@ -3564,7 +3626,42 @@ document.querySelectorAll("#mg-cats button").forEach(b => b.onclick = () => rend
 document.getElementById("mg-review-btn").addEventListener("click", renderMgReview);
 rerenderMg(); refreshMgReview();
 
-[["en-sub","en"],["notes-sub","notes"],["bonus-sub","bonus"],["career-sub","career"],["gram-sub","gram"],["bmcb-sub","bmcb"],["mg-sub","mg"],["modal-sub","modal"],["chi-sub","chi"],["ab-sub","ab"]].forEach(([subId, prefix]) => {
+/* ===== 國文期末考（問答題自評） ===== */
+const feDia = sp => `<div class="sx-card" style="margin:10px 0"><div style="font-weight:700;margin-bottom:6px">圖解</div>${abDiaHtml(sp)}</div>`;
+const feBody = it => `<div><b>簡單好記的答案：</b></div><div class="fe-key">${esc(it.a)}</div>${feDia(it.dia)}<div class="tip"><b>記憶技巧：</b>${esc(it.t)}</div>`;
+function renderFeCards(el, l, idxs, title, note){
+  el.innerHTML = `<h3>${esc(title)}</h3><p class="zh">${esc(note)}</p>` + idxs.map(i => `<div class="card" data-i="${i}">
+    <div class="fe-q">${i+1}. ${esc(l.qa[i].q)}</div>
+    <button class="btn" data-a="show">顯示答案</button>
+    <div class="fe-ans" hidden>${feBody(l.qa[i])}
+      <div class="fe-acts"><button class="btn" data-a="ok">✔ 我答對了</button><button class="btn" data-a="ng">✘ 還不熟，收進錯題本</button><span class="zh" data-msg></span></div></div></div>`).join("");
+  el.querySelectorAll(".card[data-i]").forEach(c => {
+    const id = `${l.id}-${c.dataset.i}`, ans = c.querySelector(".fe-ans"), msg = c.querySelector("[data-msg]"), sh = c.querySelector('[data-a="show"]');
+    sh.onclick = () => { ans.hidden = !ans.hidden; sh.textContent = ans.hidden ? "顯示答案" : "隱藏答案"; };
+    const mark = bad => { store.wrong = store.wrong || {}; if(bad) store.wrong[id] = 1; else delete store.wrong[id]; save(); refreshFeWrong();
+      msg.textContent = bad ? "已收進錯題本" : "很棒！已從錯題本移除或不收錄"; };
+    c.querySelector('[data-a="ok"]').onclick = () => mark(false);
+    c.querySelector('[data-a="ng"]').onclick = () => mark(true);
+  });
+}
+const feWrong = l => l.qa.map((_,i) => i).filter(i => (store.wrong || {})[`${l.id}-${i}`]);
+function refreshFeWrong(){ FE.forEach(l => { document.getElementById(`${l.id}-wrong-btn`).textContent = `錯題本 (${feWrong(l).length})`; }); }
+FE.forEach(l => {
+  document.getElementById(`${l.id}-refl`).innerHTML = `
+    <div class="card"><h3>短版（好背）</h3><p class="fe-key">${esc(l.reflShort)}</p></div>
+    <div class="card"><h3>完整版（三段）</h3>${l.reflLong.map(p => `<p>${esc(p)}</p>`).join("")}${feDia(l.reflDia)}
+    <div class="tip"><b>提醒：</b>這是參考範例，交作業或考試時，請換成自己的經驗和說法。</div></div>`;
+  renderFeCards(document.getElementById(`${l.id}-qa`), l, l.qa.map((_,i) => i), `${l.title} 模擬問答題`, "先自己想答案，再按「顯示答案」對照，最後自己評分。");
+  document.getElementById(`${l.id}-exam`).innerHTML = `<h3>${esc(l.title)} 讀後心得考題</h3><div class="card"><div class="fe-q">${esc(l.exam.q)}</div><div class="fe-ans">${feBody(l.exam)}</div></div>`;
+  document.getElementById(`${l.id}-wrong-btn`).addEventListener("click", () => {
+    const el = document.getElementById(`${l.id}-wrong`), w = feWrong(l);
+    if(w.length) renderFeCards(el, l, w, `錯題本（${w.length} 題）`, "答對後按「我答對了」，下次打開就會移除。");
+    else el.innerHTML = `<h3>錯題本</h3><div class="card">目前沒有錯題。在模擬問答題按「還不熟」，就會收錄在這裡。</div>`;
+  });
+});
+refreshFeWrong();
+
+[["en-sub","en"],["notes-sub","notes"],["bonus-sub","bonus"],["career-sub","career"],["gram-sub","gram"],["bmcb-sub","bmcb"],["mg-sub","mg"],["modal-sub","modal"],["chitop-sub","chitop"],["fe1-sub","fe1"],["fe2-sub","fe2"],["fe3-sub","fe3"],["chi-sub","chi"],["ab-sub","ab"]].forEach(([subId, prefix]) => {
   document.querySelectorAll(`#${subId} button`).forEach(b => b.onclick = () => {
     document.querySelectorAll(`#${subId} button`).forEach(x => x.classList.toggle("active", x===b));
     document.querySelectorAll(`.${prefix}-part`).forEach(p => p.hidden = p.id !== `${prefix}-${b.dataset.s}`);
@@ -3580,7 +3677,7 @@ document.getElementById("copy-prompt").onclick = async (e) => {
 refreshWrongCount();
 
 /* ===== 關鍵字搜尋 ===== */
-const SUMMARY_SNIPPETS = [...document.querySelectorAll("#p-summary li, #p-summary tr, #p-summary .tip, #en-pron .tip, #en-verb tr, #en-verb .tip, #p-notes tr, #p-notes li, #p-notes .tip, #notes-prompt, #p-bonus tr, #p-bonus li, #career-summary li, #career-summary tr, #career-summary .tip, #gram-subj tr, #gram-subj li, #gram-subj .tip, #gram-ques tr, #gram-ques .tip, #gram-rule tr, #gram-rule li, #gram-rule .tip, #gram-test tr, #gram-test .tip, #en-mid > .card tr:not(.sx-row), #en-mid > .card .tip, #modal-sum tr, #modal-sum li, #modal-sum .tip, #chi-sum tr, #chi-sum li, #chi-sum .tip,#bmcb-summary li, #bmcb-summary tr, #bmcb-summary .tip, #mg-summary li, #mg-summary tr, #mg-summary .tip")]
+const SUMMARY_SNIPPETS = [...document.querySelectorAll("#p-summary li, #p-summary tr, #p-summary .tip, #en-pron .tip, #en-verb tr, #en-verb .tip, #p-notes tr, #p-notes li, #p-notes .tip, #notes-prompt, #p-bonus tr, #p-bonus li, #career-summary li, #career-summary tr, #career-summary .tip, #gram-subj tr, #gram-subj li, #gram-subj .tip, #gram-ques tr, #gram-ques .tip, #gram-rule tr, #gram-rule li, #gram-rule .tip, #gram-test tr, #gram-test .tip, #en-mid > .card tr:not(.sx-row), #en-mid > .card .tip, #modal-sum tr, #modal-sum li, #modal-sum .tip, #chi-sum tr, #chi-sum li, #chi-sum .tip, .fe-sum li, .fe-sum tr, .fe-sum .tip,#bmcb-summary li, #bmcb-summary tr, #bmcb-summary .tip, #mg-summary li, #mg-summary tr, #mg-summary .tip")]
   .filter(el => !el.querySelector("th"))
   .map(el => {
     const sec = el.closest("section");
@@ -3590,6 +3687,10 @@ const SUMMARY_SNIPPETS = [...document.querySelectorAll("#p-summary li, #p-summar
     const text = el.tagName === "TR" ? [...el.cells].map(c => c.textContent.trim()).join(" ｜ ") : el.textContent;
     return {text: text.replace(/\s+/g, " ").trim(), src: page + (h ? "｜" + h.textContent : "")};
   });
+FE.forEach(l => {
+  SUMMARY_SNIPPETS.push({text: l.reflShort, src: `國文｜${l.title} 讀後心得`});
+  l.qa.concat([l.exam]).forEach((it,i) => SUMMARY_SNIPPETS.push({text: `問：${it.q}　答：${it.a}　記憶技巧：${it.t}`, src: `國文｜${l.title} ${i < l.qa.length ? "模擬問答題" : "讀後心得考題"}`}));
+});
 const ALL_Q = [];
 Object.keys(BANK).forEach(k => BANK[k].items.forEach((it,i) => ALL_Q.push({...it, _k:k, _i:i, _src:BANK[k].short})));
 EN_QUIZ.forEach((it,i) => ALL_Q.push({...it, _k:"en", _i:i, _src:"英文考題"}));
