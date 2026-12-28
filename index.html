@@ -147,7 +147,27 @@ td.sx-cell{background:var(--bg);padding:10px}
 /* 國文圖解 */
 
 /* 商管圖解 */
-.fe-pw{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:10em}.fe-err{color:var(--bad);margin-top:8px}.eq3{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:stretch;margin:6px 0;text-align:center}
+.fe-pw{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:10em}.fe-err{color:var(--bad);margin-top:8px}/*AV*/.av-head{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:1.05rem}.av-head b{color:var(--brand)}
+.av-stage{margin:10px 0}.av-lane{display:grid;grid-template-columns:84px minmax(0,1fr) 72px;gap:8px;align-items:center;min-height:112px}
+.av-who{text-align:center;font-size:.8rem;line-height:1.35}.av-who span{display:block;font-size:1.9rem;line-height:1.3}
+.av-track{container-type:inline-size;border-block:2px dashed var(--line);padding:4px 0;overflow:hidden}
+.av-it{display:flex;margin:4px 0}.av-it.in{justify-content:flex-end}.av-it span{background:var(--tip-soft);border:1px solid var(--tip);border-radius:999px;padding:2px 9px;font-size:.85rem;white-space:nowrap;animation:avin 1.3s ease-in-out both}
+.av-it.out span{background:var(--brand-soft);border-color:var(--brand);animation-name:avout}
+@keyframes avin{0%{opacity:0;transform:translateX(calc(100% - 100cqi))}15%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes avout{0%{opacity:0;transform:translateX(calc(100cqi - 100%))}15%{opacity:1}100%{opacity:1;transform:none}}
+.av .eq3 .s{min-height:84px}.av-d{opacity:0;transform:scale(.6);transition:opacity .4s,transform .4s cubic-bezier(.3,1.6,.5,1)}.av-d.on{opacity:1;transform:none}
+.av-bars{display:grid;grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr);gap:8px;align-items:end;margin:12px auto 0;max-width:520px}
+.av-tube{height:140px;display:flex;flex-direction:column-reverse;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+.av-tube i{display:block;height:0;overflow:hidden;color:#fff;font-style:normal;font-size:.8rem;font-weight:700;text-align:center;transition:height .9s ease}
+.av-tube .c1{background:#364fc7}.av-tube .c2{background:#4c6ef5}.av-tube .c3{background:#c92a2a}.av-tube .c4{background:#1f7a45}
+.av-sum{text-align:center;font-size:.85rem}.av-sum b{display:block;font-variant-numeric:tabular-nums}
+.av-eq{text-align:center;font-size:1.8rem;font-weight:700;padding-bottom:62px;line-height:1.2}.av-eq small{display:block;font-size:.8rem}.av-eq.ok{color:var(--ok)}.av-eq.no{color:var(--bad)}
+.av-top{display:grid}.av-top>*{grid-area:1/1}.av-lane{transition:opacity .4s}.av-lane.off{opacity:0}.av-top .av-tip{display:grid;place-items:center;text-align:center;font-size:1.15rem;margin:0}.av-tip.tip{visibility:hidden;opacity:0;transition:opacity .4s}.av-tip.tip.on{visibility:visible;opacity:1}
+.av-cap{background:#10141d;color:#fff;border-radius:10px;padding:10px 14px;min-height:5.6em;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem}
+.av-seek{width:100%;margin:12px 0 6px;accent-color:var(--brand)}.av-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.av-ctl select{font:inherit;background:var(--card);color:var(--ink);border:0}
+@media (max-width:480px){.av-lane{grid-template-columns:62px minmax(0,1fr) 56px;gap:4px}.av-it span{font-size:.76rem;padding:2px 6px}.av-cap{min-height:6.4em;font-size:.98rem;line-height:1.55;padding:6px 10px}.av-tube{height:92px}.av-eq{padding-bottom:44px;font-size:1.5rem}.av-lane{min-height:100px}.av .eq3{font-size:.92rem;line-height:1.45}.av .eq3 .i{margin:2px 0}.av-stage{margin:6px 0}.av-lg{display:none}.av-seek{margin:8px 0 2px}.av.card{padding:12px}}
+@media (prefers-reduced-motion:reduce){.av-it span{animation:none}.av-d,.av-tube i,.av-tip.tip{transition:none}}/*AVEND*/
+.eq3{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:stretch;margin:6px 0;text-align:center}
 .eq3 .s{border:1.5px solid var(--line);border-radius:10px;padding:6px 4px;background:var(--bg);font-size:.92rem}.eq3 .h{font-weight:700;margin-bottom:4px}
 .eq3 .A{border-color:var(--brand)}.eq3 .A .h{color:var(--brand)}.eq3 .L{border-color:var(--bad)}.eq3 .L .h{color:var(--bad)}.eq3 .E{border-color:var(--ok)}.eq3 .E .h{color:var(--ok)}
 .eq3 .op{align-self:center;font-weight:700}.eq3 .i{margin:4px 0}.eq3 .i b{display:block;white-space:nowrap}.eq3 .up b{color:var(--ok)}.eq3 .dn b{color:var(--bad)}.eq3 .no{color:var(--muted)}
@@ -1701,11 +1721,13 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
   <p class="zh">依期中考考古題照片整理，主題是「用會計恆等式分析交易」。照片沒有附答案，答案由本站計算，每一筆都檢查過左右平衡。</p>
   <div class="sub" id="ac-sub">
     <button data-s="sum" class="active">學習重點</button>
+    <button data-s="video">🎬 動畫教學（有旁白）</button>
     <button data-s="past">考古題（逐筆解析）</button>
     <button data-s="quiz">考古題選擇題練習（22 題）</button>
     <button data-s="wrong" id="ac-wrong-btn">錯題本 (0)</button>
   </div>
   <div id="ac-sum" class="ac-part"><div class="tip"><b>一句話記全部：</b>公司擁有的東西，不是<b>借來的</b>，就是<b>老闆的</b>。所以「<b>資產 ＝ 負債 ＋ 權益</b>」，兩邊永遠一樣多。</div><div class="card"><h3>一、會計恆等式</h3><div class="ac-lab">白話解析</div><div>想像你買一間 1,000 萬的房子，向銀行借 700 萬，自己出 300 萬。房子是資產，銀行貸款是負債，自己出的是權益。每做一筆交易，等號兩邊都要保持平衡。</div><div class="ac-lab">圖解</div><div class="eq3"><div class="s A"><div class="h">資產 A</div>房子<br><b>1,000 萬</b></div><div class="op">＝</div><div class="s L"><div class="h">負債 L</div>房貸<br><b>700 萬</b></div><div class="op">＋</div><div class="s E"><div class="h">權益 E</div>自己的錢<br><b>300 萬</b></div></div><div class="tip"><b>記憶技巧：</b>「<b>我有的 ＝ 我欠的 ＋ 我自己的</b>」</div></div><div class="card"><h3>二、五大會計要素</h3><div class="ac-lab">白話解析</div><div>所有科目都能放進五個籃子。收入會讓權益變多，費用會讓權益變少，所以它們和權益放在同一邊。</div><div class="tablewrap"><table><tr><th>要素</th><th>白話</th><th>這次考題出現的科目</th></tr><tr><td>資產</td><td>公司擁有的東西、可以收的錢</td><td>現金、辦公設備、預付保險費、用品盤存、應收票據</td></tr><tr><td>負債</td><td>公司欠別人的錢或服務</td><td>應付帳款、應付票據、預收收入</td></tr><tr><td>權益</td><td>老闆投資的，加上賺到的</td><td>普通股股本</td></tr><tr><td>收入</td><td>做完事賺到的</td><td>服務收入</td></tr><tr><td>費用</td><td>為了賺錢而花掉的</td><td>水電費、清潔費、廣告費、薪資</td></tr></table></div><div class="ac-lab">圖解</div><div class="sx-card ac-dia" data-i="0"></div><div class="tip"><b>記憶技巧：</b>「<b>資、負、權、收、費</b>」</div></div><div class="card"><h3>三、借和貸</h3><div class="ac-lab">白話解析</div><div>「借」就是左邊，「貸」就是右邊，和借錢、還錢沒有關係。資產在等號左邊，增加記借方；負債和權益在右邊，增加記貸方。每一筆的借貸金額一定相等。</div><div class="ac-lab">圖解</div><div class="sx-card ac-dia" data-i="1"></div><div class="tip"><b>記憶技巧：</b>「<b>資產、費用增加記借；負債、權益、收入增加記貸</b>」</div></div><div class="card"><h3>四、最容易搞混的科目</h3><div class="ac-lab">白話解析</div><div>先問兩個問題：<b>錢付了還是收了？事情做完了沒？</b>「預」是錢先走，「應」是錢還沒走。</div><div class="ac-lab">圖解</div><div class="sx-card ac-dia" data-i="2"></div><div class="tip"><b>記憶技巧：</b>「<b>預＝錢先走，應＝錢還沒走；付出去的預付是資產，收進來的預收是負債</b>」</div></div><div class="card"><h3>五、收入什麼時候才算？</h3><div class="ac-lab">白話解析</div><div>重點是<b>服務做完了沒</b>，不是有沒有收到錢。做完就算收入，沒做完就算先收了錢，也只是負債。這叫做權責發生基礎。</div><div class="ac-lab">圖解</div><div class="sx-card ac-dia" data-i="3"></div><div class="tip"><b>記憶技巧：</b>「<b>看完成，不看現金</b>」</div></div><div class="card"><h3>六、買東西是資產還是費用？</h3><div class="ac-lab">白話解析</div><div>以後還能用的是資產，已經用掉的是費用。文具放在抽屜裡是資產；水電用掉就沒了，所以是費用。</div><div class="ac-lab">圖解</div><div class="sx-card ac-dia" data-i="4"></div><div class="tip"><b>記憶技巧：</b>「<b>還在是資產，用掉是費用</b>」</div></div><div class="card"><h3>七、解題四步驟</h3><div class="ac-lab">白話解析</div><div>每一筆都照同樣的順序想，就不容易漏掉。寫完一筆，馬上檢查左右是否相等。</div><div class="ac-lab">圖解</div><div class="sx-card ac-dia" data-i="5"></div><div class="tip"><b>記憶技巧：</b>「<b>先看現金，再找另一半，最後檢查平衡</b>」</div></div><div class="card"><h3>八、交易的五種變化</h3><div class="ac-lab">白話解析</div><div>交易不一定讓資產變多。資產也可以一個增加、一個減少，總額不變，例如用現金買文具。</div><div class="ac-lab">圖解</div><div class="sx-card ac-dia" data-i="6"></div><div class="tip"><b>記憶技巧：</b>「<b>同增、同減、自己換</b>」</div></div></div>
+  <div id="ac-video" class="ac-part" hidden></div>
   <div id="ac-past" class="ac-part" hidden>
     <div class="card"><h3>原題</h3><p>依會計恆等式分析新北（股）公司一月份的下列交易，並分別列示各科目餘額：</p><ul><li><b>1 月 2 日</b>：林女士與王先生二人共出資現金 $500,000 成立新北（股）公司，並取得公司股票。</li><li><b>1 月 3 日</b>：購買辦公設備，總價 $100,000，支付現金 $60,000，餘款暫欠。</li><li><b>1 月 5 日</b>：向產險公司購買一年期火災保險，並支付現金 $12,000，保單自當年度 1 月 2 日生效。</li><li><b>1 月 8 日</b>：現金購買文具 $8,000，預計可用至 2 月底。</li><li><b>1 月 9 日</b>：向銀行借款 $200,000，開立年息 9%、60 天到期的本票一張。</li><li><b>1 月 10 日</b>：已完成為宜蘭公司提供的服務，收到現金 $50,000。</li><li><b>1 月 15 日</b>：支付水電費 $20,000，大樓清潔費 $3,000。</li><li><b>1 月 20 日</b>：預收新竹公司一年期的服務費 $360,000，服務期間為 2025 年 2 月 1 日起至 2026 年 1 月 31 日止。</li><li><b>1 月 30 日</b>：完成對台中公司的服務，該案總金額為 $180,000。客戶付現 $30,000，餘款收到客戶開立的支票（年息 9%、90 天到期）。</li><li><b>1 月 30 日</b>：支付廣告費 $20,000、支付員工薪資共計 $50,000、償還 1 月 3 日購買辦公設備積欠的餘款。</li></ul></div>
     <h3 class="dia-h">逐筆解析（先自己想，再點開看答案）</h3>
@@ -3810,6 +3832,138 @@ FE.forEach(l => {
 });
 applyFeLock();
 
+/*AVJS*/const AV_SCENES = [{"kind":"intro","d":"開場","title":"會計恆等式","beats":[["這一題要分析新北公司一月份的 10 筆交易。只要會一個公式，就能全部解開。",0],["公式是：資產＝負債＋權益。",1],["想像你買一間 1,000 萬的房子。房子是你擁有的，叫做資產。",2],["向銀行借的 700 萬，是欠別人的，叫做負債。",3],["自己出的 300 萬，是自己的，叫做權益。左邊和右邊永遠一樣多。",4],["每一筆交易，都問自己：現金有沒有變？另一個科目是什麼？最後檢查左右有沒有平衡。我們開始吧。",5]],"b":[0,8.93,12.7,19.55,24.78,32.58],"dur":45.56},{"kind":"tx","d":"1 月 2 日","title":"股東出資 500,000 成立公司","other":["👩👨","林女士、王先生"],"items":[["in","💰 現金 500,000"],["out","📜 公司股票"]],"delta":[["A","現金",500000],["E","普通股股本",500000]],"tip":"老闆出錢 → 現金增加、股本增加","beats":[["1 月 2 日，林女士和王先生拿出現金 500,000 元，成立新北公司，並取得股票。",0],["公司收到錢，所以現金增加 500,000。",1],["這筆錢是股東投資的，不用還，所以權益裡的普通股股本也增加 500,000。",2],["左右都是 500,000，平衡了。記住：老闆出錢是股本，不是收入。",2,1]],"b":[0,8.89,13.2,20.9],"dur":29.13},{"kind":"tx","d":"1 月 3 日","title":"買設備 100,000，先付 60,000","other":["🏪","設備行"],"items":[["in","🖥️ 設備 100,000"],["out","💰 現金 60,000"],["out","🧾 欠款 40,000"]],"delta":[["A","辦公設備",100000],["A","現金",-60000],["L","應付帳款",40000]],"tip":"設備記全價，沒付的記應付","beats":[["1 月 3 日，公司買辦公設備，總價 100,000 元，先付現金 60,000，其餘先欠著。",0],["設備值多少就記多少，所以辦公設備增加 100,000，不是只記 60,000。",1],["付出去的錢，讓現金減少 60,000。",2],["還沒付的 40,000 是欠別人的，記在負債的應付帳款。這樣左右就平衡了。",3],["記住：設備記全價，沒付的記應付。",3,1]],"b":[0,8.42,15.35,19.24,27.21],"dur":31.89},{"kind":"tx","d":"1 月 5 日","title":"付 12,000 買一年期保險","other":["🛡️","保險公司"],"items":[["out","💰 現金 12,000"],["in","📄 一年保單"]],"delta":[["A","現金",-12000],["A","預付保險費",12000]],"tip":"先付錢、還沒用完 → 預付 → 資產","beats":[["1 月 5 日，公司付現金 12,000 元，買了一年期的火災保險。",0],["現金減少 12,000。",1],["一年的保障還沒用完，就像先買好的月票，所以是資產，叫做預付保險費。",2],["資產一個減少、一個增加，總額不變。記住：先付錢、還沒用完，就是預付。",2,1]],"b":[0,6.78,9.45,17.35],"dur":27.03},{"kind":"tx","d":"1 月 8 日","title":"付 8,000 買文具","other":["✏️","文具店"],"items":[["out","💰 現金 8,000"],["in","📎 文具"]],"delta":[["A","現金",-8000],["A","用品盤存",8000]],"tip":"文具還沒用 → 盤存 → 資產","beats":[["1 月 8 日，公司用現金 8,000 元買文具，預計可以用到 2 月底。",0],["現金減少 8,000。",1],["文具還放在抽屜裡沒有用完，所以也是資產，叫做用品盤存。",2],["記住：東西還在是資產，用掉了才是費用。",2,1]],"b":[0,6.84,9.16,16.0],"dur":21.4},{"kind":"tx","d":"1 月 9 日","title":"向銀行借款 200,000","other":["🏦","銀行"],"items":[["in","💰 現金 200,000"],["out","📝 本票"]],"delta":[["A","現金",200000],["L","應付票據",200000]],"tip":"開票借錢 → 應付票據；利息先不記","beats":[["1 月 9 日，公司向銀行借 200,000 元，並且開出一張 60 天到期的本票。",0],["借到錢，現金增加 200,000。",1],["本票代表答應到期要還錢，所以負債的應付票據，也增加 200,000。",2],["利息要經過時間才會產生，借錢當天先不用記。",2,1]],"b":[0,7.74,11.24,18.33],"dur":24.17},{"kind":"tx","d":"1 月 10 日","title":"完成服務，收到 50,000","other":["🏡","宜蘭公司"],"items":[["out","🛠️ 服務已完成"],["in","💰 現金 50,000"]],"delta":[["A","現金",50000],["E","收入",50000]],"tip":"看到「已完成」→ 收入","beats":[["1 月 10 日，公司已經完成宜蘭公司的服務，收到現金 50,000 元。",0],["現金增加 50,000。",1],["事情做完了，這就是真正賺到的錢，所以收入增加 50,000，權益也跟著變多。",2],["記住：題目看到「已完成」三個字，就是收入。",2,1]],"b":[0,6.8,9.05,17.06],"dur":22.4},{"kind":"tx","d":"1 月 15 日","title":"付水電費 20,000、清潔費 3,000","other":["💡🧹","水電、清潔"],"items":[["out","💰 水電費 20,000"],["out","💰 清潔費 3,000"]],"delta":[["A","現金",-23000],["E","費用",-23000]],"tip":"已經用掉 → 費用 → 權益變少","beats":[["1 月 15 日，公司支付水電費 20,000 元，還有大樓清潔費 3,000 元。",0],["兩筆加起來，現金減少 23,000。",1],["水電和清潔都已經用掉了，所以是費用。費用增加，會讓權益減少 23,000。",2],["左右一起減少，還是平衡。記住：用掉的就是費用。",2,1]],"b":[0,7.18,11.38,20.66],"dur":27.53},{"kind":"tx","d":"1 月 20 日","title":"預收一年服務費 360,000","other":["🏭","新竹公司"],"items":[["in","💰 現金 360,000"],["out","📅 服務 2 月才開始"]],"delta":[["A","現金",360000],["L","預收收入",360000]],"tip":"先收錢、還沒做事 → 預收 → 負債","beats":[["1 月 20 日，公司先收到新竹公司一年的服務費 360,000 元，但是服務 2 月才開始。",0],["現金增加 360,000。",1],["注意，這是最容易錯的一筆。事情還沒做，等於欠客戶一年的服務，所以是負債，叫做預收收入。",2],["記住：預收收入雖然有「收入」兩個字，其實是負債。",2,1]],"b":[0,9.02,11.73,22.75],"dur":28.73},{"kind":"tx","d":"1 月 30 日","title":"完成服務 180,000，先收 30,000","other":["🏬","台中公司"],"items":[["out","🛠️ 服務已完成"],["in","💰 現金 30,000"],["in","📝 票據 150,000"]],"delta":[["A","現金",30000],["A","應收票據",150000],["E","收入",180000]],"tip":"做完就記全額；沒收到的記應收","beats":[["1 月 30 日，公司完成台中公司的服務，總金額 180,000 元。客戶先付現金 30,000，其餘開票據。",0],["現金增加 30,000。",1],["還沒收到的 150,000，客戶開了票據給我們，所以記成應收票據，也是資產。",2],["服務全部做完了，所以收入要記全部的 180,000，不是只記 30,000。",3],["記住：看完成，不看現金。",3,1]],"b":[0,10.99,13.25,21.19,27.87],"dur":31.88},{"kind":"tx","d":"1 月 30 日","title":"付廣告費、薪資，並還清設備欠款","other":["📢👷🏪","廣告、員工、設備行"],"items":[["out","💰 廣告費 20,000"],["out","💰 薪資 50,000"],["out","💰 還欠款 40,000"]],"delta":[["A","現金",-110000],["E","費用",-70000],["L","應付帳款",-40000]],"tip":"廣告、薪水是費用；還債只減負債","beats":[["同樣是 1 月 30 日，公司付了三筆錢：廣告費 20,000、薪資 50,000，還有 1 月 3 日買設備欠的 40,000。",0],["三筆加起來，現金減少 110,000。",1],["廣告費和薪資是費用，合計 70,000，讓權益減少。",2],["償還的 40,000 不是費用，只是把負債裡的應付帳款付清。",3],["左邊減少 110,000，右邊也減少 110,000，平衡了。記住：還債不是費用。",3,1]],"b":[0,10.36,14.27,19.82,25.45],"dur":34.2},{"kind":"outro","d":"總整理","title":"最後答案與檢查","beats":[["10 筆交易都做完了，我們把餘額加起來。",0],["資產有現金 927,000、設備 100,000、預付保險費 12,000、用品盤存 8,000、應收票據 150,000，合計 1,197,000。",1],["負債有應付票據 200,000，預收收入 360,000，合計 560,000。應付帳款已經付清了。",2],["權益是股本 500,000，加上收入 230,000，減掉費用 93,000，合計 637,000。",3],["最後檢查：560,000＋637,000＝1,197,000，左右相等，答對了！",4],["最後記住三個陷阱：預收是負債、完成就記全額、還債不是費用。接下來，用選擇題練習看看吧！",5]],"b":[0,4.74,17.55,27.13,36.11,44.65],"dur":56.39}];
+/* ===== 會計動畫教學（旁白為預錄音檔，字幕與動畫依旁白時間切換） ===== */
+(() => {
+  const root = document.getElementById("ac-video"), S = AV_SCENES, last = S.length - 1;
+  const $ = s => root.querySelector(s), fmt = v => (v < 0 ? "－" : "") + Math.abs(v).toLocaleString("en-US");
+  const mmss = t => `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}`;
+  const NAME = {A:"資產", L:"負債", E:"權益"};
+  let off = 0; S.forEach(s => { s.off = off; off += s.dur; });
+  const total = off;
+  root.innerHTML = `<h3 class="dia-h">考古題動畫教學（約 ${Math.round(total/60)} 分鐘，有旁白與字幕）</h3>
+    <div class="card av">
+      <div class="av-head"><b data-d></b><span data-title></span></div>
+      <div class="av-stage" data-stage></div>
+      <div class="av-cap" data-cap></div>
+      <input type="range" class="av-seek" data-seek min="0" max="${total.toFixed(1)}" step="0.1" value="0" aria-label="播放進度">
+      <div class="av-ctl">
+        <button class="btn" data-prev aria-label="上一段">⏮<span class="av-lg"> 上一段</span></button>
+        <button class="btn primary" data-play>▶ 播放</button>
+        <button class="btn" data-next aria-label="下一段"><span class="av-lg">下一段 </span>⏭</button>
+        <label class="btn">速度 <select data-rate><option value="0.8">0.8 倍</option><option value="1" selected>1 倍</option><option value="1.25">1.25 倍</option><option value="1.5">1.5 倍</option></select></label>
+        <button class="btn" data-mute aria-pressed="false">🔊 旁白開</button>
+        <span class="zh" data-time></span>
+      </div>
+      <div class="zh" data-msg role="status"></div>
+      <div class="ac-lab">選擇段落</div>
+      <div class="sub av-list">${S.map((s,i) => `<button data-go="${i}">${i && i < last ? i + ". " : ""}${esc(s.d)}</button>`).join("")}</div>
+    </div>`;
+  const stage = $("[data-stage]"), au = new Audio();
+  au.preload = "auto";
+  let si = 0, bi = -1, t = 0, playing = false, silent = false, prev = 0, dragging = false, want = 0;
+
+  const bars = `<div class="av-bars"><div class="av-col"><div class="av-tube"><i class="c1" data-s="cash"></i><i class="c2" data-s="other"></i></div><div class="av-sum">資產<b data-v="A"></b></div></div>
+    <div class="av-eq" data-eq></div>
+    <div class="av-col"><div class="av-tube"><i class="c3" data-s="L"></i><i class="c4" data-s="E"></i></div><div class="av-sum">負債＋權益<b data-v="R"></b></div></div></div>`;
+  function setBars(v, max, names, unit){
+    const put = (k, val) => { const el = stage.querySelector(`[data-s="${k}"]`), p = Math.max(0, val) / max * 100; el.style.height = p + "%"; el.textContent = p > 11 ? names[k] : ""; };
+    put("cash", v.cash); put("other", v.other); put("L", v.L); put("E", v.E);
+    const a = v.cash + v.other, r = v.L + v.E;
+    stage.querySelector('[data-v="A"]').textContent = fmt(a) + unit; stage.querySelector('[data-v="R"]').textContent = fmt(r) + unit;
+    const eq = stage.querySelector("[data-eq]"), ok = a === r;
+    eq.innerHTML = ok ? (a ? "＝<small>平衡 ✓</small>" : "＝") : "≠<small>還沒平衡</small>"; eq.className = "av-eq " + (ok ? "ok" : "no");
+  }
+  function balance(upto, shown){
+    const v = {cash:0, other:0, L:0, E:0};
+    S.forEach((s,i) => { if(s.kind === "tx" && i <= upto) s.delta.slice(0, i < upto ? undefined : shown).forEach(([k,a,x]) => { v[k === "A" ? (a === "現金" ? "cash" : "other") : k] += x; }); });
+    return v;
+  }
+  const eqBox = (k, inner) => `<div class="s ${k}"><div class="h">${NAME[k]}</div>${inner}</div>`;
+  const eqRow = f => `<div class="eq3">${eqBox("A", f("A"))}<div class="op">＝</div>${eqBox("L", f("L"))}<div class="op">＋</div>${eqBox("E", f("E"))}</div>`;
+  const N1 = {cash:"現金", other:"其他資產", L:"負債", E:"權益"};
+
+  function build(){
+    const s = S[si];
+    $("[data-d]").textContent = si && si < last ? `第 ${si} 筆｜${s.d}` : s.d; $("[data-title]").textContent = s.title;
+    if(s.kind === "tx"){
+      stage.innerHTML = `<div class="av-top"><div class="av-lane"><div class="av-who"><span>${s.other[0]}</span>${esc(s.other[1])}</div>
+        <div class="av-track">${s.items.map(([d,x],i) => `<div class="av-it ${d}"><span style="animation-delay:${0.6 + i*0.9}s">${d === "out" ? "← " : ""}${esc(x)}${d === "in" ? " →" : ""}</span></div>`).join("")}</div>
+        <div class="av-who"><span>🏢</span>新北公司</div></div><div class="av-tip tip"><div><b>記憶技巧</b><br>${esc(s.tip)}</div></div></div>
+        ${eqRow(k => s.delta.map(([kk,a,x],i) => kk === k ? `<div class="i av-d ${x > 0 ? "up" : "dn"}" data-n="${i}">${a === "費用" ? "費用增加" : esc(a)}<b>${x > 0 ? "＋" : "－"}${fmt(Math.abs(x))}</b></div>` : "").join(""))}
+        ${bars}`;
+    } else if(s.kind === "intro"){
+      stage.innerHTML = `<div class="av-big">${eqRow(k => `<div class="i av-d" data-n="${{A:1,L:2,E:3}[k]}">${{A:"🏠 房子",L:"🏦 房貸",E:"🙋 自己的錢"}[k]}<b>${{A:"1,000 萬",L:"700 萬",E:"300 萬"}[k]}</b></div>`)}</div>
+        ${bars}<div class="av-tip tip"><b>每一筆都問自己：</b>① 現金有沒有變？ ② 另一個科目是什麼？ ③ 左右平衡嗎？</div>`;
+    } else {
+      const l = (k, rows) => `<div class="av-d" data-n="${{A:0,L:1,E:2}[k]}">${rows.map(([a,b]) => `<div class="i">${a}<b>${b}</b></div>`).join("")}</div>`;
+      stage.innerHTML = `${eqRow(k => l(k, {A:[["現金","927,000"],["辦公設備","100,000"],["預付保險費","12,000"],["用品盤存","8,000"],["應收票據","150,000"]],L:[["應付票據","200,000"],["預收收入","360,000"],["應付帳款","0"]],E:[["普通股股本","500,000"],["收入","＋230,000"],["費用","－93,000"]]}[k]))}
+        ${bars}<div class="av-tip tip"><b>三個陷阱：</b>① 預收是負債 ② 完成就記全額 ③ 還債不是費用</div>`;
+    }
+    root.querySelectorAll("[data-go]").forEach((b,i) => b.classList.toggle("active", i === si));
+    if(si) setBars(balance(si - 1), 1400000, N1, ""); else setBars({cash:0,other:0,L:0,E:0}, 1100, N1, "");
+    bi = -1;
+  }
+  function beat(){
+    const s = S[si]; let n = 0; s.b.forEach((x,i) => { if(t >= x - 0.05) n = i; });
+    if(n === bi) return; bi = n;
+    const [cap, shown, tip] = s.beats[n];
+    $("[data-cap]").textContent = cap;
+    stage.querySelectorAll(".av-d").forEach(d => d.classList.toggle("on", +d.dataset.n < shown));
+    const end = si === 0 || si === last;
+    stage.querySelector(".av-tip").classList.toggle("on", end ? shown >= 5 : !!tip);
+    const lane = stage.querySelector(".av-lane"); if(lane) lane.classList.toggle("off", !!tip);
+    if(s.kind === "tx") setBars(balance(si, shown), 1400000, N1, "");
+    else if(!si) setBars({cash: shown > 1 ? 1000 : 0, other:0, L: shown > 2 ? 700 : 0, E: shown > 3 ? 300 : 0}, 1100, {cash:"房子",other:"",L:"房貸",E:"自己的錢"}, " 萬");
+  }
+  function draw(){
+    beat();
+    const g = S[si].off + Math.min(t, S[si].dur);
+    if(!dragging) $("[data-seek]").value = g;
+    $("[data-time]").textContent = `${mmss(g)}／${mmss(total)}`;
+  }
+  function ui(){ $("[data-play]").textContent = playing ? "⏸ 暫停" : (si === last && t >= S[last].dur - 0.2 ? "↻ 重播" : "▶ 播放"); }
+  function goSilent(){ if(silent) return; silent = true; $("[data-msg]").textContent = "旁白載入失敗，改用字幕播放。"; }
+  function load(i, at = 0){
+    si = Math.max(0, Math.min(last, i)); t = want = at;
+    if(!silent){ au.src = `audio/ac-${String(si).padStart(2,"0")}.mp3`; au.playbackRate = au.defaultPlaybackRate = +$("[data-rate]").value; }
+    build(); draw(); if(playing) start(); else ui();
+  }
+  function start(){
+    playing = true; prev = performance.now(); ui();
+    if(!silent){ const p = au.play(); if(p) p.catch(e => { if(e.name === "NotAllowedError"){ stop(); $("[data-msg]").textContent = "請再按一次播放。"; } else if(e.name !== "AbortError") goSilent(); }); }
+    cancelAnimationFrame(start.id); start.id = requestAnimationFrame(tick);
+  }
+  function stop(){ playing = false; au.pause(); ui(); }
+  function done(){ if(si < last) load(si + 1); else { t = S[last].dur; stop(); draw(); } }
+  function tick(now){
+    if(!playing) return;
+    if(!root.offsetParent){ stop(); return; }
+    if(silent){ t += (now - prev) / 1000 * +$("[data-rate]").value; if(t >= S[si].dur){ done(); return; } }
+    else if(au.readyState && !want) t = au.currentTime;
+    prev = now; draw(); start.id = requestAnimationFrame(tick);
+  }
+  au.addEventListener("loadedmetadata", () => { if(want){ au.currentTime = want; want = 0; } });
+  au.addEventListener("ended", () => { if(playing) done(); });
+  au.addEventListener("error", goSilent);
+  $("[data-play]").onclick = () => { $("[data-msg]").textContent = silent ? $("[data-msg]").textContent : ""; if(playing) stop(); else if(si === last && t >= S[last].dur - 0.2){ playing = true; load(0); } else start(); };
+  $("[data-prev]").onclick = () => load(t > 3 ? si : si - 1);
+  $("[data-next]").onclick = () => load(si + 1);
+  root.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { playing = true; load(+b.dataset.go); });
+  $("[data-rate]").onchange = e => { au.playbackRate = au.defaultPlaybackRate = +e.target.value; };
+  $("[data-mute]").onclick = e => { au.muted = !au.muted; e.target.textContent = au.muted ? "🔇 旁白關" : "🔊 旁白開"; e.target.setAttribute("aria-pressed", au.muted); };
+  const seek = $("[data-seek]");
+  seek.oninput = () => { dragging = true; $("[data-time]").textContent = `${mmss(+seek.value)}／${mmss(total)}`; };
+  seek.onchange = () => { dragging = false; const g = Math.min(+seek.value, total - 0.3); let i = last; while(i && S[i].off > g) i--;
+    const at = g - S[i].off; if(i === si && !silent && au.readyState){ t = au.currentTime = at; bi = -1; draw(); ui(); } else load(i, at); };
+  window.addEventListener("hashchange", () => { if(!root.offsetParent) stop(); });
+  /* 第一次打開分頁才載入音檔 */
+  build(); draw(); ui();
+  const first = () => { if(!au.src) load(0); };
+  document.querySelector('#ac-sub [data-s="video"]').addEventListener("click", first);
+  root._av = {get s(){ return {si, bi, t, playing, silent, ready:au.readyState, dur:au.duration, cur:au.currentTime}; }, load, stop};
+})();
+/*AVJSEND*/
 /* ===== 會計 ===== */
 document.querySelectorAll(".ac-dia").forEach(el => { el.innerHTML = abDiaHtml(AC_DIAS[+el.dataset.i]); });
 renderQuiz(document.getElementById("ac-quiz"), "ac", AC_QUIZ, {heading:`考古題選擇題練習（${AC_QUIZ.length} 題，依原題改編）`});
