@@ -147,7 +147,13 @@ td.sx-cell{background:var(--bg);padding:10px}
 /* 國文圖解 */
 
 /* 商管圖解 */
-.fe-pw{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:10em}.fe-err{color:var(--bad);margin-top:8px}.fe-q .tag{display:inline-block;font-size:.75rem;background:var(--brand-soft);color:var(--brand);border-radius:5px;padding:1px 7px;margin-left:6px;font-weight:600}.fe-q{font-weight:700;margin-bottom:10px}.fe-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.fe-ans{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}.fe-key{font-size:1.05em;margin:6px 0}
+.fe-pw{font:inherit;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:10em}.fe-err{color:var(--bad);margin-top:8px}.eq3{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:stretch;margin:6px 0;text-align:center}
+.eq3 .s{border:1.5px solid var(--line);border-radius:10px;padding:6px 4px;background:var(--bg);font-size:.92rem}.eq3 .h{font-weight:700;margin-bottom:4px}
+.eq3 .A{border-color:var(--brand)}.eq3 .A .h{color:var(--brand)}.eq3 .L{border-color:var(--bad)}.eq3 .L .h{color:var(--bad)}.eq3 .E{border-color:var(--ok)}.eq3 .E .h{color:var(--ok)}
+.eq3 .op{align-self:center;font-weight:700}.eq3 .i{margin:4px 0}.eq3 .i b{display:block;white-space:nowrap}.eq3 .up b{color:var(--ok)}.eq3 .dn b{color:var(--bad)}.eq3 .no{color:var(--muted)}
+.ac-lab{font-weight:700;margin:12px 0 4px;color:var(--brand)}.ac-tx summary{cursor:pointer}.ac-je{max-width:460px}
+td.r{text-align:right;white-space:nowrap}td.c{text-align:center}.ac-big{font-size:.82rem}.ac-big th,.ac-big td{padding:6px 5px}.ac-big th{white-space:nowrap;text-align:center}.ac-big .sum td{font-weight:700;background:var(--brand-soft)}
+.fe-q .tag{display:inline-block;font-size:.75rem;background:var(--brand-soft);color:var(--brand);border-radius:5px;padding:1px 7px;margin-left:6px;font-weight:600}.fe-q{font-weight:700;margin-bottom:10px}.fe-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.fe-ans{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}.fe-key{font-size:1.05em;margin:6px 0}
 .dia-h{margin:22px 0 10px;padding-left:10px;border-left:4px solid var(--brand)}
 .bcg{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;font-size:.9rem;text-align:center;align-items:stretch}
 .bcg .ax{color:var(--muted);font-size:.8rem;display:flex;align-items:center;justify-content:center}
@@ -1689,6 +1695,84 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
   <div id="mg-review" class="mg-part" hidden></div>
 </section>
 
+<!-- ========== 會計 ========== -->
+<section class="page" id="p-ac">
+  <h2>會計：期中考</h2>
+  <p class="zh">依期中考考古題照片整理，主題是「用會計恆等式分析交易」。照片沒有附答案，答案由本站計算，每一筆都檢查過左右平衡。</p>
+  <div class="sub" id="ac-sub">
+    <button data-s="sum" class="active">學習重點</button>
+    <button data-s="past">考古題（逐筆解析）</button>
+    <button data-s="quiz">考古題選擇題練習（22 題）</button>
+    <button data-s="wrong" id="ac-wrong-btn">錯題本 (0)</button>
+  </div>
+  <div id="ac-sum" class="ac-part"><div class="tip"><b>一句話記全部：</b>公司擁有的東西，不是<b>借來的</b>，就是<b>老闆的</b>。所以「<b>資產 ＝ 負債 ＋ 權益</b>」，兩邊永遠一樣多。</div><div class="card"><h3>一、會計恆等式</h3><div class="ac-lab">白話解析</div><div>想像你買一間 1,000 萬的房子，向銀行借 700 萬，自己出 300 萬。房子是資產，銀行貸款是負債，自己出的是權益。每做一筆交易，等號兩邊都要保持平衡。</div><div class="ac-lab">圖解</div><div class="eq3"><div class="s A"><div class="h">資產 A</div>房子<br><b>1,000 萬</b></div><div class="op">＝</div><div class="s L"><div class="h">負債 L</div>房貸<br><b>700 萬</b></div><div class="op">＋</div><div class="s E"><div class="h">權益 E</div>自己的錢<br><b>300 萬</b></div></div><div class="tip"><b>記憶技巧：</b>「<b>我有的 ＝ 我欠的 ＋ 我自己的</b>」</div></div><div class="card"><h3>二、五大會計要素</h3><div class="ac-lab">白話解析</div><div>所有科目都能放進五個籃子。收入會讓權益變多，費用會讓權益變少，所以它們和權益放在同一邊。</div><div class="tablewrap"><table><tr><th>要素</th><th>白話</th><th>這次考題出現的科目</th></tr><tr><td>資產</td><td>公司擁有的東西、可以收的錢</td><td>現金、辦公設備、預付保險費、用品盤存、應收票據</td></tr><tr><td>負債</td><td>公司欠別人的錢或服務</td><td>應付帳款、應付票據、預收收入</td></tr><tr><td>權益</td><td>老闆投資的，加上賺到的</td><td>普通股股本</td></tr><tr><td>收入</td><td>做完事賺到的</td><td>服務收入</td></tr><tr><td>費用</td><td>為了賺錢而花掉的</td><td>水電費、清潔費、廣告費、薪資</td></tr></table></div><div class="ac-lab">圖解</div><div class="sx-card ac-dia" data-i="0"></div><div class="tip"><b>記憶技巧：</b>「<b>資、負、權、收、費</b>」</div></div><div class="card"><h3>三、借和貸</h3><div class="ac-lab">白話解析</div><div>「借」就是左邊，「貸」就是右邊，和借錢、還錢沒有關係。資產在等號左邊，增加記借方；負債和權益在右邊，增加記貸方。每一筆的借貸金額一定相等。</div><div class="ac-lab">圖解</div><div class="sx-card ac-dia" data-i="1"></div><div class="tip"><b>記憶技巧：</b>「<b>資產、費用增加記借；負債、權益、收入增加記貸</b>」</div></div><div class="card"><h3>四、最容易搞混的科目</h3><div class="ac-lab">白話解析</div><div>先問兩個問題：<b>錢付了還是收了？事情做完了沒？</b>「預」是錢先走，「應」是錢還沒走。</div><div class="ac-lab">圖解</div><div class="sx-card ac-dia" data-i="2"></div><div class="tip"><b>記憶技巧：</b>「<b>預＝錢先走，應＝錢還沒走；付出去的預付是資產，收進來的預收是負債</b>」</div></div><div class="card"><h3>五、收入什麼時候才算？</h3><div class="ac-lab">白話解析</div><div>重點是<b>服務做完了沒</b>，不是有沒有收到錢。做完就算收入，沒做完就算先收了錢，也只是負債。這叫做權責發生基礎。</div><div class="ac-lab">圖解</div><div class="sx-card ac-dia" data-i="3"></div><div class="tip"><b>記憶技巧：</b>「<b>看完成，不看現金</b>」</div></div><div class="card"><h3>六、買東西是資產還是費用？</h3><div class="ac-lab">白話解析</div><div>以後還能用的是資產，已經用掉的是費用。文具放在抽屜裡是資產；水電用掉就沒了，所以是費用。</div><div class="ac-lab">圖解</div><div class="sx-card ac-dia" data-i="4"></div><div class="tip"><b>記憶技巧：</b>「<b>還在是資產，用掉是費用</b>」</div></div><div class="card"><h3>七、解題四步驟</h3><div class="ac-lab">白話解析</div><div>每一筆都照同樣的順序想，就不容易漏掉。寫完一筆，馬上檢查左右是否相等。</div><div class="ac-lab">圖解</div><div class="sx-card ac-dia" data-i="5"></div><div class="tip"><b>記憶技巧：</b>「<b>先看現金，再找另一半，最後檢查平衡</b>」</div></div><div class="card"><h3>八、交易的五種變化</h3><div class="ac-lab">白話解析</div><div>交易不一定讓資產變多。資產也可以一個增加、一個減少，總額不變，例如用現金買文具。</div><div class="ac-lab">圖解</div><div class="sx-card ac-dia" data-i="6"></div><div class="tip"><b>記憶技巧：</b>「<b>同增、同減、自己換</b>」</div></div></div>
+  <div id="ac-past" class="ac-part" hidden>
+    <div class="card"><h3>原題</h3><p>依會計恆等式分析新北（股）公司一月份的下列交易，並分別列示各科目餘額：</p><ul><li><b>1 月 2 日</b>：林女士與王先生二人共出資現金 $500,000 成立新北（股）公司，並取得公司股票。</li><li><b>1 月 3 日</b>：購買辦公設備，總價 $100,000，支付現金 $60,000，餘款暫欠。</li><li><b>1 月 5 日</b>：向產險公司購買一年期火災保險，並支付現金 $12,000，保單自當年度 1 月 2 日生效。</li><li><b>1 月 8 日</b>：現金購買文具 $8,000，預計可用至 2 月底。</li><li><b>1 月 9 日</b>：向銀行借款 $200,000，開立年息 9%、60 天到期的本票一張。</li><li><b>1 月 10 日</b>：已完成為宜蘭公司提供的服務，收到現金 $50,000。</li><li><b>1 月 15 日</b>：支付水電費 $20,000，大樓清潔費 $3,000。</li><li><b>1 月 20 日</b>：預收新竹公司一年期的服務費 $360,000，服務期間為 2025 年 2 月 1 日起至 2026 年 1 月 31 日止。</li><li><b>1 月 30 日</b>：完成對台中公司的服務，該案總金額為 $180,000。客戶付現 $30,000，餘款收到客戶開立的支票（年息 9%、90 天到期）。</li><li><b>1 月 30 日</b>：支付廣告費 $20,000、支付員工薪資共計 $50,000、償還 1 月 3 日購買辦公設備積欠的餘款。</li></ul></div>
+    <h3 class="dia-h">逐筆解析（先自己想，再點開看答案）</h3>
+    <button class="btn" id="ac-toggle">全部展開</button>
+    <details class="card ac-tx"><summary><b>1. 1 月 2 日</b>　林女士與王先生二人共出資現金 $500,000 成立新北（股）公司，並取得公司股票。</summary>
+      <div class="ac-lab">圖解：恆等式怎麼變</div><div class="eq3"><div class="s A"><div class="h">資產</div><div class="i up">現金<b>＋500,000</b></div></div><div class="op">＝</div><div class="s L"><div class="h">負債</div><div class="i no">不變</div></div><div class="op">＋</div><div class="s E"><div class="h">權益</div><div class="i up">普通股股本<b>＋500,000</b></div></div></div>
+      <div class="ac-lab">白話解析</div><div>兩位老闆拿 50 萬出來開公司。公司的現金變多，同時記下「這筆錢是老闆投資的」，也就是股本。</div>
+      <div class="tip"><b>記憶技巧：</b>老闆出錢 → 現金增加、股本增加</div>
+      <div class="ac-lab">分錄（借貸寫法）</div><div class="tablewrap"><table class="ac-je"><tr><th>借／貸</th><th>科目</th><th>金額</th></tr><tr><td>借</td><td>現金</td><td class="r">500,000</td></tr><tr><td>貸</td><td>　　普通股股本</td><td class="r">500,000</td></tr></table></div>
+      <div class="zh">做完這筆之後：現金餘額 500,000；資產合計 500,000 ＝ 負債 0 ＋ 權益 500,000</div></details><details class="card ac-tx"><summary><b>2. 1 月 3 日</b>　購買辦公設備，總價 $100,000，支付現金 $60,000，餘款暫欠。</summary>
+      <div class="ac-lab">圖解：恆等式怎麼變</div><div class="eq3"><div class="s A"><div class="h">資產</div><div class="i dn">現金<b>－60,000</b></div><div class="i up">辦公設備<b>＋100,000</b></div></div><div class="op">＝</div><div class="s L"><div class="h">負債</div><div class="i up">應付帳款<b>＋40,000</b></div></div><div class="op">＋</div><div class="s E"><div class="h">權益</div><div class="i no">不變</div></div></div>
+      <div class="ac-lab">白話解析</div><div>設備值多少就記多少，所以記 10 萬，不是只記付掉的 6 萬。還沒付的 4 萬，就是欠別人的錢。</div>
+      <div class="tip"><b>記憶技巧：</b>設備記全價，沒付的記應付</div>
+      <div class="ac-lab">分錄（借貸寫法）</div><div class="tablewrap"><table class="ac-je"><tr><th>借／貸</th><th>科目</th><th>金額</th></tr><tr><td>借</td><td>辦公設備</td><td class="r">100,000</td></tr><tr><td>貸</td><td>　　現金</td><td class="r">60,000</td></tr><tr><td>貸</td><td>　　應付帳款</td><td class="r">40,000</td></tr></table></div>
+      <div class="zh">做完這筆之後：現金餘額 440,000；資產合計 540,000 ＝ 負債 40,000 ＋ 權益 500,000</div></details><details class="card ac-tx"><summary><b>3. 1 月 5 日</b>　向產險公司購買一年期火災保險，並支付現金 $12,000，保單自當年度 1 月 2 日生效。</summary>
+      <div class="ac-lab">圖解：恆等式怎麼變</div><div class="eq3"><div class="s A"><div class="h">資產</div><div class="i dn">現金<b>－12,000</b></div><div class="i up">預付保險費<b>＋12,000</b></div></div><div class="op">＝</div><div class="s L"><div class="h">負債</div><div class="i no">不變</div></div><div class="op">＋</div><div class="s E"><div class="h">權益</div><div class="i no">不變</div></div></div>
+      <div class="ac-lab">白話解析</div><div>錢先付了，但保障還有一整年可以用，像先買好的月票。還沒用掉的部分是資產，叫「預付保險費」。</div>
+      <div class="tip"><b>記憶技巧：</b>先付錢、還沒用完 → 預付 → 資產</div>
+      <div class="ac-lab">分錄（借貸寫法）</div><div class="tablewrap"><table class="ac-je"><tr><th>借／貸</th><th>科目</th><th>金額</th></tr><tr><td>借</td><td>預付保險費</td><td class="r">12,000</td></tr><tr><td>貸</td><td>　　現金</td><td class="r">12,000</td></tr></table></div>
+      <div class="zh">做完這筆之後：現金餘額 428,000；資產合計 540,000 ＝ 負債 40,000 ＋ 權益 500,000</div></details><details class="card ac-tx"><summary><b>4. 1 月 8 日</b>　現金購買文具 $8,000，預計可用至 2 月底。</summary>
+      <div class="ac-lab">圖解：恆等式怎麼變</div><div class="eq3"><div class="s A"><div class="h">資產</div><div class="i dn">現金<b>－8,000</b></div><div class="i up">用品盤存<b>＋8,000</b></div></div><div class="op">＝</div><div class="s L"><div class="h">負債</div><div class="i no">不變</div></div><div class="op">＋</div><div class="s E"><div class="h">權益</div><div class="i no">不變</div></div></div>
+      <div class="ac-lab">白話解析</div><div>文具買回來還放在抽屜裡，沒用完之前都還有價值，所以先當成資產，叫「用品盤存」。</div>
+      <div class="tip"><b>記憶技巧：</b>文具還沒用 → 盤存 → 資產</div>
+      <div class="ac-lab">分錄（借貸寫法）</div><div class="tablewrap"><table class="ac-je"><tr><th>借／貸</th><th>科目</th><th>金額</th></tr><tr><td>借</td><td>用品盤存</td><td class="r">8,000</td></tr><tr><td>貸</td><td>　　現金</td><td class="r">8,000</td></tr></table></div>
+      <div class="zh">做完這筆之後：現金餘額 420,000；資產合計 540,000 ＝ 負債 40,000 ＋ 權益 500,000</div></details><details class="card ac-tx"><summary><b>5. 1 月 9 日</b>　向銀行借款 $200,000，開立年息 9%、60 天到期的本票一張。</summary>
+      <div class="ac-lab">圖解：恆等式怎麼變</div><div class="eq3"><div class="s A"><div class="h">資產</div><div class="i up">現金<b>＋200,000</b></div></div><div class="op">＝</div><div class="s L"><div class="h">負債</div><div class="i up">應付票據<b>＋200,000</b></div></div><div class="op">＋</div><div class="s E"><div class="h">權益</div><div class="i no">不變</div></div></div>
+      <div class="ac-lab">白話解析</div><div>借到錢，現金增加；同時開了一張票，承諾到期還錢，所以負債也增加。利息是以後才發生的，借錢當天不用記。</div>
+      <div class="tip"><b>記憶技巧：</b>開票借錢 → 應付票據；利息先不記</div>
+      <div class="ac-lab">分錄（借貸寫法）</div><div class="tablewrap"><table class="ac-je"><tr><th>借／貸</th><th>科目</th><th>金額</th></tr><tr><td>借</td><td>現金</td><td class="r">200,000</td></tr><tr><td>貸</td><td>　　應付票據</td><td class="r">200,000</td></tr></table></div>
+      <div class="zh">做完這筆之後：現金餘額 620,000；資產合計 740,000 ＝ 負債 240,000 ＋ 權益 500,000</div></details><details class="card ac-tx"><summary><b>6. 1 月 10 日</b>　已完成為宜蘭公司提供的服務，收到現金 $50,000。</summary>
+      <div class="ac-lab">圖解：恆等式怎麼變</div><div class="eq3"><div class="s A"><div class="h">資產</div><div class="i up">現金<b>＋50,000</b></div></div><div class="op">＝</div><div class="s L"><div class="h">負債</div><div class="i no">不變</div></div><div class="op">＋</div><div class="s E"><div class="h">權益</div><div class="i up">收入<b>＋50,000</b></div></div></div>
+      <div class="ac-lab">白話解析</div><div>事情做完了，錢也收到了，這筆就是公司真正賺到的收入。</div>
+      <div class="tip"><b>記憶技巧：</b>看到「已完成」→ 收入</div>
+      <div class="ac-lab">分錄（借貸寫法）</div><div class="tablewrap"><table class="ac-je"><tr><th>借／貸</th><th>科目</th><th>金額</th></tr><tr><td>借</td><td>現金</td><td class="r">50,000</td></tr><tr><td>貸</td><td>　　收入</td><td class="r">50,000</td></tr></table></div>
+      <div class="zh">做完這筆之後：現金餘額 670,000；資產合計 790,000 ＝ 負債 240,000 ＋ 權益 550,000</div></details><details class="card ac-tx"><summary><b>7. 1 月 15 日</b>　支付水電費 $20,000，大樓清潔費 $3,000。</summary>
+      <div class="ac-lab">圖解：恆等式怎麼變</div><div class="eq3"><div class="s A"><div class="h">資產</div><div class="i dn">現金<b>－23,000</b></div></div><div class="op">＝</div><div class="s L"><div class="h">負債</div><div class="i no">不變</div></div><div class="op">＋</div><div class="s E"><div class="h">權益</div><div class="i dn">費用（減少權益）<b>－23,000</b></div></div></div>
+      <div class="ac-lab">白話解析</div><div>水電和清潔都已經用掉了，屬於花掉的成本。現金減少 23,000，費用讓權益也減少 23,000。</div>
+      <div class="tip"><b>記憶技巧：</b>已經用掉 → 費用 → 權益變少</div>
+      <div class="ac-lab">分錄（借貸寫法）</div><div class="tablewrap"><table class="ac-je"><tr><th>借／貸</th><th>科目</th><th>金額</th></tr><tr><td>借</td><td>水電費</td><td class="r">20,000</td></tr><tr><td>借</td><td>清潔費</td><td class="r">3,000</td></tr><tr><td>貸</td><td>　　現金</td><td class="r">23,000</td></tr></table></div>
+      <div class="zh">做完這筆之後：現金餘額 647,000；資產合計 767,000 ＝ 負債 240,000 ＋ 權益 527,000</div></details><details class="card ac-tx"><summary><b>8. 1 月 20 日</b>　預收新竹公司一年期的服務費 $360,000，服務期間為 2025 年 2 月 1 日起至 2026 年 1 月 31 日止。</summary>
+      <div class="ac-lab">圖解：恆等式怎麼變</div><div class="eq3"><div class="s A"><div class="h">資產</div><div class="i up">現金<b>＋360,000</b></div></div><div class="op">＝</div><div class="s L"><div class="h">負債</div><div class="i up">預收收入<b>＋360,000</b></div></div><div class="op">＋</div><div class="s E"><div class="h">權益</div><div class="i no">不變</div></div></div>
+      <div class="ac-lab">白話解析</div><div>錢先收了，但服務 2 月才開始，等於欠客戶一年的服務。還沒做事，不能算收入，要記成負債。</div>
+      <div class="tip"><b>記憶技巧：</b>先收錢、還沒做事 → 預收 → 負債</div>
+      <div class="ac-lab">分錄（借貸寫法）</div><div class="tablewrap"><table class="ac-je"><tr><th>借／貸</th><th>科目</th><th>金額</th></tr><tr><td>借</td><td>現金</td><td class="r">360,000</td></tr><tr><td>貸</td><td>　　預收收入</td><td class="r">360,000</td></tr></table></div>
+      <div class="zh">做完這筆之後：現金餘額 1,007,000；資產合計 1,127,000 ＝ 負債 600,000 ＋ 權益 527,000</div></details><details class="card ac-tx"><summary><b>9. 1 月 30 日</b>　完成對台中公司的服務，該案總金額為 $180,000。客戶付現 $30,000，餘款收到客戶開立的支票（年息 9%、90 天到期）。</summary>
+      <div class="ac-lab">圖解：恆等式怎麼變</div><div class="eq3"><div class="s A"><div class="h">資產</div><div class="i up">現金<b>＋30,000</b></div><div class="i up">應收票據<b>＋150,000</b></div></div><div class="op">＝</div><div class="s L"><div class="h">負債</div><div class="i no">不變</div></div><div class="op">＋</div><div class="s E"><div class="h">權益</div><div class="i up">收入<b>＋180,000</b></div></div></div>
+      <div class="ac-lab">白話解析</div><div>服務已經全部做完，所以 18 萬全部是收入，和收到多少現金無關。還沒拿到的 15 萬，客戶開了票，就記成應收票據。</div>
+      <div class="tip"><b>記憶技巧：</b>做完就記全額；沒收到的記應收</div>
+      <div class="ac-lab">分錄（借貸寫法）</div><div class="tablewrap"><table class="ac-je"><tr><th>借／貸</th><th>科目</th><th>金額</th></tr><tr><td>借</td><td>現金</td><td class="r">30,000</td></tr><tr><td>借</td><td>應收票據</td><td class="r">150,000</td></tr><tr><td>貸</td><td>　　收入</td><td class="r">180,000</td></tr></table></div>
+      <div class="zh">做完這筆之後：現金餘額 1,037,000；資產合計 1,307,000 ＝ 負債 600,000 ＋ 權益 707,000</div></details><details class="card ac-tx"><summary><b>10. 1 月 30 日</b>　支付廣告費 $20,000、支付員工薪資共計 $50,000、償還 1 月 3 日購買辦公設備積欠的餘款。</summary>
+      <div class="ac-lab">圖解：恆等式怎麼變</div><div class="eq3"><div class="s A"><div class="h">資產</div><div class="i dn">現金<b>－110,000</b></div></div><div class="op">＝</div><div class="s L"><div class="h">負債</div><div class="i dn">應付帳款<b>－40,000</b></div></div><div class="op">＋</div><div class="s E"><div class="h">權益</div><div class="i dn">費用（減少權益）<b>－70,000</b></div></div></div>
+      <div class="ac-lab">白話解析</div><div>這天付了三筆錢。廣告費和薪資是費用；還設備的 4 萬是還債，不是費用，因為設備在 1/3 已經記過了。</div>
+      <div class="tip"><b>記憶技巧：</b>廣告、薪水是費用；還債只減負債</div>
+      <div class="ac-lab">分錄（借貸寫法）</div><div class="tablewrap"><table class="ac-je"><tr><th>借／貸</th><th>科目</th><th>金額</th></tr><tr><td>借</td><td>廣告費</td><td class="r">20,000</td></tr><tr><td>借</td><td>薪資費用</td><td class="r">50,000</td></tr><tr><td>借</td><td>應付帳款</td><td class="r">40,000</td></tr><tr><td>貸</td><td>　　現金</td><td class="r">110,000</td></tr></table></div>
+      <div class="zh">做完這筆之後：現金餘額 927,000；資產合計 1,197,000 ＝ 負債 560,000 ＋ 權益 637,000</div></details>
+    <h3 class="dia-h">完整答案表</h3>
+    <div class="card"><div class="tablewrap"><table class="ac-big"><tr><th rowspan="2">日期</th><th colspan="5">資產</th><th colspan="3">負債</th><th colspan="3">權益</th></tr><tr><th>現金</th><th>辦公設備</th><th>預付保險費</th><th>用品盤存</th><th>應收票據</th><th>應付帳款</th><th>應付票據</th><th>預收收入</th><th>普通股股本</th><th>收入</th><th>費用</th></tr><tr><td>1/2</td><td class="r">＋500,000</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r">＋500,000</td><td class="r"></td><td class="r"></td></tr><tr><td>1/3</td><td class="r">－60,000</td><td class="r">＋100,000</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r">＋40,000</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td></tr><tr><td>1/5</td><td class="r">－12,000</td><td class="r"></td><td class="r">＋12,000</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td></tr><tr><td>1/8</td><td class="r">－8,000</td><td class="r"></td><td class="r"></td><td class="r">＋8,000</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td></tr><tr><td>1/9</td><td class="r">＋200,000</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r">＋200,000</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td></tr><tr><td>1/10</td><td class="r">＋50,000</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r">＋50,000</td><td class="r"></td></tr><tr><td>1/15</td><td class="r">－23,000</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r">－23,000</td></tr><tr><td>1/20</td><td class="r">＋360,000</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r">＋360,000</td><td class="r"></td><td class="r"></td><td class="r"></td></tr><tr><td>1/30</td><td class="r">＋30,000</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r">＋150,000</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r">＋180,000</td><td class="r"></td></tr><tr><td>1/30</td><td class="r">－110,000</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r">－40,000</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r">－70,000</td></tr><tr class="sum"><td>餘額</td><td class="r">927,000</td><td class="r">100,000</td><td class="r">12,000</td><td class="r">8,000</td><td class="r">150,000</td><td class="r">0</td><td class="r">200,000</td><td class="r">360,000</td><td class="r">500,000</td><td class="r">230,000</td><td class="r">－93,000</td></tr><tr class="sum"><td>合計</td><td colspan="5" class="c">資產 1,197,000</td><td colspan="3" class="c">負債 560,000</td><td colspan="3" class="c">權益 637,000</td></tr></table></div><p class="zh">手機可以左右滑動表格。費用會減少權益，所以用「－」表示。</p></div>
+    <div class="card"><h3>圖解：最後餘額</h3><div class="eq3"><div class="s A"><div class="h">資產</div><div class="i up">現金<b>927,000</b></div><div class="i up">辦公設備<b>100,000</b></div><div class="i up">預付保險費<b>12,000</b></div><div class="i up">用品盤存<b>8,000</b></div><div class="i up">應收票據<b>150,000</b></div></div><div class="op">＝</div><div class="s L"><div class="h">負債</div><div class="i up">應付票據<b>200,000</b></div><div class="i up">預收收入<b>360,000</b></div></div><div class="op">＋</div><div class="s E"><div class="h">權益</div><div class="i up">普通股股本<b>500,000</b></div><div class="i up">收入<b>230,000</b></div><div class="i dn">費用（減少權益）<b>－93,000</b></div></div></div>
+      <p><b>檢查：</b>1,197,000 ＝ 560,000 ＋ 637,000，左右相等。</p>
+      <div class="ac-lab">白話解析</div><div>公司總共有 119 萬 7 千元的東西，其中 56 萬是欠銀行和客戶的，63 萬 7 千是老闆的。</div>
+      <div class="tip"><b>記憶技巧：</b>最後一定要檢查「<b>左邊 ＝ 右邊</b>」。不相等時，先找有沒有漏掉的現金，或把預收收入算成收入。</div>
+      <div class="tip"><b>提醒：</b>題目只要求分析列出的交易，所以沒有計算利息、保險費攤銷和用掉的文具。這些是月底「調整」的內容，如果老師要求調整，答案會不同。</div></div>
+  </div>
+  <div id="ac-quiz" class="ac-part" hidden></div>
+  <div id="ac-wrong" class="ac-part" hidden></div>
+</section>
+
 <!-- ========== 加分題 ========== -->
 <section class="page" id="p-bonus">
   <h2>加分題：公司行號常見部門英文縮寫</h2>
@@ -2715,6 +2799,32 @@ const FE = [{"id":"fe1","title":"〈散步去吃豬眼睛〉","reflShort":"這�
 /* 課堂重點題（照片）：接在問答題後面編號，共用錯題本 */
 const FE_KEYQ = {"fe1":[{"q":"為什麼「豬眼睛」會成為作者最美好的童年記憶？","a":"因為那是作者和哥哥辛苦工作一個月，一點一點存錢換來的。豬眼睛雖然便宜，裡面卻有努力、期待和兄弟的感情。所以作者記得的不只是味道，而是和哥哥在一起的幸福時光。","dia":{"kind":"flow","title":"為什麼最美好？","steps":["辛苦工作、慢慢存錢","終於吃到豬眼睛","哥哥陪在身邊","成為最美好的童年記憶"],"note":"美好的不是食物，是一起吃的人"},"t":"三個詞：「努力、期待、哥哥」"},{"q":"貧窮的童年，為什麼作者卻說它「色澤豐富」？","a":"作者小時候雖然沒有錢，卻擁有很多珍貴的東西。他在溪流、山林和稻田裡長大，晚上看月亮、聽蛙鳴，還和哥哥一起靠勞動賺錢。這些經驗讓童年充滿色彩，所以物質貧窮，心裡卻很豐富。","dia":{"kind":"vs","title":"貧窮卻豐富","left":"物質：貧窮","right":"心靈：豐富","rows":[["沒有錢","溪流、山林、稻田"],["吃不起夜宵","月亮、星星、蛙鳴"],["看電影是奢侈","勞動的成就、哥哥的愛"]],"note":"「色澤豐富」是指人生經驗有光彩"},"t":"三個詞：「大自然、勞動、兄弟情」"},{"q":"一篇寫「吃東西」的散文，為什麼最後寫成了「生命的力量」？","a":"因為吃豬眼睛讓作者想起童年、哥哥和一起吃苦的日子。他發現，以前那麼辛苦都走過來了，還留下溫暖的回憶。這些回憶給他勇氣面對現在，讓他覺得人生還是美好的，所以食物最後變成生命的力量。","dia":{"kind":"flow","title":"從食物到力量","steps":["吃豬眼睛","想起童年和哥哥","重新看見愛與努力","得到面對現在的力量"],"note":"小事 → 回憶 → 感悟"},"t":"口訣：「食物 → 回憶 → 力量」"},{"q":"改寫「豬眼睛」：選一種「現代版豬眼睛」（珍珠奶茶、雞排、火鍋、手機、演唱會、電玩、旅行、和家人的晚餐或其他），寫 100 字。要求：不能只寫「我很喜歡」、必須交代「如何得到」、必須有一個重要的人、最後要回到現在。","a":"國中時，我每天省下十元早餐錢，存了一星期，才買到一杯珍珠奶茶。我和姊姊坐在公園，一人一口輪流喝，她總把最後幾顆珍珠留給我。現在我隨時買得起，卻很少和她一起喝了。每次咬到珍珠，我就想起姊姊，於是傳訊息約她見面。","alt":"媽媽生病那年，我第一次學煮飯。我照著食譜買菜、洗菜，忙了兩小時，才煮好三道菜。青菜太鹹，媽媽卻全部吃光，還說這是最好吃的一餐。現在我下班再累，也會回家煮飯，因為我知道，有人一起吃飯就是幸福。","dia":{"kind":"flow","title":"100 字四步驟","steps":["如何得到：每天省錢，存了一星期","重要的人：和姊姊輪流喝","小動作：她把珍珠留給我","回到現在：想起姊姊，約她見面"],"note":"四個要求都要寫到；人物和事情請換成自己的"},"t":"口訣：「怎麼來、跟誰吃、什麼情、現在呢」"}],"fe2":[{"q":"現代人經常透過社群媒體分享生活，你認為朋友是否有權利知道彼此生活中的所有事情？友情是否也需要保留一些個人空間？請說明你的理由。","a":"我認為朋友沒有權利知道所有事情，友情也需要個人空間。第一，每個人都有隱私，有些事還沒準備好，不想說出來。第二，互相尊重，相處才不會有壓力。真正的好朋友，不會一直追問，而是讓對方知道：「你想說的時候，我會聽。」","dia":{"kind":"check","title":"好朋友的界線","ok":["✓ 尊重隱私","✓ 不追問，願意傾聽","✓ 發文、標記前先問過對方"],"ng":["✗ 要求知道所有事情","✗ 沒回訊息就生氣","✗ 把朋友的秘密告訴別人"],"note":"立場 → 理由一 → 理由二 → 結論"},"t":"口訣：「有隱私、要尊重、願意聽」"},{"q":"你認為友情需要經營，還是只要彼此有緣就能維持？在社群媒體時代，維繫友情是否變得更容易，還是反而更需要花心思？請說明你的理由。","a":"我認為友情需要經營。緣分讓我們認識，但要用心才能長久。社群媒體讓聯絡變得容易，可是按讚不等於真正的關心，所以反而更需要花心思。例如主動問候、約出來見面，或在朋友難過時陪伴他。友情像種花，要常常澆水才會開花。","dia":{"kind":"flow","title":"友情像種花","steps":["緣分：種下種子","社群媒體：方便聯絡，但只按讚不夠","用心：問候、見面、陪伴","友情長久開花"],"note":"緣分是開始，經營才會長久"},"t":"口訣：「緣分認識，用心長久；按讚不夠，陪伴才有」"}]};
 FE.forEach(l => { l.key = FE_KEYQ[l.id] || []; l.all = l.qa.concat(l.key); });
+const AC_DIAS = [{"kind":"flow","title":"賺錢怎麼影響權益","steps":["收入增加 → 權益變多","費用增加 → 權益變少","收入 － 費用 ＝ 淨利","淨利加進老闆的權益"],"note":""},{"kind":"vs","title":"增加時記哪一邊？","left":"借方（左）","right":"貸方（右）","rows":[["資產 增加","負債 增加"],["費用 增加","權益 增加"],["—","收入 增加"]],"note":"減少時就記在相反的那一邊"},{"kind":"map","title":"看關鍵字選科目","rows":[["先付錢，還沒用完","預付保險費（資產）"],["先收錢，還沒做事","預收收入（負債）"],["做完了，還沒收錢","應收（資產）"],["買了，還沒付錢","應付（負債）"],["有開票據","應收票據、應付票據"]],"note":""},{"kind":"vs","title":"做完了 vs 還沒做","left":"已完成 → 收入","right":"還沒做 → 預收收入","rows":[["1/10 宜蘭公司 50,000","1/20 新竹公司 360,000"],["1/30 台中公司 180,000","服務從 2 月才開始"]],"note":"題目出現「完成」兩個字，就記收入"},{"kind":"vs","title":"資產 vs 費用","left":"還能用 → 資產","right":"用掉了 → 費用","rows":[["辦公設備 100,000","水電費 20,000"],["一年期保險 12,000","清潔費 3,000"],["文具 8,000","廣告費、薪資 70,000"]],"note":""},{"kind":"flow","title":"分析一筆交易","steps":["① 現金有沒有變？加或減多少","② 另外是哪個科目？","③ 屬於資產、負債還是權益？","④ 檢查：資產 ＝ 負債 ＋ 權益"],"note":""},{"kind":"map","title":"變化 → 例子","rows":[["資產一增一減","1/5 買保險、1/8 買文具"],["資產、負債同時增加","1/9 借款、1/20 預收服務費"],["資產、負債同時減少","1/30 償還設備欠款"],["資產、權益同時增加","1/2 投資、1/10 服務收入"],["資產、權益同時減少","1/15 付水電費"]],"note":"一定是兩邊同增、同減，或同一邊一增一減"}];
+const AC_QUIZ = [
+{"q":"下列哪一個是正確的會計恆等式？","o":["資產 ＝ 負債 ＋ 權益","資產 ＝ 負債 － 權益","負債 ＝ 資產 ＋ 權益","權益 ＝ 資產 ＋ 負債"],"a":[0],"e":"公司擁有的東西，不是向別人借錢買的，就是老闆自己出的，所以資產等於負債加權益。","t":"我有的 ＝ 我欠的 ＋ 我自己的","sp":{"kind":"flow","title":"恆等式","steps":["資產：公司擁有的","負債：欠別人的","權益：老闆的","資產 ＝ 負債 ＋ 權益"],"note":""}},
+{"q":"1 月 2 日，股東出資現金 $500,000 成立公司並取得股票。對恆等式有什麼影響？","o":["資產增加、權益增加","資產增加、負債增加","資產增加、收入增加","只有資產增加"],"a":[0],"e":"公司收到現金，資產增加；這筆錢是股東投資的，記在普通股股本，權益增加。投資不是賺來的，所以不是收入。","t":"老闆出錢是股本，不是收入","sp":{"kind":"map","title":"1/2 的影響","rows":[["現金","＋500,000（資產）"],["普通股股本","＋500,000（權益）"]],"note":"股東不用公司還錢，所以不是負債"}},
+{"q":"1 月 3 日，購買辦公設備總價 $100,000，付現 $60,000，餘款暫欠。辦公設備應記多少？","o":["$100,000","$60,000","$40,000","$160,000"],"a":[0],"e":"設備用全部的價格入帳，不管錢付清了沒。已付的從現金扣，沒付的記成負債。","t":"設備記全價","sp":{"kind":"flow","title":"設備總價怎麼拆","steps":["設備 ＋100,000","付現：現金 －60,000","欠款：應付帳款 ＋40,000"],"note":"60,000 ＋ 40,000 ＝ 100,000"}},
+{"q":"承上題，暫欠的 $40,000 依題目的欄位應記入哪個科目？","o":["應付帳款","應付票據","預收收入","費用"],"a":[0],"e":"東西買了但還沒付錢，就是欠別人的錢。這裡沒有開票據，題目也只列了應付帳款和應付票據，所以記應付帳款。","t":"沒開票 → 帳款；有開票 → 票據","sp":{"kind":"vs","title":"應付帳款 vs 應付票據","left":"應付帳款","right":"應付票據","rows":[["口頭或帳單上欠款","有開立票據"],["1/3 設備欠款","1/9 銀行借款"]],"note":""}},
+{"q":"1 月 5 日，付現 $12,000 購買一年期火災保險，應記入哪個科目？","o":["預付保險費（資產）","保險費（費用）","應付帳款（負債）","預收收入（負債）"],"a":[0],"e":"錢已經付了，但一年的保障還沒用掉，所以是資產。過了一段時間，用掉的部分才會變成費用。","t":"像先買好的月票，還沒用完就是資產","sp":{"kind":"flow","title":"保險費的一生","steps":["付錢：預付保險費（資產）","時間經過，保障用掉","用掉的部分：保險費（費用）"],"note":""}},
+{"q":"1 月 8 日，付現 $8,000 購買文具，預計可用至 2 月底。購買時應如何記錄？","o":["用品盤存增加、現金減少","費用增加、現金增加","用品盤存增加、應付帳款增加","辦公設備增加、現金減少"],"a":[0],"e":"文具買回來還沒用，先當資產，記用品盤存；用現金付款，所以現金減少。設備是能用很多年的東西，文具不算設備。","t":"文具沒用完 → 用品盤存","sp":{"kind":"map","title":"1/8 的影響","rows":[["用品盤存","＋8,000"],["現金","－8,000"],["資產總額","不變"]],"note":""}},
+{"q":"1 月 9 日，向銀行借款 $200,000，並開立年息 9%、60 天到期的本票。借款當天應如何記錄？","o":["現金增加、應付票據增加","現金增加、收入增加","現金增加、應收票據增加","現金增加、應付帳款與利息費用增加"],"a":[0],"e":"借到錢，現金增加；開出本票要還錢，所以是應付票據。利息要經過時間才會產生，借款當天不記。","t":"借錢不是賺錢；利息先不記","sp":{"kind":"map","title":"1/9 的影響","rows":[["現金","＋200,000（資產）"],["應付票據","＋200,000（負債）"],["利息","當天不記"]],"note":""}},
+{"q":"1 月 10 日，已完成為宜蘭公司提供的服務，收到現金 $50,000。貸方應記什麼？","o":["收入","預收收入","應收票據","普通股股本"],"a":[0],"e":"服務已經做完，錢也收到，就是真正賺到的收入。如果還沒做事就先收錢，才記預收收入。","t":"已完成 → 收入","sp":{"kind":"flow","title":"判斷收入","steps":["服務做完了嗎？","已完成 ✓","記收入 50,000"],"note":""}},
+{"q":"1 月 15 日，支付水電費 $20,000 和清潔費 $3,000。對恆等式有什麼影響？","o":["資產減少、權益減少","資產減少、負債減少","資產減少、負債增加","資產總額不變"],"a":[0],"e":"付出現金，資產減少 23,000；水電和清潔是費用，費用增加會讓權益減少 23,000。","t":"費用增加 ＝ 權益變少","sp":{"kind":"map","title":"1/15 的影響","rows":[["現金","－23,000（資產）"],["費用增加 23,000","權益 －23,000"],["負債","不變"]],"note":""}},
+{"q":"1 月 20 日，預收新竹公司一年期服務費 $360,000，服務從 2 月 1 日開始。這筆 $360,000 屬於？","o":["負債","收入","費用","普通股股本"],"a":[0],"e":"錢先收了，但服務還沒開始，等於欠客戶一年的服務，所以是負債，科目是預收收入。名字雖然有「收入」，卻不是收入。","t":"預收收入是假收入，真負債","sp":{"kind":"vs","title":"收入 vs 預收收入","left":"收入","right":"預收收入","rows":[["服務已完成","服務還沒做"],["權益增加","負債增加"]],"note":""}},
+{"q":"1 月 30 日，完成對台中公司的服務，總金額 $180,000，收到現金 $30,000，其餘收到票據。這筆交易應記多少收入？","o":["$180,000","$30,000","$150,000","$0"],"a":[0],"e":"服務已經全部做完，收入就要記全部的 180,000，和收到多少現金沒有關係。","t":"看完成，不看現金","sp":{"kind":"flow","title":"收入拆成兩部分","steps":["收入 180,000","現金 ＋30,000","應收票據 ＋150,000"],"note":"30,000 ＋ 150,000 ＝ 180,000"}},
+{"q":"承上題，客戶開立票據支付的餘款，應記入哪個科目、多少金額？","o":["應收票據 $150,000","應付票據 $150,000","應收票據 $180,000","預收收入 $150,000"],"a":[0],"e":"180,000 減掉現金 30,000，還有 150,000 沒收到。是別人開票給我們、我們以後可以收錢，所以是應收票據。","t":"別人開給我 → 應收；我開給別人 → 應付","sp":{"kind":"vs","title":"應收 vs 應付票據","left":"應收票據","right":"應付票據","rows":[["客戶開給我","我開給銀行"],["資產","負債"],["1/30 台中公司","1/9 銀行借款"]],"note":""}},
+{"q":"1 月 30 日，支付廣告費 $20,000、薪資 $50,000，並償還 1 月 3 日購買設備的餘款。當天現金共減少多少？","o":["$110,000","$70,000","$90,000","$130,000"],"a":[0],"e":"設備餘款是 100,000 減 60,000，等於 40,000。所以付出的現金是 20,000 ＋ 50,000 ＋ 40,000 ＝ 110,000。","t":"餘款要回頭找 1/3","sp":{"kind":"flow","title":"現金付了三筆","steps":["廣告費 20,000","薪資 50,000","設備欠款 40,000","合計 110,000"],"note":""}},
+{"q":"償還 1 月 3 日購買辦公設備積欠的 $40,000，對恆等式有什麼影響？","o":["資產減少、負債減少","資產減少、權益減少","資產增加、負債減少","辦公設備增加、現金減少"],"a":[0],"e":"還債時現金減少，欠的錢也減少，兩邊同時少 40,000。設備在 1/3 已經記過全價，不能再記一次，也不是費用。","t":"還債不是費用","sp":{"kind":"map","title":"還款的影響","rows":[["現金","－40,000（資產）"],["應付帳款","－40,000（負債）"],["費用","不變"]],"note":""}},
+{"q":"下列哪一筆交易「不會」改變資產總額？","o":["1 月 5 日付現購買一年期保險","1 月 9 日向銀行借款","1 月 10 日提供服務收現","1 月 15 日支付水電費"],"a":[0],"e":"買保險是用現金換成預付保險費，資產裡一個減少、一個增加，總額不變。借款和服務收現會讓資產增加，付水電費會讓資產減少。","t":"資產自己換，總額不變","sp":{"kind":"map","title":"交易 → 資產總額","rows":[["1/5 買保險","不變 ✓"],["1/9 借款","增加 200,000"],["1/10 服務收現","增加 50,000"],["1/15 水電、清潔","減少 23,000"]],"note":""}},
+{"q":"新北公司 1 月底的現金餘額是多少？","o":["$927,000","$1,037,000","$967,000","$997,000"],"a":[0],"e":"現金增加共 1,140,000（500,000 ＋ 200,000 ＋ 50,000 ＋ 360,000 ＋ 30,000），減少共 213,000（60,000 ＋ 12,000 ＋ 8,000 ＋ 23,000 ＋ 110,000），餘額是 927,000。","t":"全部收進來 － 全部付出去","sp":{"kind":"flow","title":"現金餘額","steps":["收進 1,140,000","付出 213,000","1,140,000 － 213,000","餘額 927,000"],"note":"最常漏掉最後一筆還款 40,000"}},
+{"q":"新北公司 1 月底的資產總額是多少？","o":["$1,197,000","$927,000","$1,157,000","$1,237,000"],"a":[0],"e":"現金 927,000 ＋ 辦公設備 100,000 ＋ 預付保險費 12,000 ＋ 用品盤存 8,000 ＋ 應收票據 150,000 ＝ 1,197,000。","t":"五個資產加起來","sp":{"kind":"map","title":"資產合計","rows":[["現金","927,000"],["辦公設備","100,000"],["預付保險費","12,000"],["用品盤存","8,000"],["應收票據","150,000"],["合計","1,197,000 ✓"]],"note":""}},
+{"q":"新北公司 1 月底的負債總額是多少？","o":["$560,000","$600,000","$200,000","$360,000"],"a":[0],"e":"應付帳款已經還清，餘額是 0；應付票據 200,000 ＋ 預收收入 360,000 ＝ 560,000。","t":"應付帳款已還清；別漏掉預收收入","sp":{"kind":"map","title":"負債合計","rows":[["應付帳款","40,000 － 40,000 ＝ 0"],["應付票據","200,000"],["預收收入","360,000"],["合計","560,000 ✓"]],"note":""}},
+{"q":"新北公司 1 月份的收入合計是多少？","o":["$230,000","$590,000","$80,000","$410,000"],"a":[0],"e":"已完成的服務有宜蘭公司 50,000 和台中公司 180,000，合計 230,000。預收新竹公司的 360,000 還沒做，不能算。","t":"只加「已完成」的","sp":{"kind":"check","title":"哪些算一月收入？","ok":["✓ 宜蘭公司 50,000","✓ 台中公司 180,000"],"ng":["✗ 新竹公司 360,000（還沒做）","✗ 銀行借款 200,000（要還）"],"note":"50,000 ＋ 180,000 ＝ 230,000"}},
+{"q":"依題目所列的交易，1 月份的費用合計是多少？","o":["$93,000","$133,000","$113,000","$73,000"],"a":[0],"e":"水電費 20,000 ＋ 清潔費 3,000 ＋ 廣告費 20,000 ＋ 薪資 50,000 ＝ 93,000。保險、文具還是資產，還債也不是費用。","t":"水、清、廣、薪","sp":{"kind":"check","title":"哪些是費用？","ok":["✓ 水電費 20,000","✓ 清潔費 3,000","✓ 廣告費 20,000","✓ 薪資 50,000"],"ng":["✗ 保險 12,000（預付）","✗ 文具 8,000（盤存）","✗ 還設備欠款 40,000"],"note":"合計 93,000"}},
+{"q":"新北公司 1 月底的權益總額是多少？","o":["$637,000","$500,000","$730,000","$137,000"],"a":[0],"e":"普通股股本 500,000 ＋ 收入 230,000 － 費用 93,000 ＝ 637,000。也可以用資產 1,197,000 減負債 560,000 來檢查，答案一樣。","t":"股本 ＋ 收入 － 費用","sp":{"kind":"flow","title":"權益合計","steps":["股本 500,000","＋ 收入 230,000","－ 費用 93,000","＝ 637,000"],"note":"檢查：1,197,000 － 560,000 ＝ 637,000"}},
+{"q":"依題目所列的交易（不考慮期末調整），新北公司 1 月份的淨利是多少？","o":["$137,000","$230,000","$497,000","$637,000"],"a":[0],"e":"淨利 ＝ 收入 230,000 － 費用 93,000 ＝ 137,000。股東投資和借款都不是收入，不能算進去。","t":"淨利 ＝ 收入 － 費用","sp":{"kind":"flow","title":"算淨利","steps":["收入 230,000","－ 費用 93,000","淨利 137,000"],"note":""}}
+];
+AC_QUIZ.forEach(it => { it.dia = abDiaHtml(it.sp); it._e = "白話解析"; });
 const BONUS_QUIZ = [
  {q:"HR 的完整英文名稱是？",o:["Human Resources","Human Relations","Hiring Room","Help Request"],a:[0],e:"HR = Human Resources Department 人力資源部，負責招募、薪酬、訓練。",t:"H 人（Human）+ R 資源（Resources）。"},
  {q:"R&D 指的是哪個部門？",o:["研發部","人資部","法務部","物流部"],a:[0],e:"R&D = Research and Development 研究與開發。",t:"Research 研究 & Development 開發。"},
@@ -3280,7 +3390,7 @@ function renderQuiz(container, key, items, opts = {}){
         <div class="verdict" data-verdict></div>
         <div><b>正確答案：</b>${perm.map((oi,k)=>it.a.includes(oi)?L[k]:null).filter(Boolean).join("、")}${showOrig ? `（原題 ${it.a.map(i => L[i]).join("、")}）` : ""}</div>
         ${it.dia ? `<div class="sx-card" style="margin:8px 0"><div style="font-weight:700;margin-bottom:6px">圖式解析</div>${it.dia}</div>` : ""}
-        <div><b>${it.dia ? "說明" : "解析"}：</b>${f(it.e)}</div>
+        <div><b>${it._e || (it.dia ? "說明" : "解析")}：</b>${f(it.e)}</div>
         ${showOrig ? `<div class="zh">※ 選項已隨機排列；解析中的 A～D 指原題順序，可對照選項右側的「原」標示。</div>` : ""}
         <div class="tip"><b>${it._tip || opts.tipLabel || "記憶技巧"}：</b>${f(it.t)}</div>
       </div>`;
@@ -3349,13 +3459,13 @@ const SETS = {
   chi:{items:CHI_QUIZ, label:"國文", tip:"解題技巧", zh:"白話翻譯"},
   notes:{items:NOTES_QUIZ, label:"單字自我測驗"},
   careerPast:{items:CAREER_PAST, label:"生涯考古題"}, careerExtra:{items:CAREER_EXTRA, label:"生涯延伸題"},
-  bmcb:{items:BMCB, label:"商管認證"}, mg:{items:MG, label:"管理學50題"}, bonus:{items:BONUS_QUIZ, label:"加分題"}, ab:{items:AB, label:"電腦認證", tip:"解題技巧"}
+  bmcb:{items:BMCB, label:"商管認證"}, mg:{items:MG, label:"管理學50題"}, ac:{items:AC_QUIZ, label:"會計期中考"}, bonus:{items:BONUS_QUIZ, label:"加分題"}, ab:{items:AB, label:"電腦認證", tip:"解題技巧"}
 };
 Object.values(SETS).forEach(st => st.items.forEach(it => { if(st.tip) it._tip = st.tip; if(st.zh) it._zh = st.zh; }));
 const SECTION_SETS = {
   ccs:["c1","c2","c3","c4"],
   en:["en","gram","testA","testB","mid2","mid3","mid4","mid5","mid6","modal","modalRw"],
-  notes:["notes"], career:["careerPast","careerExtra"], bmcb:["bmcb"], mg:["mg"], chi:["chi"], bonus:["bonus"]
+  notes:["notes"], career:["careerPast","careerExtra"], bmcb:["bmcb"], mg:["mg"], ac:["ac"], chi:["chi"], bonus:["bonus"]
 };
 function sectionWrongItems(sec){
   const w = store.wrong || {}; const out = [];
@@ -3373,20 +3483,20 @@ function wrongItems(){ return sectionWrongItems("ccs"); }
 function refreshWrongCount(){
   const b = document.querySelector('#ccs-sub button[data-p="wrong"]');
   if(b) b.textContent = `錯題本 (${sectionWrongItems("ccs").length})`;
-  ["en","notes","career","bmcb","mg","chi","bonus"].forEach(sec => {
+  ["en","notes","career","bmcb","mg","ac","chi","bonus"].forEach(sec => {
     const x = document.getElementById(`${sec}-wrong-btn`);
     if(x) x.textContent = `錯題本 (${sectionWrongItems(sec).length})`;
   });
   if(typeof refreshAbWrong === "function") refreshAbWrong();
 }
-["en","notes","career","bmcb","mg","chi","bonus"].forEach(sec => {
+["en","notes","career","bmcb","mg","ac","chi","bonus"].forEach(sec => {
   const x = document.getElementById(`${sec}-wrong-btn`);
   if(x) x.addEventListener("click", () => renderSectionWrong(sec));
 });
 
 /* ===== 分頁 ===== */
 /* 上排主分頁；「ccs」底下再分子分頁 */
-const TABS = [["ccs","CCS Generative AI Foundations 考古題"],["ab","電腦認證考古題"],["en","英文"],["chi","國文"],["notes","手寫筆記整理"],["career","生涯規劃與發展"],["bmcb","商業管理概論暨認證"],["mg","管理學50題"],["bonus","加分題"]];
+const TABS = [["ccs","CCS Generative AI Foundations 考古題"],["ab","電腦認證考古題"],["en","英文"],["chi","國文"],["notes","手寫筆記整理"],["career","生涯規劃與發展"],["bmcb","商業管理概論暨認證"],["mg","管理學50題"],["ac","會計"],["bonus","加分題"]];
 const CCS_SUB = [["summary","重點整理"],["c1",BANK.c1.short],["c2",BANK.c2.short],["c3",BANK.c3.short],["c4",BANK.c4.short],["wrong","錯題本"]];
 const isCcs = id => CCS_SUB.some(t => t[0] === id);
 const PAGE_IDS = TABS.map(t => t[0]).filter(x => x !== "ccs").concat(CCS_SUB.map(t => t[0]));
@@ -3700,7 +3810,15 @@ FE.forEach(l => {
 });
 applyFeLock();
 
-[["en-sub","en"],["notes-sub","notes"],["bonus-sub","bonus"],["career-sub","career"],["gram-sub","gram"],["bmcb-sub","bmcb"],["mg-sub","mg"],["modal-sub","modal"],["chitop-sub","chitop"],["fe1-sub","fe1"],["fe2-sub","fe2"],["fe3-sub","fe3"],["chi-sub","chi"],["ab-sub","ab"]].forEach(([subId, prefix]) => {
+/* ===== 會計 ===== */
+document.querySelectorAll(".ac-dia").forEach(el => { el.innerHTML = abDiaHtml(AC_DIAS[+el.dataset.i]); });
+renderQuiz(document.getElementById("ac-quiz"), "ac", AC_QUIZ, {heading:`考古題選擇題練習（${AC_QUIZ.length} 題，依原題改編）`});
+document.getElementById("ac-toggle").onclick = e => {
+  const all = [...document.querySelectorAll("#ac-past details")], open = !all.every(d => d.open);
+  all.forEach(d => d.open = open); e.target.textContent = open ? "全部收合" : "全部展開";
+};
+
+[["en-sub","en"],["notes-sub","notes"],["bonus-sub","bonus"],["career-sub","career"],["gram-sub","gram"],["bmcb-sub","bmcb"],["mg-sub","mg"],["ac-sub","ac"],["modal-sub","modal"],["chitop-sub","chitop"],["fe1-sub","fe1"],["fe2-sub","fe2"],["fe3-sub","fe3"],["chi-sub","chi"],["ab-sub","ab"]].forEach(([subId, prefix]) => {
   document.querySelectorAll(`#${subId} button`).forEach(b => b.onclick = () => {
     document.querySelectorAll(`#${subId} button`).forEach(x => x.classList.toggle("active", x===b));
     document.querySelectorAll(`.${prefix}-part`).forEach(p => p.hidden = p.id !== `${prefix}-${b.dataset.s}`);
@@ -3716,13 +3834,13 @@ document.getElementById("copy-prompt").onclick = async (e) => {
 refreshWrongCount();
 
 /* ===== 關鍵字搜尋 ===== */
-const SUMMARY_SNIPPETS = [...document.querySelectorAll("#p-summary li, #p-summary tr, #p-summary .tip, #en-pron .tip, #en-verb tr, #en-verb .tip, #p-notes tr, #p-notes li, #p-notes .tip, #notes-prompt, #p-bonus tr, #p-bonus li, #career-summary li, #career-summary tr, #career-summary .tip, #gram-subj tr, #gram-subj li, #gram-subj .tip, #gram-ques tr, #gram-ques .tip, #gram-rule tr, #gram-rule li, #gram-rule .tip, #gram-test tr, #gram-test .tip, #en-mid > .card tr:not(.sx-row), #en-mid > .card .tip, #modal-sum tr, #modal-sum li, #modal-sum .tip, #chi-sum tr, #chi-sum li, #chi-sum .tip, .fe-sum li, .fe-sum tr, .fe-sum .tip,#bmcb-summary li, #bmcb-summary tr, #bmcb-summary .tip, #mg-summary li, #mg-summary tr, #mg-summary .tip")]
+const SUMMARY_SNIPPETS = [...document.querySelectorAll("#p-summary li, #p-summary tr, #p-summary .tip, #en-pron .tip, #en-verb tr, #en-verb .tip, #p-notes tr, #p-notes li, #p-notes .tip, #notes-prompt, #p-bonus tr, #p-bonus li, #career-summary li, #career-summary tr, #career-summary .tip, #gram-subj tr, #gram-subj li, #gram-subj .tip, #gram-ques tr, #gram-ques .tip, #gram-rule tr, #gram-rule li, #gram-rule .tip, #gram-test tr, #gram-test .tip, #en-mid > .card tr:not(.sx-row), #en-mid > .card .tip, #modal-sum tr, #modal-sum li, #modal-sum .tip, #chi-sum tr, #chi-sum li, #chi-sum .tip, .fe-sum li, .fe-sum tr, .fe-sum .tip,#bmcb-summary li, #bmcb-summary tr, #bmcb-summary .tip, #mg-summary li, #mg-summary tr, #mg-summary .tip, #ac-sum tr, #ac-sum .tip, #ac-past li, #ac-past .tip")]
   .filter(el => !el.querySelector("th"))
   .map(el => {
     const sec = el.closest("section");
     const card = el.closest(".card");
     const h = card && card.querySelector("h3");
-    const page = sec.id === "p-summary" ? "重點整理" : sec.id === "p-notes" ? "手寫筆記" : sec.id === "p-bonus" ? "加分題" : sec.id === "p-career" ? "生涯規劃" : sec.id === "p-bmcb" ? "商管認證" : sec.id === "p-mg" ? "管理學50題" : sec.id === "p-chi" ? "國文" : "英文";
+    const page = sec.id === "p-summary" ? "重點整理" : sec.id === "p-notes" ? "手寫筆記" : sec.id === "p-bonus" ? "加分題" : sec.id === "p-career" ? "生涯規劃" : sec.id === "p-bmcb" ? "商管認證" : sec.id === "p-mg" ? "管理學50題" : sec.id === "p-ac" ? "會計" : sec.id === "p-chi" ? "國文" : "英文";
     const text = el.tagName === "TR" ? [...el.cells].map(c => c.textContent.trim()).join(" ｜ ") : el.textContent;
     return {text: text.replace(/\s+/g, " ").trim(), src: page + (h ? "｜" + h.textContent : ""), lock: !!el.closest(".fe-sum")};
   });
@@ -3744,6 +3862,7 @@ AB.forEach((it,i) => ALL_Q.push({...it, _k:"ab", _i:i, _src:"電腦認證｜" + 
 BMCB.forEach((it,i) => ALL_Q.push({...it, _k:"bmcb", _i:i, _src:"商管認證｜" + bmcbCatName(it.cat)}));
 NOTES_QUIZ.forEach((it,i) => ALL_Q.push({...it, _k:"notes", _i:i, _src:"手寫筆記測驗"}));
 MG.forEach((it,i) => ALL_Q.push({...it, _k:"mg", _i:i, _src:"管理學50題｜" + mgCatName(it.cat)}));
+AC_QUIZ.forEach((it,i) => ALL_Q.push({...it, _k:"ac", _i:i, _src:"會計期中考"}));
 BONUS_QUIZ.forEach((it,i) => ALL_Q.push({...it, _k:"bonus", _i:i, _src:"加分題"}));
 Object.keys(CAREER_SETS).forEach(k => CAREER_SETS[k].items.forEach((it,i) => ALL_Q.push({...it, _k:k, _i:i, _src:CAREER_SETS[k].short})));
 const searchEl = document.getElementById("search");
