@@ -191,6 +191,8 @@ td.sx-cell{background:var(--bg);padding:10px}
 .cm .tA{--c:var(--brand);--cs:var(--brand-soft)}.cm .tL{--c:var(--bad);--cs:var(--bad-soft)}.cm .tE{--c:var(--ok);--cs:var(--ok-soft)}.cm .tX{--c:var(--tip);--cs:var(--tip-soft)}.cm .tN{--c:var(--muted);--cs:var(--bg)}
 .vd .cm-g{opacity:.25;transition:opacity .4s,box-shadow .4s;font-weight:400;line-height:1.4}.vd .cm-g .cm-r{visibility:hidden}.vd .cm-g.on{opacity:1}.vd .cm-g.on .cm-r{visibility:visible}.vd .cm-g.new{box-shadow:0 0 0 3px var(--c)}
 @media (max-width:480px){.cm{gap:0 6px;font-size:.8rem}.cm-g{padding:3px 6px 4px;margin-bottom:6px}.cm-r{gap:4px}.vd .cm{font-size:.72rem}}
+.fm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:start}.fm.open{grid-template-columns:minmax(0,1fr) 300px}.fm-main{grid-area:1/1;min-width:0}.fm-side{grid-area:1/2;position:sticky;top:calc(var(--nav,100px) + 8px);z-index:5}.fm-side .btn{width:100%}.fm-map{max-height:calc(100vh - var(--nav,100px) - 72px);overflow:auto;margin-top:8px;overscroll-behavior:contain}.fm-map .cm{grid-template-columns:1fr;font-size:.85rem}.fm-map .cm-g{line-height:1.38;margin-bottom:6px;padding:3px 9px 4px}
+@media (max-width:899px){.fm,.fm.open{display:block}.fm-side{top:var(--nav,100px);margin-bottom:8px;background:var(--card);padding:4px 0}.fm.open .fm-side{top:0;z-index:11;border-bottom:2px solid var(--brand);padding:6px 0}.fm-side .btn{padding:5px 10px}.fm-map{max-height:34vh;margin-top:6px}.fm-map .cm{grid-template-columns:1fr 1fr;font-size:.74rem}.fm-map .cm-g{padding:2px 5px 3px;margin-bottom:4px;line-height:1.32}.fm .fx{scroll-margin-top:calc(var(--nav,100px) + 60px)}.fm.open .fx{scroll-margin-top:calc(34vh + 70px)}}
 .vd-ds{width:100%;font-weight:400}.vd-ds [data-k]{opacity:0;visibility:hidden;transition:opacity .4s}.vd-ds [data-k].on{opacity:1;visibility:visible}.vd-ds .ds-r.new,.vd-ds .ds-h.new,.vd-ds .ds-side.new,.vd-ds .ds-top.new,.vd-ds .ds-step.new{background:var(--tip-soft)}.vd .vd-ds .ds-r.new,.vd .vd-ds .ds-h.new{font-weight:400}.vd .vd-ds .ds-r.sum,.vd .vd-ds .ds-h,.vd .vd-ds .ds-tot .ds-r{font-weight:700}.vd-ds .ds-paper{line-height:1.45;max-width:760px;margin:0 auto}.vd-ds .ds-nar{max-width:560px}.vd .vd-ds .ds-doc.new,.vd .vd-ds .ds-ph.new{font-weight:400;box-shadow:0 0 0 3px var(--tip)}
 .vd-ds .gA{--c:var(--brand);--cs:var(--brand-soft)}.vd-ds .gX{--c:var(--tip);--cs:var(--tip-soft)}.vd-ds .gE{--c:var(--ok);--cs:var(--ok-soft)}
 @media (max-width:920px){.vd-ds .ds-docs{display:block}.vd-ds .ds-doc{max-width:340px;margin:0 auto}.vd-ds .ds-doc:not(.cur),.vd-ds .ds-docs .ds-ar{display:none}}
@@ -4175,6 +4177,22 @@ const VD_SCENES = {"tm":[{"kind":"cards","d":"開場","title":"名詞分成三�
 /* ===== 期末考三支教學影片：卡片、分類、報表、流程四種畫面 ===== */
 const cmHtml = g => `<div class="cm">${["L","R"].map(c => `<div>${g.map(([k,t,h,rows],i) => k === c ? `<div class="cm-g t${t}" data-i="${i}"><b>${esc(h)}</b>${rows.map(([n,v]) => `<div class="cm-r"><span>${esc(n)}</span><span>${v.toLocaleString("en-US")}</span></div>`).join("")}</div>` : "").join("")}</div>`).join("")}</div>`;
 document.querySelectorAll("[data-cm]").forEach(el => { const s = VD_SCENES.ca.filter(x => x.kind === "map")[+el.dataset.cm]; el.innerHTML = cmHtml(s.items); });
+/* 自己填一次：旁邊可以顯示／隱藏分類圖表 */
+document.querySelectorAll("#acf-calc .fxbox").forEach((box, k) => {
+  const bar = box.querySelector(".toolbar"), cols = document.createElement("div"), main = document.createElement("div"), side = document.createElement("div");
+  cols.className = "fm"; side.className = "fm-side"; main.className = "fm-main";
+  while(bar.nextSibling) main.append(bar.nextSibling);
+  side.innerHTML = `<button type="button" class="btn" aria-expanded="false" aria-controls="fm-${k}">📋 顯示分類圖表</button><div class="fm-map" id="fm-${k}" tabindex="0" role="region" aria-label="分類圖表" hidden>${cmHtml(VD_SCENES.ca.filter(x => x.kind === "map")[k].items)}</div>`;
+  cols.append(side, main); box.append(cols);
+  const b = side.querySelector("button"), map = side.querySelector(".fm-map"), nav = document.querySelector("nav");
+  b.onclick = () => {
+    const open = map.hidden, y = main.getBoundingClientRect().top;
+    map.hidden = !open; cols.classList.toggle("open", open); b.setAttribute("aria-expanded", open); b.textContent = open ? "📋 隱藏分類圖表" : "📋 顯示分類圖表";
+    if(side.getBoundingClientRect().top <= nav.offsetHeight + 12) scrollBy(0, main.getBoundingClientRect().top - y);   /* 正在填的那一列不要跳走 */
+  };
+  const h = () => box.style.setProperty("--nav", nav.offsetHeight + "px");
+  h(); window.addEventListener("resize", h); box.closest("details").addEventListener("toggle", h);
+});
 /* 示意圖：複製借貸分類總表裡的圖，依旁白一塊一塊出現 */
 const dsHtml = k => {
   const d = document.querySelectorAll(".dc .ds")[Math.min(k, 2)].cloneNode(true), all = q => [...d.querySelectorAll(q)], put = (e, n) => e.dataset.k = n;
