@@ -273,6 +273,51 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
 #to-top{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;align-items:center;gap:4px;border:1px solid var(--brand);background:var(--brand);color:#fff;font:inherit;font-size:.9rem;font-weight:600;padding:9px 14px;border-radius:999px;cursor:pointer;box-shadow:0 2px 8px rgba(20,30,60,.25);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
 #to-top.show{opacity:1;visibility:visible;transform:none}
 #to-top:focus-visible{outline:3px solid var(--tip);outline-offset:2px}
+/*PR*/
+#print-area{display:none}
+.pr-dlg{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:18px 20px;width:min(460px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box}
+.pr-dlg::backdrop{background:rgba(10,14,24,.55)}
+.pr-dlg h3{margin:0 0 4px}.pr-dlg fieldset{border:0;padding:0;margin:12px 0;min-width:0}.pr-dlg legend{font-weight:700;padding:0;margin-bottom:4px}
+.pr-o{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer}
+.pr-o:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}.pr-o input{margin:6px 0 0;accent-color:var(--brand);flex:0 0 auto}.pr-o small{display:block;color:var(--muted);font-size:.85rem;line-height:1.5}
+.pr-n{font:inherit;width:4.6em;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.pr-err{color:var(--bad);font-size:.9rem}.pr-acts{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+@media print{
+  :root,:root[data-theme="dark"],:root:not([data-theme="light"]){--bg:#fff;--card:#fff;--ink:#000;--muted:#444;--line:#b9bec9;--brand:#2f4bbd;--brand-soft:#edf1ff;--ok:#1f7a45;--ok-soft:#e9f7ee;--bad:#b32222;--bad-soft:#fdf0f0;--tip:#7d5500;--tip-soft:#fff8e4;--shadow:none}
+  @page{size:A4;margin:14mm 13mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:11pt;line-height:1.55}
+  nav,#to-top,.toolbar,.rv,.pr-dlg,.dc-tip,footer{display:none!important}
+  main,header{max-width:none;padding:0}
+  .card{break-inside:avoid}
+  body.printing>*:not(#print-area){display:none!important}
+  body.printing>#print-area{display:block}
+  #print-area h1{font-size:15pt;margin:0 0 2pt}
+  .pr-meta{display:flex;flex-wrap:wrap;gap:4pt 18pt;font-size:10.5pt;border-bottom:1.5pt solid #000;padding-bottom:6pt;margin-bottom:8pt}
+  .pr-q{break-inside:avoid;margin:0 0 9pt}
+  .pr-t{display:flex;gap:4pt;align-items:baseline;white-space:pre-line}.pr-t>span:first-child{flex:0 0 auto;font-weight:700}
+  .pr-x{font-size:9pt;color:#444;margin-left:4pt}
+  .pr-os{display:grid;gap:1pt 10pt;margin:2pt 0 0 34pt}.pr-os.c2{grid-template-columns:1fr 1fr}.pr-os.c4{grid-template-columns:repeat(4,1fr)}
+  .pr-os div{display:flex;gap:4pt}
+  .pr-e{margin:3pt 0 14pt 34pt;padding-left:8pt;border-left:2pt solid #b9bec9;font-size:10pt}
+  .pr-e>div{margin:2pt 0}.pr-e .sx-card{break-inside:avoid;padding:6pt 8pt;margin:4pt 0;font-size:9.5pt}
+  .pr-b{white-space:pre-line}
+  .pr-w{height:22pt;border-bottom:.75pt solid #999}
+  .pr-ans{break-before:page}.pr-ans h2{font-size:13pt;margin:0 0 6pt}
+  .pr-key{display:grid;grid-template-columns:repeat(5,1fr);border:.75pt solid #999;border-width:.75pt 0 0 .75pt}
+  .pr-key div{border:.75pt solid #999;border-width:0 .75pt .75pt 0;padding:2pt 6pt;break-inside:avoid}.pr-key b{display:inline-block;min-width:26pt;color:#444;font-weight:400}
+  #print-area .card{border-radius:6pt;padding:8pt 10pt;margin:6pt 0}
+  #print-area .pr-flow,#print-area .card:has(.pr-fx){break-inside:auto}#print-area .card>h3:first-child{margin-top:0}
+  #print-area .acf-st{break-inside:avoid;margin:0 0 10pt}#print-area .acf-st th,#print-area .acf-st td{padding:1.6pt 5pt;font-size:9.5pt;line-height:1.5}.pr-ans h2,#print-area h3,#print-area summary,#print-area .ac-lab,.pr-na,.pr-q:has(+.pr-e){break-after:avoid}
+  .pr-fx{display:inline-block}td .pr-fx:not(:only-child){display:block}
+  #print-area summary{list-style:none}#print-area tr,#print-area .cm-g,#print-area .eq3{break-inside:avoid}
+  #print-area .tablewrap{overflow:visible}#print-area table{font-size:10pt}#print-area th,#print-area td{padding:3pt 5pt}
+  #print-area .ac-big{font-size:7.5pt;table-layout:fixed}#print-area .ac-big th,#print-area .ac-big td{padding:3pt 1.5pt;white-space:normal;word-break:break-all}#print-area .ac-big .say td{padding:3pt 5pt}#print-area .ac-big .say div{position:static;width:auto;font-size:9pt}
+  #print-area .pr-blank .ac-big .num td{height:24pt}
+  .pr-line{display:inline-block;min-width:80pt;border-bottom:.75pt solid #000}
+  #print-area h3.dia-h{break-after:avoid}.pr-np{break-before:page}
+}
+/*/PR*/
 </style>
 </head>
 <body>
@@ -1982,6 +2027,21 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
 
 </main>
 <button id="to-top" type="button" aria-label="回到頂端">▲ 回到頂端</button>
+<div id="print-area"></div>
+<dialog id="pr-dlg" class="pr-dlg" aria-labelledby="pr-h"><form>
+  <h3 id="pr-h">列印考題</h3><div class="zh" data-pt></div>
+  <fieldset><legend>要印什麼</legend>
+    <label class="pr-o"><input type="radio" name="pm" value="key" checked><span>題目，答案印在最後<small>先寫完再對答案</small></span></label>
+    <label class="pr-o"><input type="radio" name="pm" value="q"><span>只有題目<small>不會印出答案</small></span></label>
+    <label class="pr-o"><input type="radio" name="pm" value="full"><span>題目，附答案和解析<small>含白話解析和記憶技巧，適合複習</small></span></label>
+    <label class="pr-o" data-dia hidden><input type="checkbox" name="pd"><span>也印圖解<small>會多用很多紙</small></span></label>
+  </fieldset>
+  <div data-range>從第 <input class="pr-n" type="number" name="pf" min="1" inputmode="numeric" aria-label="從第幾題"> 題到第 <input class="pr-n" type="number" name="pt" min="1" inputmode="numeric" aria-label="到第幾題"> 題 <div class="zh" data-rt></div></div>
+  <div class="pr-err" role="alert"></div>
+  <div class="tip" data-inapp hidden>你現在是在 LINE 或其他 App 裡開網頁，可能不能列印。請改用 Safari 或 Chrome 打開。</div>
+  <p class="zh" style="margin:10px 0 0">想存成 PDF：在列印畫面的「印表機」選「另存為 PDF」。</p>
+  <div class="pr-acts"><button class="btn" type="button" data-pc>取消</button><button class="btn primary">列印</button></div>
+</form></dialog>
 <footer>資料來源：CCS_AI_題庫總整理 MEMO｜作答紀錄只存在本機瀏覽器</footer>
 
 <script>
@@ -3538,6 +3598,7 @@ function shuffleKeepTail(options){
   const tail = idx.filter(i => /^以上/.test(options[i]));
   return shuffle(idx.filter(i => !tail.includes(i))).concat(tail);
 }
+const PR_BTN = '<button class="btn" type="button" data-act="print">🖨️ 列印考題</button>';
 function renderQuiz(container, key, items, opts = {}){
   const order = opts.keepOrder ? items.map((_,i)=>i) : items.map((_,i)=>i);
   const state = {answered:0, correct:0, total:items.length};
@@ -3548,9 +3609,11 @@ function renderQuiz(container, key, items, opts = {}){
       <button class="btn" data-act="reset">${(opts.shuffle || !items.every(i => i.fix)) ? "重新作答（重新打亂選項）" : "重新作答"}</button>
       <button class="btn" data-act="reveal">顯示全部答案</button>
       ${opts.onShuffleToggle ? `<label class="btn shuf"><input type="checkbox" data-act="shuffle"${opts.shuffle ? " checked" : ""}> 隨機排列選項</label>` : ""}
+      ${PR_BTN}
       <span class="score" data-score></span>
     </div>
     <div data-list></div>`;
+  const shown = [];
   const list = container.querySelector("[data-list]");
   const scoreEl = container.querySelector("[data-score]");
   const upd = () => { scoreEl.textContent = `已作答 ${state.answered} / ${state.total}　答對 ${state.correct}`; };
@@ -3560,6 +3623,7 @@ function renderQuiz(container, key, items, opts = {}){
     const id = opts.idOf ? opts.idOf(it, idx) : `${key}-${idx}`;
     const multi = it.a.length > 1;
     const perm = (opts.shuffle || !it.fix) ? shuffleKeepTail(it.o) : it.o.map((_,i)=>i);
+    shown.push({it, no:opts.numOf ? opts.numOf(it) : n+1, perm});
     const showOrig = opts.shuffle && it.fix && perm.some((oi,k) => oi !== k);
     const card = document.createElement("div");
     card.className = "card q";
@@ -3612,6 +3676,7 @@ function renderQuiz(container, key, items, opts = {}){
   });
   upd();
   container.querySelector('[data-act="reset"]').onclick = () => renderQuiz(container, key, items, opts);
+  container.querySelector('[data-act="print"]').onclick = () => openPrint({title:opts.heading || "考題", total:shown.length, build:(m,d,a,b) => prQuiz(shown.slice(a-1,b), m, d, opts)});
   const shufEl = container.querySelector('[data-act="shuffle"]');
   if(shufEl) shufEl.onchange = () => opts.onShuffleToggle(shufEl.checked);
   container.querySelector('[data-act="reveal"]').onclick = () => list.querySelectorAll(".q").forEach(c => c._reveal());
@@ -3934,11 +3999,12 @@ rerenderMg(); refreshMgReview();
 const feDia = sp => `<div class="sx-card" style="margin:10px 0"><div style="font-weight:700;margin-bottom:6px">圖解</div>${abDiaHtml(sp)}</div>`;
 const feBody = it => `<div><b>${it.al || "簡單好記的答案"}：</b></div><div class="fe-key">${esc(it.a)}</div>${it.p ? `<div><b>白話解析：</b>${esc(it.p)}</div>` : ""}${it.alt ? `<div><b>範例二：</b></div><div class="fe-key">${esc(it.alt)}</div>` : ""}${feDia(it.dia)}<div class="tip"><b>記憶技巧：</b>${esc(it.t)}</div>`;
 function renderFeCards(el, l, idxs, title, note){
-  el.innerHTML = `<h3>${esc(title)}</h3><p class="zh">${esc(note)}</p>` + idxs.map((i,n) => `<div class="card" data-i="${i}">
+  el.innerHTML = `<h3>${esc(title)}</h3><p class="zh">${esc(note)}</p><div class="toolbar">${PR_BTN}</div>` + idxs.map((i,n) => `<div class="card" data-i="${i}">
     <div class="fe-q">${n+1}. ${esc(l.all[i].q)}${i >= l.qa.length ? '<span class="tag">課堂重點題</span>' : ""}</div>
     <button class="btn" data-a="show">顯示答案</button>
     <div class="fe-ans" hidden>${feBody(l.all[i])}
       <div class="fe-acts"><button class="btn" data-a="ok">✔ 我答對了</button><button class="btn" data-a="ng">✘ 還不熟，收進錯題本</button><span class="zh" data-msg></span></div></div></div>`).join("");
+  el.querySelector('[data-act="print"]').onclick = () => openPrint({title, total:idxs.length, build:(m,d,a,b) => prEssay(idxs.map((i,n) => ({it:l.all[i], no:n+1})).slice(a-1,b), m, d)});
   el.querySelectorAll(".card[data-i]").forEach(c => {
     const id = `${l.id}-${c.dataset.i}`, ans = c.querySelector(".fe-ans"), msg = c.querySelector("[data-msg]"), sh = c.querySelector('[data-a="show"]');
     sh.onclick = () => { ans.hidden = !ans.hidden; sh.textContent = ans.hidden ? "顯示答案" : "隱藏答案"; };
@@ -3957,7 +4023,8 @@ FE.forEach(l => {
     <div class="tip"><b>提醒：</b>這是參考範例，交作業或考試時，請換成自己的經驗和說法。</div></div>`;
   renderFeCards(document.getElementById(`${l.id}-qa`), l, l.qa.map((_,i) => i), `${l.title} 模擬問答題`, "先自己想答案，再按「顯示答案」對照，最後自己評分。");
   if(l.key.length) renderFeCards(document.getElementById(`${l.id}-key`), l, l.key.map((_,i) => l.qa.length + i), `${l.title} 課堂重點題`, "題目照課堂投影片的原文。先自己想答案，再按「顯示答案」對照。");
-  document.getElementById(`${l.id}-exam`).innerHTML = `<h3>${esc(l.title)} 讀後心得考題</h3><div class="card"><div class="fe-q">${esc(l.exam.q)}</div><div class="fe-ans">${feBody(l.exam)}</div></div>`;
+  document.getElementById(`${l.id}-exam`).innerHTML = `<h3>${esc(l.title)} 讀後心得考題</h3><div class="toolbar">${PR_BTN}</div><div class="card"><div class="fe-q">${esc(l.exam.q)}</div><div class="fe-ans">${feBody(l.exam)}</div></div>`;
+  document.querySelector(`#${l.id}-exam [data-act="print"]`).onclick = () => openPrint({title:`${l.title} 讀後心得考題`, total:1, build:(m,d) => prEssay([{it:l.exam, no:1}], m, d)});
   document.getElementById(`${l.id}-wrong-btn`).addEventListener("click", () => {
     const el = document.getElementById(`${l.id}-wrong`), w = feWrong(l);
     if(w.length) renderFeCards(el, l, w, `錯題本（${w.length} 題）`, "答對後按「我答對了」，下次打開就會移除。");
@@ -4416,6 +4483,97 @@ clearEl.onclick = () => { searchEl.value = ""; runSearch(); searchEl.focus(); };
 let start = location.hash.slice(1);
 if(!PAGE_IDS.includes(start)){ try{ start = localStorage.getItem(LS_KEY+"_tab") || "summary"; }catch(e){ start="summary"; } }
 show(PAGE_IDS.includes(start) ? start : "summary");
+
+/*PRJS*/
+/* ===== 列印考題 ===== */
+const prArea = document.getElementById("print-area"), prDlg = document.getElementById("pr-dlg"), prTitle0 = document.title;
+let prJob = null;
+const prSec = () => { const b = tabsEl.querySelector("button.active"); return b ? b.textContent.trim() : "夜修1A 重點精華"; };
+const prIsTF = it => it.o.length === 2 && /^O（/.test(it.o[0]);
+const prW = s => [...String(s)].reduce((n,c) => n + (c.charCodeAt(0) > 255 ? 2 : 1), 0);
+/* 測驗題：list = [{it, no, perm, tag}]，順序和字母跟畫面上相同 */
+function prQuiz(list, mode, dia, opts){
+  const ans = x => prIsTF(x.it) ? (x.it.a[0] === 0 ? "O" : "X") : x.perm.map((oi,k) => x.it.a.includes(oi) ? L[k] : "").join("");
+  const moved = x => x.it.fix && x.perm.some((oi,k) => oi !== k);
+  const q = list.map(x => {
+    const it = x.it, w = Math.max(...it.o.map(prW)), cols = it.o.length > 2 && w <= 14 ? "c4" : w <= 36 ? "c2" : "";
+    return `<div class="pr-q"><div class="pr-t"><span>（　　）${esc(x.no)}.</span><div>${esc(it.q)}${it.a.length > 1 ? '<span class="pr-x">【複選】</span>' : ""}${it.zh ? `<div class="pr-x" style="margin:0">${esc(it._zh || opts.zhLabel || "中譯")}：${esc(it.zh)}</div>` : ""}</div></div>
+      ${prIsTF(it) ? "" : `<div class="pr-os ${cols}">${x.perm.map((oi,k) => `<div><b>${L[k]}.</b><span>${esc(it.o[oi])}</span></div>`).join("")}</div>`}</div>` +
+      (mode !== "full" ? "" : `<div class="pr-e"><div class="pr-na"><b>答案：${ans(x)}</b>${moved(x) ? `（原題 ${it.a.map(i => L[i]).join("、")}；解析裡的字母指原題順序）` : ""}</div>
+        ${dia && it.dia ? `<div class="sx-card">${it.dia}</div>` : ""}<div><b>${it._e || (it.dia ? "說明" : "解析")}：</b>${esc(it.e)}</div><div><b>${it._tip || opts.tipLabel || "記憶技巧"}：</b>${esc(it.t)}</div></div>`);
+  }).join("");
+  const tf = list.some(x => prIsTF(x.it)) ? `<div class="pr-x" style="margin:0 0 6pt">是非題：對的寫 O，錯的寫 X。</div>` : "";
+  return tf + q + (mode === "key" ? `<div class="pr-ans"><h2>答案</h2><div class="pr-key">${list.map(x => `<div><b>${esc(x.no)}.</b>${ans(x)}</div>`).join("")}</div></div>` : "");
+}
+/* 問答題：list = [{it, no}] */
+function prEssay(list, mode, dia){
+  const head = x => `<div class="pr-t"><span>${x.no}.</span><div>${esc(x.it.q)}</div></div>`;
+  const lab = it => esc(it.al || "參考答案");
+  if(mode === "full") return list.map(({it, no}) => `<div class="pr-q">${head({it, no})}</div><div class="pr-e"><div class="pr-na"><b>${lab(it)}：</b></div><div class="pr-b">${esc(it.a)}</div>
+    ${it.p ? `<div><b>白話解析：</b>${esc(it.p)}</div>` : ""}${it.alt ? `<div><b>範例二：</b></div><div class="pr-b">${esc(it.alt)}</div>` : ""}${dia && it.dia ? `<div class="sx-card">${abDiaHtml(it.dia)}</div>` : ""}<div><b>記憶技巧：</b>${esc(it.t)}</div></div>`).join("");
+  return list.map(x => `<div class="pr-q">${head(x)}${'<div class="pr-w"></div>'.repeat(5)}</div>`).join("") +
+    (mode === "key" ? `<div class="pr-ans"><h2>答案</h2>${list.map(x => `<div class="pr-q">${head(x)}<div class="pr-e" style="margin-bottom:4pt"><div class="pr-b">${esc(x.it.a)}</div></div></div>`).join("")}</div>` : "");
+}
+/* 會計填表題：直接取用頁面上的題目和表格 */
+function prPanel(panel, mode, dia){
+  const clean = el => { const c = el.cloneNode(true); c.querySelectorAll("button,.toolbar,.fm-side").forEach(x => x.remove()); c.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); c.removeAttribute("id"); if(c.matches("details")) c.open = true; return c; };
+  const fill = (el, show) => { const c = clean(el);
+    c.querySelectorAll(".fx").forEach(x => { const a = x.dataset.a.split("|")[0], s = document.createElement("span"); s.className = show ? "pr-fx" : "pr-fx pr-line"; s.innerHTML = show ? `<b>${esc(/^\d+$/.test(a) ? (+a).toLocaleString("en-US") : a)}</b>` : "&nbsp;"; x.replaceWith(s); });
+    c.querySelectorAll(".fxbox .zh").forEach(x => { if(/檢查答案|照順序填/.test(x.textContent)) x.remove(); });
+    const h = c.querySelector("summary b,h3"); if(h) h.textContent = h.textContent.replace(/^(✏️ |二、)/, "").replace("自己填一次", show ? "答案" : "填寫"); return c.outerHTML; };
+  const kids = [...panel.children], past = panel.id === "ac-past", h3 = el => (el.querySelector("h3") || {}).textContent || "";
+  const isQ = el => el.matches(".card") && /^(題目|原題)$/.test(h3(el)), isF = el => !!el.querySelector(".fxbox"), isH = el => el.matches("h3.dia-h") && /^計算題/.test(el.textContent);
+  const big = panel.querySelector(".ac-big");
+  const bigHtml = show => { const c = clean(big); if(!show){ c.querySelectorAll(".say").forEach(x => x.remove()); c.querySelectorAll("tr td:not(:first-child)").forEach(x => x.textContent = ""); } return `<h3>${show ? "完整答案表" : "填寫：各科目增加寫＋，減少寫－"}</h3>${c.outerHTML}`; };
+  const part = el => `<h3 class="dia-h${el.textContent.startsWith("計算題二") ? " pr-np" : ""}">${esc(el.textContent)}</h3>`;
+  let out = `<div class="pr-blank">` + kids.map(el => isH(el) ? part(el) : isQ(el) ? clean(el).outerHTML : isF(el) ? fill(el, false) : "").join("") + (past ? bigHtml(false) : "") + `</div>`;
+  if(mode === "key") out += `<div class="pr-ans"><h2>答案</h2>${past ? bigHtml(true) : kids.map(el => isH(el) ? part(el) : isF(el) ? fill(el, true) : "").join("")}</div>`;
+  if(mode === "full"){
+    const box = document.createElement("div");
+    box.innerHTML = kids.map(el => el.matches("h3") ? (isH(el) ? part(el) : "") : el.matches(".card") && !isQ(el) && !(past && el.contains(big)) ? (isF(el) ? fill(el, true) : clean(el).outerHTML) : "").join("");
+    if(!dia) box.querySelectorAll(".acf-dia,.eq3").forEach(x => { const p = x.previousElementSibling; if(p && /^圖解/.test(p.textContent)) p.remove(); x.remove(); });
+    box.querySelectorAll(".card").forEach(x => { x.classList.add("pr-flow"); if(/^圖解/.test(h3(x)) && !dia) x.remove(); });
+    out += `<div class="pr-ans"><h2>答案和解析</h2>${past ? bigHtml(true) : ""}${box.innerHTML}</div>`;
+  }
+  return out;
+}
+function prPrepare(job, mode, dia, from, to){
+  const n = job.total || 0, part = n && (from > 1 || to < n);
+  prArea.innerHTML = `<h1>${esc(job.sec)}｜${esc(job.title)}${part ? `（第 ${from}～${to} 題）` : ""}</h1><div class="pr-meta"><span>姓名：＿＿＿＿＿＿＿＿</span><span>日期：＿＿＿＿＿＿＿＿</span><span>分數：＿＿＿＿＿＿</span></div>` + job.build(mode, dia, from, to);
+  document.body.classList.add("printing");
+  document.title = `${job.sec} ${job.title}`.replace(/[\\/:*?"<>|｜]/g, " ");
+}
+/* 不在 afterprint 清除：有些手機會在預覽畫面完成前就觸發，改在下次操作頁面時清除 */
+function prClean(){ if(!document.body.classList.contains("printing")) return; document.body.classList.remove("printing"); prArea.innerHTML = ""; document.title = prTitle0; }
+["pointerdown","keydown"].forEach(ev => document.addEventListener(ev, prClean, true));
+function openPrint(job){
+  prJob = {sec:prSec(), ...job};
+  prDlg.querySelector("[data-pt]").textContent = `${prJob.sec}｜${prJob.title}`;
+  const r = prDlg.querySelector("[data-range]"), f = prDlg.querySelector('[name="pf"]'), t = prDlg.querySelector('[name="pt"]');
+  r.hidden = !(job.total > 1); f.max = t.max = job.total || 1; f.value = 1; t.value = job.total || 1;
+  prDlg.querySelector("[data-rt]").textContent = `（共 ${job.total} 題，依畫面上的順序）`;
+  prDlg.querySelector(".pr-err").textContent = "";
+  prDlg.querySelector("[data-inapp]").hidden = !/\bLine\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(navigator.userAgent);
+  prSync(); prDlg.showModal();
+}
+const prSync = () => { prDlg.querySelector("[data-dia]").hidden = prDlg.querySelector('[name="pm"]:checked').value !== "full"; };
+prDlg.addEventListener("change", prSync);
+prDlg.addEventListener("click", e => { if(e.target === prDlg) prDlg.close(); });
+prDlg.querySelector("[data-pc]").onclick = () => prDlg.close();
+prDlg.querySelector("form").onsubmit = e => {
+  e.preventDefault();
+  const v = k => +prDlg.querySelector(`[name="${k}"]`).value, n = prJob.total || 0; let a = 1, b = n;
+  if(n > 1){ a = v("pf"); b = v("pt"); if(!(Number.isInteger(a) && Number.isInteger(b) && a >= 1 && a <= b && b <= n)){ prDlg.querySelector(".pr-err").textContent = `題號請填 1 到 ${n}，前面的數字不能比後面大。`; return; } }
+  const mode = prDlg.querySelector('[name="pm"]:checked').value, dia = prDlg.querySelector('[name="pd"]').checked;
+  prDlg.close(); prPrepare(prJob, mode, dia, a, b); window.print();
+};
+["ac-past","acf-calc","acf-fill"].forEach(id => {
+  const p = document.getElementById(id), bar = document.createElement("div"); bar.className = "toolbar"; bar.innerHTML = PR_BTN;
+  const title = {"ac-past":"期中考 考古題","acf-calc":"期末考 計算題","acf-fill":"期末考 填充題（會計循環）"}[id];
+  p.insertBefore(bar, [...p.children].find(x => x.matches(".card,.tip")));
+  bar.firstChild.onclick = () => openPrint({title, build:(m, d) => prPanel(p, m, d)});
+});
+/*/PRJS*/
 
 /* ===== 回到頂端 ===== */
 const toTop = document.getElementById("to-top");
