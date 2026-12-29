@@ -1168,14 +1168,16 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
 <!-- ========== 生涯規劃與發展 ========== -->
 <section class="page" id="p-career">
   <h2>生涯規劃與發展</h2>
-  <p class="zh">依「生涯規劃與自我探索學習筆記」與「測驗 14 題」整理。期末考分頁依課堂投影片和期末測驗整理；「期末模擬練習」是本站自己出的題目。</p>
+  <div class="sub" id="cartop-sub">
+    <button data-s="mid" class="active">期中考</button>
+    <button data-s="fin">期末考</button>
+  </div>
+  <div id="cartop-mid" class="cartop-part">
+  <p class="zh">依「生涯規劃與自我探索學習筆記」與「測驗 14 題」整理。</p>
   <div class="sub" id="career-sub">
     <button data-s="summary" class="active">重點整理</button>
     <button data-s="past">測驗 14 題考古題</button>
     <button data-s="extra">延伸練習 20 題</button>
-    <button data-s="fsum">期末考重點</button>
-    <button data-s="fpast">期末考古題（14 題）</button>
-    <button data-s="fext">期末模擬練習（22 題）</button>
     <button data-s="wrong" id="career-wrong-btn">錯題本 (0)</button>
   </div>
 
@@ -1272,10 +1274,21 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 20px 8
 
   <div id="career-past" class="career-part" hidden></div>
   <div id="career-extra" class="career-part" hidden></div>
-  <div id="career-fsum" class="career-part" hidden><div class="tip"><b>老師公布的範圍：</b><br><b>選擇題</b>：認識壓力與因應策略、馬克・佛斯特不該辦事項、時間管理的取捨技巧。<br><b>是非題</b>：時間的四大特質、訂定目標的重要性、倫理道德的判斷原則。</div><h3 class="dia-h">選擇題範圍</h3><div class="card"><h3>一、什麼是壓力</h3><div class="ac-lab">白話解析</div><div>要做的事，比你有的時間和資源還多，大腦就會發出<b>紅色警報</b>，這就是壓力。壓力<b>不是</b>因為抗壓性差，而是<b>大腦在提醒你</b>：時間不夠了，要趕快想辦法。</div><div class="ac-lab">圖解</div><div class="cf-dia" data-i="0"></div><div class="tablewrap"><table><tr><th>同樣是 10 頁報告</th><th>感覺</th></tr><tr><td>三個月後交</td><td>還好，沒什麼壓力</td></tr><tr><td>明天早上 8:00 前交</td><td>心跳馬上變快</td></tr></table></div><div class="tip"><b>記憶技巧：</b>要求 ＞ 時間和資源 ＝ 壓力。</div></div><div class="card"><h3>二、壓力是身體的保護機制</h3><div class="ac-lab">白話解析</div><div>遇到危險時，身體會啟動「<b>戰鬥或逃跑</b>」模式，讓你有力氣應付。所以壓力反應原本是為了<b>保護我們</b>。</div><div class="ac-lab">圖解</div><div class="cf-dia" data-i="1"></div><div class="tip"><b>記憶技巧：</b>遇到老虎，不是打，就是跑。</div></div><div class="card"><h3>三、壓力源（從「刺激」的觀點）</h3><div class="ac-lab">白話解析</div><div>環境中客觀存在的<b>生活事件</b>就是壓力，也叫做<b>壓力源</b>。</div><div class="ac-lab">圖解</div><div class="cf-dia" data-i="2"></div><div class="tip"><b>記憶技巧：</b>外面的<b>事件</b>是壓力<b>源</b>，身體的<b>變化</b>是壓力<b>反應</b>。</div></div><div class="card"><h3>四、適度壓力的 3 個好處</h3><div class="ac-lab">白話解析</div><div>完全沒有壓力，人會沒有動力；壓力太大，人會「當機」。關鍵是把壓力調到<b>剛剛好</b>。</div><div class="ac-lab">圖解</div><div class="cf-dia" data-i="3"></div><div class="tablewrap"><table><tr><th>好處</th><th>例子</th></tr><tr><td>提升專注力</td><td>報告期限快到時，特別專心</td></tr><tr><td>激發潛能</td><td>軟體操作、上台簡報，都是被作業逼出來的</td></tr><tr><td>帶來成就感</td><td>撐過很難的專題後，覺得「我竟然做到了」</td></tr></table></div><div class="tip"><b>記憶技巧：</b>「<b>專、潛、成</b>」：專注力、潛能、成就感。</div></div><div class="card"><h3>五、壓力因應策略</h3><div class="ac-lab">白話解析</div><div>有壓力時，理性面對，找出方法解決。測驗也提到：<b>尋求社會支持、正向思考、轉移注意力放鬆</b>。</div><div class="ac-lab">圖解</div><div class="cf-dia" data-i="4"></div><div class="zh">資料夾只拍到第 5 項「問題解決」，前面 4 項請再看老師的投影片。</div><div class="tip"><b>記憶技巧：</b>「訂定可量化的目標」<b>不是</b>因應壓力的策略，這題考過。</div></div><div class="card"><h3>六、馬克・佛斯特：不該辦事項</h3><div class="ac-lab">白話解析</div><div>與其列出「該辦事項」，不如列出「<b>不該辦事項</b>」。目標完成前，<b>不分心</b>去做和目標無關的事。</div><div class="ac-lab">圖解</div><div class="cf-dia" data-i="5"></div><div class="tip"><b>記憶技巧：</b>整理書桌、打掃房間看起來是好事，但也是<b>不該辦</b>的事。</div></div><div class="card"><h3>七、時間管理的取捨技巧（四象限法則）</h3><div class="ac-lab">白話解析</div><div>用「重要」和「緊急」把事情分成四格。美國管理學家<b>科維</b>提出的這個方法，叫做<b>四象限法則</b>。</div><div class="ac-lab">圖解</div><div class="cf-dia" data-i="6"></div><div class="tip"><b>記憶技巧：</b>「<b>做、排、交、放</b>」：馬上做、排計畫、交給別人、放最後。</div></div><h3 class="dia-h">是非題範圍</h3><div class="card"><h3>八、時間的四大特質</h3><div class="ac-lab">白話解析</div><div>時間過去就回不來，也沒有東西可以代替，而且每個人都一樣多。</div><div class="ac-lab">圖解</div><div class="cf-dia" data-i="7"></div><div class="zh">投影片標題寫「四大特質」，但照片只看到前三個。「連續性」是從測驗第 2 題的選項補上的，請再向老師確認。</div><div class="tip"><b>記憶技巧：</b>「<b>逆、替、公、連</b>」。時間<b>沒有</b>回憶性。</div></div><div class="card"><h3>九、訂定目標的重要性</h3><div class="ac-lab">白話解析</div><div>投影片說：耶魯大學的研究發現，有訂目標的 3% 學生，成就遠超過 97% 沒有訂目標學生的<b>總合</b>。目標還要<b>具體、明確</b>。</div><div class="ac-lab">圖解</div><div class="cf-dia" data-i="8"></div><div class="zh">補充：這個耶魯研究流傳很廣，但一般認為找不到原始的研究資料。考試還是照投影片回答。</div><div class="tip"><b>記憶技巧：</b><b>3</b>% 贏過 <b>97</b>%，數字不要寫反。</div></div><div class="card"><h3>十、倫理道德的判斷原則</h3><div class="ac-lab">白話解析</div><div><b>目的論</b>看結果：結果好就是道德。<b>義務論</b>看行為本身：對就是對，錯就是錯，不管結果。</div><div class="ac-lab">圖解</div><div class="cf-dia" data-i="9"></div><div class="tablewrap"><table><tr><th>題目出現</th><th>選</th></tr><tr><td>讓更多人受益、幫助其他人</td><td>目的論</td></tr><tr><td>不論產生何種結果</td><td>義務論</td></tr></table></div><div class="tip"><b>記憶技巧：</b><b>目</b>的論看<b>結果</b>；<b>義</b>務論看<b>行為</b>。</div></div><h3 class="dia-h">測驗也考過</h3><div class="card"><div class="tablewrap"><table><tr><th>主題</th><th>重點</th></tr><tr><td>80/20 法則</td><td>掌握 <b>20%</b> 的事情，獲得 <b>80%</b> 的效益</td></tr><tr><td>翻轉讀書效率</td><td>設定專注時間、專屬讀書區、主動學習（<b>沒有</b>設定目標）</td></tr><tr><td>習慣</td><td>習慣改變性格，性格決定命運</td></tr><tr><td>時間管理能力</td><td>把工作排成計畫表，有效率地用時間完成任務</td></tr><tr><td>壓力太大</td><td>免疫力下降，容易生病</td></tr></table></div></div></div>
-  <div id="career-fpast" class="career-part" hidden></div>
-  <div id="career-fext" class="career-part" hidden></div>
   <div id="career-wrong" class="career-part" hidden></div>
+  </div>
+  <div id="cartop-fin" class="cartop-part" hidden>
+  <p class="zh">依課堂投影片和期末測驗整理。「模擬練習」是本站自己出的題目。</p>
+  <div class="sub" id="cfin-sub">
+    <button data-s="sum" class="active">重點整理</button>
+    <button data-s="past">測驗 14 題考古題</button>
+    <button data-s="extra">模擬練習 22 題</button>
+    <button data-s="wrong" id="cfin-wrong-btn">錯題本 (0)</button>
+  </div>
+  <div id="cfin-sum" class="cfin-part"><div class="tip"><b>老師公布的範圍：</b><br><b>選擇題</b>：認識壓力與因應策略、馬克・佛斯特不該辦事項、時間管理的取捨技巧。<br><b>是非題</b>：時間的四大特質、訂定目標的重要性、倫理道德的判斷原則。</div><h3 class="dia-h">選擇題範圍</h3><div class="card"><h3>一、什麼是壓力</h3><div class="ac-lab">白話解析</div><div>要做的事，比你有的時間和資源還多，大腦就會發出<b>紅色警報</b>，這就是壓力。壓力<b>不是</b>因為抗壓性差，而是<b>大腦在提醒你</b>：時間不夠了，要趕快想辦法。</div><div class="ac-lab">圖解</div><div class="cf-dia" data-i="0"></div><div class="tablewrap"><table><tr><th>同樣是 10 頁報告</th><th>感覺</th></tr><tr><td>三個月後交</td><td>還好，沒什麼壓力</td></tr><tr><td>明天早上 8:00 前交</td><td>心跳馬上變快</td></tr></table></div><div class="tip"><b>記憶技巧：</b>要求 ＞ 時間和資源 ＝ 壓力。</div></div><div class="card"><h3>二、壓力是身體的保護機制</h3><div class="ac-lab">白話解析</div><div>遇到危險時，身體會啟動「<b>戰鬥或逃跑</b>」模式，讓你有力氣應付。所以壓力反應原本是為了<b>保護我們</b>。</div><div class="ac-lab">圖解</div><div class="cf-dia" data-i="1"></div><div class="tip"><b>記憶技巧：</b>遇到老虎，不是打，就是跑。</div></div><div class="card"><h3>三、壓力源（從「刺激」的觀點）</h3><div class="ac-lab">白話解析</div><div>環境中客觀存在的<b>生活事件</b>就是壓力，也叫做<b>壓力源</b>。</div><div class="ac-lab">圖解</div><div class="cf-dia" data-i="2"></div><div class="tip"><b>記憶技巧：</b>外面的<b>事件</b>是壓力<b>源</b>，身體的<b>變化</b>是壓力<b>反應</b>。</div></div><div class="card"><h3>四、適度壓力的 3 個好處</h3><div class="ac-lab">白話解析</div><div>完全沒有壓力，人會沒有動力；壓力太大，人會「當機」。關鍵是把壓力調到<b>剛剛好</b>。</div><div class="ac-lab">圖解</div><div class="cf-dia" data-i="3"></div><div class="tablewrap"><table><tr><th>好處</th><th>例子</th></tr><tr><td>提升專注力</td><td>報告期限快到時，特別專心</td></tr><tr><td>激發潛能</td><td>軟體操作、上台簡報，都是被作業逼出來的</td></tr><tr><td>帶來成就感</td><td>撐過很難的專題後，覺得「我竟然做到了」</td></tr></table></div><div class="tip"><b>記憶技巧：</b>「<b>專、潛、成</b>」：專注力、潛能、成就感。</div></div><div class="card"><h3>五、壓力因應策略</h3><div class="ac-lab">白話解析</div><div>有壓力時，理性面對，找出方法解決。測驗也提到：<b>尋求社會支持、正向思考、轉移注意力放鬆</b>。</div><div class="ac-lab">圖解</div><div class="cf-dia" data-i="4"></div><div class="zh">資料夾只拍到第 5 項「問題解決」，前面 4 項請再看老師的投影片。</div><div class="tip"><b>記憶技巧：</b>「訂定可量化的目標」<b>不是</b>因應壓力的策略，這題考過。</div></div><div class="card"><h3>六、馬克・佛斯特：不該辦事項</h3><div class="ac-lab">白話解析</div><div>與其列出「該辦事項」，不如列出「<b>不該辦事項</b>」。目標完成前，<b>不分心</b>去做和目標無關的事。</div><div class="ac-lab">圖解</div><div class="cf-dia" data-i="5"></div><div class="tip"><b>記憶技巧：</b>整理書桌、打掃房間看起來是好事，但也是<b>不該辦</b>的事。</div></div><div class="card"><h3>七、時間管理的取捨技巧（四象限法則）</h3><div class="ac-lab">白話解析</div><div>用「重要」和「緊急」把事情分成四格。美國管理學家<b>科維</b>提出的這個方法，叫做<b>四象限法則</b>。</div><div class="ac-lab">圖解</div><div class="cf-dia" data-i="6"></div><div class="tip"><b>記憶技巧：</b>「<b>做、排、交、放</b>」：馬上做、排計畫、交給別人、放最後。</div></div><h3 class="dia-h">是非題範圍</h3><div class="card"><h3>八、時間的四大特質</h3><div class="ac-lab">白話解析</div><div>時間過去就回不來，也沒有東西可以代替，而且每個人都一樣多。</div><div class="ac-lab">圖解</div><div class="cf-dia" data-i="7"></div><div class="zh">投影片標題寫「四大特質」，但照片只看到前三個。「連續性」是從測驗第 2 題的選項補上的，請再向老師確認。</div><div class="tip"><b>記憶技巧：</b>「<b>逆、替、公、連</b>」。時間<b>沒有</b>回憶性。</div></div><div class="card"><h3>九、訂定目標的重要性</h3><div class="ac-lab">白話解析</div><div>投影片說：耶魯大學的研究發現，有訂目標的 3% 學生，成就遠超過 97% 沒有訂目標學生的<b>總合</b>。目標還要<b>具體、明確</b>。</div><div class="ac-lab">圖解</div><div class="cf-dia" data-i="8"></div><div class="zh">補充：這個耶魯研究流傳很廣，但一般認為找不到原始的研究資料。考試還是照投影片回答。</div><div class="tip"><b>記憶技巧：</b><b>3</b>% 贏過 <b>97</b>%，數字不要寫反。</div></div><div class="card"><h3>十、倫理道德的判斷原則</h3><div class="ac-lab">白話解析</div><div><b>目的論</b>看結果：結果好就是道德。<b>義務論</b>看行為本身：對就是對，錯就是錯，不管結果。</div><div class="ac-lab">圖解</div><div class="cf-dia" data-i="9"></div><div class="tablewrap"><table><tr><th>題目出現</th><th>選</th></tr><tr><td>讓更多人受益、幫助其他人</td><td>目的論</td></tr><tr><td>不論產生何種結果</td><td>義務論</td></tr></table></div><div class="tip"><b>記憶技巧：</b><b>目</b>的論看<b>結果</b>；<b>義</b>務論看<b>行為</b>。</div></div><h3 class="dia-h">測驗也考過</h3><div class="card"><div class="tablewrap"><table><tr><th>主題</th><th>重點</th></tr><tr><td>80/20 法則</td><td>掌握 <b>20%</b> 的事情，獲得 <b>80%</b> 的效益</td></tr><tr><td>翻轉讀書效率</td><td>設定專注時間、專屬讀書區、主動學習（<b>沒有</b>設定目標）</td></tr><tr><td>習慣</td><td>習慣改變性格，性格決定命運</td></tr><tr><td>時間管理能力</td><td>把工作排成計畫表，有效率地用時間完成任務</td></tr><tr><td>壓力太大</td><td>免疫力下降，容易生病</td></tr></table></div></div></div>
+  <div id="cfin-past" class="cfin-part" hidden></div>
+  <div id="cfin-extra" class="cfin-part" hidden></div>
+  <div id="cfin-wrong" class="cfin-part" hidden></div>
+  </div>
 </section>
 
 <!-- ========== 商業管理概論暨認證 ========== -->
@@ -3610,7 +3623,7 @@ Object.values(SETS).forEach(st => st.items.forEach(it => { if(st.tip) it._tip = 
 const SECTION_SETS = {
   ccs:["c1","c2","c3","c4"],
   en:["en","gram","testA","testB","mid2","mid3","mid4","mid5","mid6","modal","modalRw"],
-  notes:["notes"], career:["careerPast","careerExtra","careerFin","careerFext"], bmcb:["bmcb"], mg:["mg"], ac:["ac"], acf:["acf","acb"], chi:["chi"], bonus:["bonus"]
+  notes:["notes"], career:["careerPast","careerExtra"], cfin:["careerFin","careerFext"], bmcb:["bmcb"], mg:["mg"], ac:["ac"], acf:["acf","acb"], chi:["chi"], bonus:["bonus"]
 };
 function sectionWrongItems(sec){
   const w = store.wrong || {}; const out = [];
@@ -3628,13 +3641,13 @@ function wrongItems(){ return sectionWrongItems("ccs"); }
 function refreshWrongCount(){
   const b = document.querySelector('#ccs-sub button[data-p="wrong"]');
   if(b) b.textContent = `錯題本 (${sectionWrongItems("ccs").length})`;
-  ["en","notes","career","bmcb","mg","ac","acf","chi","bonus"].forEach(sec => {
+  ["en","notes","career","cfin","bmcb","mg","ac","acf","chi","bonus"].forEach(sec => {
     const x = document.getElementById(`${sec}-wrong-btn`);
     if(x) x.textContent = `錯題本 (${sectionWrongItems(sec).length + (sec === "acf" ? Object.keys(store.wrong || {}).filter(k => /^acs-\d+$/.test(k)).length : 0)})`;
   });
   if(typeof refreshAbWrong === "function") refreshAbWrong();
 }
-["en","notes","career","bmcb","mg","ac","acf","chi","bonus"].forEach(sec => {
+["en","notes","career","cfin","bmcb","mg","ac","acf","chi","bonus"].forEach(sec => {
   const x = document.getElementById(`${sec}-wrong-btn`);
   if(x) x.addEventListener("click", () => renderSectionWrong(sec));
 });
@@ -3685,8 +3698,8 @@ renderQuiz(document.getElementById("career-extra"), "careerExtra", CAREER_EXTRA,
 [...CAREER_FIN, ...CAREER_FEXT].forEach(it => { it.dia = abDiaHtml(it.sp); it._e = "白話解析"; });
 const CF_DIAS = [{"kind":"flow","title":"壓力怎麼來","steps":["外在的要求","大於你有的時間與資源","大腦發出紅色警報","這就是壓力"],"note":""},{"kind":"vs","title":"同樣的身體反應","left":"在森林遇到老虎","right":"期末考、上台報告","rows":[["心跳加速、血壓升高、肌肉緊繃","心跳加速、血壓升高、肌肉緊繃"],["跑得更快、力氣更大","更積極、想多花時間準備"]],"note":""},{"kind":"map","title":"常見的壓力源","rows":[["課業與家庭","課業、工作和家庭"],["人際關係","怕找不到組員、想融入又怕受傷"],["突發危險","路上遇到很兇的狗"],["經濟","生活費、學費、租金，打工兩頭燒"],["未來","不知道畢業後要做什麼（慢性刺激）"]],"note":""},{"kind":"map","title":"適度壓力的 3 個好處","rows":[["一","提升專注力"],["二","激發潛能"],["三","帶來成就感"]],"note":""},{"kind":"map","title":"問題解決","rows":[["能力、情緒問題","求助專家、師長、社會資源"],["事情繁雜","用四象限管理，依序解決"],["環境因素","改變環境，例如噪音、同事相處"]],"note":""},{"kind":"check","title":"專題完成前","ok":["專心做專題"],"ng":["回電話、上網","看電視、追劇、玩手遊","整理書桌、打掃房間"],"note":""},{"kind":"map","title":"四象限法則","rows":[["重要＋緊急","立刻親自處理"],["重要＋不緊急","計劃性處理"],["不重要＋緊急","授權委任"],["不重要＋不緊急","最後處理／當作沒看見"]],"note":""},{"kind":"map","title":"時間的特質","rows":[["不可逆性","過去就回不來：子欲養而親不待"],["無替代性","沒有東西能代替"],["公平性","不能增減，每人每天 24 小時"],["連續性","一直往前走，不會停（測驗出現過）"]],"note":""},{"kind":"vs","title":"目標怎麼訂","left":"不夠具體","right":"具體","rows":[["未來可以買一部車子","月收入 6 萬元"],["以後要學好英文","每天背 10 個英文單字"]],"note":""},{"kind":"vs","title":"兩種判斷方法","left":"目的論","right":"義務論","rows":[["看結果","看行為本身"],["結果好＝道德","行為對＝道德"],["為最多人增進最大效益","不管結果如何"]],"note":""}];
 document.querySelectorAll(".cf-dia").forEach(el => { el.innerHTML = abDiaHtml(CF_DIAS[+el.dataset.i]); });
-renderQuiz(document.getElementById("career-fpast"), "careerFin", CAREER_FIN, {heading:`期末考古題（選擇 7 題、是非 7 題）`});
-renderQuiz(document.getElementById("career-fext"), "careerFext", CAREER_FEXT, {heading:`期末模擬練習（選擇 16 題、是非 6 題）`});
+renderQuiz(document.getElementById("cfin-past"), "careerFin", CAREER_FIN, {heading:`期末考古題（選擇 7 題、是非 7 題）`});
+renderQuiz(document.getElementById("cfin-extra"), "careerFext", CAREER_FEXT, {heading:`模擬練習（選擇 16 題、是非 6 題）`});
 renderQuiz(document.getElementById("gram-test-a"), "testA", TEST_A, {heading:`一、配合題（${TEST_A.length} 題）`});
 renderQuiz(document.getElementById("gram-test-b"), "testB", TEST_B, {heading:`二、動詞填空（${TEST_B.length} 題）`});
 /* 句型改寫圖解：[文字, 角色(s主詞/a助動詞/v動詞/n否定/o其他), 是否改變] */
@@ -4282,7 +4295,7 @@ document.getElementById("ac-toggle").onclick = e => {
   all.forEach(d => d.open = open); e.target.textContent = open ? "全部收合" : "全部展開";
 };
 
-[["en-sub","en"],["notes-sub","notes"],["bonus-sub","bonus"],["career-sub","career"],["gram-sub","gram"],["bmcb-sub","bmcb"],["mg-sub","mg"],["ac-sub","ac"],["actop-sub","actop"],["acf-sub","acf"],["modal-sub","modal"],["chitop-sub","chitop"],["fe1-sub","fe1"],["fe2-sub","fe2"],["fe3-sub","fe3"],["chi-sub","chi"],["ab-sub","ab"]].forEach(([subId, prefix]) => {
+[["en-sub","en"],["notes-sub","notes"],["bonus-sub","bonus"],["career-sub","career"],["cartop-sub","cartop"],["cfin-sub","cfin"],["gram-sub","gram"],["bmcb-sub","bmcb"],["mg-sub","mg"],["ac-sub","ac"],["actop-sub","actop"],["acf-sub","acf"],["modal-sub","modal"],["chitop-sub","chitop"],["fe1-sub","fe1"],["fe2-sub","fe2"],["fe3-sub","fe3"],["chi-sub","chi"],["ab-sub","ab"]].forEach(([subId, prefix]) => {
   document.querySelectorAll(`#${subId} button`).forEach(b => b.onclick = () => {
     document.querySelectorAll(`#${subId} button`).forEach(x => x.classList.toggle("active", x===b));
     document.querySelectorAll(`.${prefix}-part`).forEach(p => p.hidden = p.id !== `${prefix}-${b.dataset.s}`);
@@ -4298,7 +4311,7 @@ document.getElementById("copy-prompt").onclick = async (e) => {
 refreshWrongCount();
 
 /* ===== 關鍵字搜尋 ===== */
-const SUMMARY_SNIPPETS = [...document.querySelectorAll("#p-summary li, #p-summary tr, #p-summary .tip, #en-pron .tip, #en-verb tr, #en-verb .tip, #p-notes tr, #p-notes li, #p-notes .tip, #notes-prompt, #p-bonus tr, #p-bonus li, #career-summary li, #career-summary tr, #career-summary .tip, #career-fsum tr, #career-fsum .tip, #gram-subj tr, #gram-subj li, #gram-subj .tip, #gram-ques tr, #gram-ques .tip, #gram-rule tr, #gram-rule li, #gram-rule .tip, #gram-test tr, #gram-test .tip, #en-mid > .card tr:not(.sx-row), #en-mid > .card .tip, #modal-sum tr, #modal-sum li, #modal-sum .tip, #chi-sum tr, #chi-sum li, #chi-sum .tip, .fe-sum li, .fe-sum tr, .fe-sum .tip,#bmcb-summary li, #bmcb-summary tr, #bmcb-summary .tip, #mg-summary li, #mg-summary tr, #mg-summary .tip, #ac-sum tr, #ac-sum .tip, #ac-past li, #ac-past .tip, #acf-sum tr, #acf-sum .tip, #acf-term tr, #acf-term .tip, #acf-calc .tip, #acf-fill .tip")]
+const SUMMARY_SNIPPETS = [...document.querySelectorAll("#p-summary li, #p-summary tr, #p-summary .tip, #en-pron .tip, #en-verb tr, #en-verb .tip, #p-notes tr, #p-notes li, #p-notes .tip, #notes-prompt, #p-bonus tr, #p-bonus li, #career-summary li, #career-summary tr, #career-summary .tip, #cfin-sum tr, #cfin-sum .tip, #gram-subj tr, #gram-subj li, #gram-subj .tip, #gram-ques tr, #gram-ques .tip, #gram-rule tr, #gram-rule li, #gram-rule .tip, #gram-test tr, #gram-test .tip, #en-mid > .card tr:not(.sx-row), #en-mid > .card .tip, #modal-sum tr, #modal-sum li, #modal-sum .tip, #chi-sum tr, #chi-sum li, #chi-sum .tip, .fe-sum li, .fe-sum tr, .fe-sum .tip,#bmcb-summary li, #bmcb-summary tr, #bmcb-summary .tip, #mg-summary li, #mg-summary tr, #mg-summary .tip, #ac-sum tr, #ac-sum .tip, #ac-past li, #ac-past .tip, #acf-sum tr, #acf-sum .tip, #acf-term tr, #acf-term .tip, #acf-calc .tip, #acf-fill .tip")]
   .filter(el => !el.querySelector("th"))
   .map(el => {
     const sec = el.closest("section");
